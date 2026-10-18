@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="rf-i18n.js?v=3"></script>
+<script src="rf-shared.js?v=3"></script>
 <title>Unit 1: Pengukuran & Besaran — Fisika Interaktif</title>
 <style>
 :root {
@@ -108,23 +110,14 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 .conv-result{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);margin-top:2px}
 .conv-sep{font-size:22px;color:var(--text3);text-align:center}
 </style>
+<link rel="stylesheet" href="rf-shared.css?v=3">
 </head>
 <body>
 
-<header>
-  <a class="brand" href="/">
-    <div class="logo">⚛</div>
-    <div>
-      <div class="brand-name">Fisika Interaktif</div>
-      <div class="brand-sub">SMA 10 · Kurikulum Merdeka</div>
-    </div>
-  </a>
-  <span class="hd-sep">›</span>
-  <span class="hd-unit">Unit 1: Pengukuran &amp; Besaran</span>
-  <a class="hd-back" href="/">← Dashboard</a>
-</header>
+<header id="rf-header" class="rf-header"></header>
+<script>RF.renderHeader()</script>
 
-<nav>
+<nav class="rf-tabs">
   <div class="nt active" onclick="showSec('alat',this)">📏 Alat Ukur</div>
   <div class="nt" onclick="showSec('konversi',this)">⇄ Konversi Satuan</div>
   <div class="nt" onclick="showSec('angpent',this)">✦ Angka Penting</div>
@@ -869,7 +862,9 @@ window.addEventListener('resize',()=>{
   if(id==='s-analisis') drawDist();
 });
 </script>
-<script src="quiz.js"></script>
+<script src="quiz-bank.js?v=3"></script>
+<script src="quiz-bank-en.js?v=3"></script>
+<script src="quiz.js?v=3"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('pengukuran','quiz-container');}</script>
 </body>
 </html>

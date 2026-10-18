@@ -22,7 +22,7 @@ export const Route = createFileRoute("/simulasi/$unitId")({
   loader: ({ params }) => {
     const unit = getUnit(params.unitId);
     if (!unit) throw notFound();
-    return { unit };
+    return { unitId: unit.id };
   },
   component: WorkspaceRouter,
   notFoundComponent: () => (
@@ -58,8 +58,8 @@ const HTML_SIMS: Record<string, string> = {
 
 // Hook-free wrapper: redirects instantly with no flash before hooks run
 function WorkspaceRouter() {
-  const { unit } = Route.useLoaderData();
-  const target = HTML_SIMS[unit.id];
+  const unit = getUnit(Route.useParams().unitId)!;
+  const target = unit.file || HTML_SIMS[unit.id];
   if (target) {
     window.location.replace(target);
     return null;
@@ -68,7 +68,7 @@ function WorkspaceRouter() {
 }
 
 function Workspace() {
-  const { unit } = Route.useLoaderData();
+  const unit = getUnit(Route.useParams().unitId)!;
 
   const [playing, setPlaying] = useState(false);
   const [friction, setFriction] = useState(true);

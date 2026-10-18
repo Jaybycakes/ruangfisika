@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="rf-i18n.js?v=3"></script>
+<script src="rf-shared.js?v=3"></script>
 <title>Unit 13 — Energi Terbarukan | Fisika SMA Kelas 10</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
@@ -93,23 +95,14 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 </style>
+<link rel="stylesheet" href="rf-shared.css?v=3">
 </head>
 <body>
 
-<header class="header">
-  <a class="hd-brand" href="/">
-    <div class="hd-logo">⚛</div>
-    <div>
-      <div class="hd-brand-name">Fisika Interaktif</div>
-      <div class="hd-brand-sub">SMA 10 · Kurikulum Merdeka</div>
-    </div>
-  </a>
-  <span class="hd-sep">›</span>
-  <span class="hd-unit">Unit 13: Energi Terbarukan</span>
-  <a class="hd-back" href="/">← Dashboard</a>
-</header>
+<header id="rf-header" class="rf-header"></header>
+<script>RF.renderHeader()</script>
 
-<div class="tab-bar">
+<div class="tab-bar rf-tabs">
   <button class="tab active" onclick="showTab('chain')">Rantai Konversi</button>
   <button class="tab" onclick="showTab('solar')">Surya PV</button>
   <button class="tab" onclick="showTab('thermal')">Surya Termal</button>
@@ -1020,7 +1013,9 @@ window.addEventListener('load',()=>{
     <div id="quiz-container" class="quiz-wrap"></div>
   </div>
 </div>
-<script src="quiz.js"></script>
+<script src="quiz-bank.js?v=3"></script>
+<script src="quiz-bank-en.js?v=3"></script>
+<script src="quiz.js?v=3"></script>
 <script>
 var _quizInited=false;
 function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('energi-terbarukan','quiz-container');}
