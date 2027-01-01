@@ -170,7 +170,7 @@ function PanduanPage() {
           <Section icon={<ClipboardCheck className="h-4 w-4" />} title={t("Asesmen", "Assessment")}>
             <div className="grid gap-3 sm:grid-cols-2">
               <AssessmentCard type={t("Formatif", "Formative")} title={t("Kuis Unit", "Unit Quiz")}>
-                {t("25 soal acak dengan umpan balik langsung dan tinjauan jawaban di tab Kuis.", "25 randomised questions with instant feedback and answer review in the Quiz tab.")}
+                {t(`${unit.id === "pemanasan-global" ? 12 : 25} soal acak dengan umpan balik langsung dan tinjauan jawaban di tab Kuis.`, `${unit.id === "pemanasan-global" ? 12 : 25} randomised questions with instant feedback and answer review in the Quiz tab.`)}
               </AssessmentCard>
               <AssessmentCard type={t("Formatif", "Formative")} title={t("Lembar Prediksi", "Prediction Sheet")}>
                 {t("Siswa menulis prediksi sebelum tiap aktivitas, lalu membandingkannya dengan hasil simulasi.", "Students write predictions before each activity and compare them with the results.")}
