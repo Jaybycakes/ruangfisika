@@ -219,6 +219,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   const base = location.origin + '/kelas.html';
   const studentLink = c => base + '?kode=' + c;
   const teacherLink = (c, k) => base + '?kode=' + c + '#guru=' + k;
+  window.addEventListener('hashchange', () => location.reload());
   const MINE = 'rf-kelas-saya';
   const mine = () => { try { return JSON.parse(localStorage.getItem(MINE)) || []; } catch (e) { return []; } };
   const unitName = id => { const u = RF.UNITS.find(x => x.bank === id); return u ? (RF.lang === 'en' ? u.en_t : u.id_t) : id; };
