@@ -296,7 +296,7 @@ function gUpdate(){
     pill('Suhu permukaan', fmt(Ts,1)+' °C') +
     pill('Perubahan vs pra-industri', (d>=0?'+':'')+fmt(d,1)+' °C', col) +
     pill('Gaya radiatif ΔF', (F>=0?'+':'')+fmt(F,2)+' W/m²') +
-    pill('Suhu tanpa efek rumah kaca', fmt(Te,0)+' °C');
+    pill('Suhu tanpa efek rumah kaca', fmt(Te,1)+' °C');
   if (!playing) gDraw(0);
 }
 function gDraw(dt){
@@ -324,7 +324,7 @@ function gDraw(dt){
   ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillText('Matahari', 68, 38);
   // photons
   if (dt > 0) {
-    if (Math.random() < 0.35) photons.push({x: 60+Math.random()*(W*0.5), y: 40, vx: 0.9, vy: 2.2, kind:'sun'});
+    if (Math.random() < 0.2) photons.push({x: 60+Math.random()*(W*0.5), y: 40, vx: 0.9, vy: 2.2, kind:'sun'});
     photons.forEach(p => {
       p.x += p.vx*dt*0.06; p.y += p.vy*dt*0.06;
       if (p.kind==='sun' && p.y >= groundY) {
@@ -337,7 +337,7 @@ function gDraw(dt){
       } else if (p.kind==='back' && p.y >= groundY) { p.kind='ir'; p.vy=-1.6; p.tested=false; p.y=groundY-1; p.bounces=(p.bounces||0)+1; if(p.bounces>2) p.dead=true; }
       if (p.y < -10 || p.x > W+10 || p.x < -10) p.dead = true;
     });
-    photons = photons.filter(p => !p.dead).slice(-160);
+    photons = photons.filter(p => !p.dead).slice(-100);
   }
   photons.forEach(p => {
     ctx.strokeStyle = p.kind==='sun' ? '#ffd23f' : p.kind==='refl' ? '#fff3b0' : '#ff6b4a';
