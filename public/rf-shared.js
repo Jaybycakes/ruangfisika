@@ -382,6 +382,22 @@
   }
   // Offline support: saves every simulation after the first visit (see /sw.js).
   if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
+  /* Class-quiz scores finished without internet wait in a queue (see kelas.html); send them from any page once online. */
+  window.addEventListener('load', function () {
+    if (/\/kelas\.html$/.test(location.pathname)) return; // the class page sends its own queue
+    var q; try { q = JSON.parse(localStorage.getItem('rf-kelas-antre')) || []; } catch (e) { q = []; }
+    if (!q.length || !navigator.onLine) return;
+    q.reduce(function (p, item) {
+      return p.then(function () {
+        return fetch('/api/kelas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(item) }).then(function (r) {
+          if (r.ok || (r.status >= 400 && r.status < 500 && r.status !== 429)) {
+            var left; try { left = JSON.parse(localStorage.getItem('rf-kelas-antre')) || []; } catch (e) { left = []; }
+            localStorage.setItem('rf-kelas-antre', JSON.stringify(left.filter(function (x) { return x.id !== item.id; })));
+          } else throw new Error('retry later');
+        });
+      });
+    }, Promise.resolve()).catch(function () {});
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady);
   else onReady();

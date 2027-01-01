@@ -3,7 +3,7 @@
    - Built app files (/assets/*, hashed names): cache first.
    - Shared scripts, quiz banks, fonts, Chart.js: serve the saved copy, refresh it in the background.
    Bump VERSION whenever the list below changes. */
-const VERSION = 'rf-v4';
+const VERSION = 'rf-v5';
 const PAGES = [
   '/', '/panduan', '/kuis-kustom.html', '/tentang.html', '/kelas.html',
   '/panduan/pengukuran', '/panduan/vektor', '/panduan/gerak-lurus', '/panduan/gerak-parabola', '/panduan/hukum-newton',
@@ -15,7 +15,7 @@ const PAGES = [
   '/unit13-energi-terbarukan.html', '/unit14-pemanasan-global.html',
 ];
 const FILES = [
-  '/rf-i18n.js?v=5', '/rf-shared.js?v=3', '/rf-shared.css?v=3', '/quiz.js?v=5', '/quiz-bank.js?v=5', '/quiz-bank-en.js?v=5',
+  '/rf-i18n.js?v=5', '/rf-shared.js?v=4', '/rf-shared.css?v=3', '/quiz.js?v=5', '/quiz-bank.js?v=5', '/quiz-bank-en.js?v=5',
   '/icon.svg', '/manifest.webmanifest',
 ];
 const CROSS = ['https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js'];
@@ -51,12 +51,16 @@ self.addEventListener('activate', (e) => {
 
 async function networkFirst(req) {
   const c = await caches.open(VERSION);
+  const saved = () => c.match(req, { ignoreSearch: true }).then((hit) => hit || c.match('/'));
+  const net = fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; });
+  // On weak school Wi-Fi, don't keep students waiting: after 4 s use the saved copy if there is one.
+  const slow = new Promise((resolve) => setTimeout(resolve, 4000)).then(() => c.match(req, { ignoreSearch: true }));
   try {
-    const res = await fetch(req);
-    if (res.ok) c.put(req, res.clone());
-    return res;
+    const first = await Promise.race([net, slow]);
+    if (first) return first;
+    return await net;
   } catch (err) {
-    const hit = await c.match(req, { ignoreSearch: true }) || await c.match('/');
+    const hit = await saved();
     if (hit) return hit;
     throw err;
   }

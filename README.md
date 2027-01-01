@@ -19,7 +19,7 @@
 
 The site uses Vercel Web Analytics (free, cookieless) to count page views and an anonymous `quiz_complete` event (unit, number of questions, score rounded to 10%). No accounts are needed. Outside a class, quiz scores stay in the student's browser.
 
-**Teacher class codes** (`/kelas.html`): a teacher creates a six-letter code, and each student types a name or roll number before the quiz. That name and the score are stored in a private Vercel Blob store and shown only to whoever holds the teacher's secret link.
+**Teacher class codes** (`/kelas.html`): a teacher creates a six-letter code, and each student types only their roll number (no name) before the quiz. The roll number and score are stored in a private Vercel Blob store and shown only to whoever holds the teacher's secret link. Class data is deleted automatically 180 days after the class is made, and the teacher can delete one student's scores or the whole class. The quiz also runs offline: the student link carries the class settings, and scores wait on the device until the internet is back.
 
 ## Tech Stack
 

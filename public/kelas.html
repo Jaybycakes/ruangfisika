@@ -55,9 +55,16 @@ Object.assign(window.RF_DICT = window.RF_DICT || {}, {
 "Tautan guru tidak cocok dengan kelas ini.":"This teacher link does not match the class.",
 "Memuat…":"Loading…",
 "Kelas fisika":"Physics class",
+"Tulis nomor absenmu saja, tanpa nama. Nilaimu akan dikirim ke gurumu.":"Type only your roll number, no name. Your score will be sent to your teacher.",
+"Nomor absen":"Roll number",
+"No. absen":"Roll no.",
+"Hapus":"Delete",
+"Hapus kelas ini":"Delete this class",
+"Kelola data":"Manage data",
+"Data kelas ini dihapus otomatis 180 hari setelah kelas dibuat. Anda juga bisa menghapus nilai satu siswa atau seluruh kelas kapan saja.":"This class's data is deleted automatically 180 days after the class was made. You can also delete one student's scores or the whole class at any time.",
 });
 </script>
-<script src="rf-shared.js?v=3"></script>
+<script src="rf-shared.js?v=4"></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 /* Keep class codes and teacher keys out of analytics. */
 window.va('beforeSend', function (ev) { ev.url = ev.url.split('#')[0].split('?')[0]; return ev; });</script>
@@ -187,12 +194,12 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-title">Masuk Kelas</div>
   <div class="sec-desc" id="j-title"></div>
   <div class="card" id="j-name-card">
-    <p style="font-size:13px;color:var(--text2);margin-bottom:8px">Tulis nomor absen dan nama depanmu, misalnya 12 Budi. Nilaimu akan dikirim ke gurumu.</p>
-    <div class="cr"><label for="j-name">Nomor absen dan nama depan</label><input class="inp" id="j-name" maxlength="40" autocomplete="off"></div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:8px">Tulis nomor absenmu saja, tanpa nama. Nilaimu akan dikirim ke gurumu.</p>
+    <div class="cr"><label for="j-name">Nomor absen</label><input class="inp" id="j-name" maxlength="2" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="max-width:120px"></div>
     <div class="btns"><button class="btn btn-primary" id="j-go">Mulai</button></div>
   </div>
-  <div class="card hide" id="j-quiz-card"><div id="j-quiz"></div></div>
   <div id="j-status"></div>
+  <div class="card hide" id="j-quiz-card"><div id="j-quiz"></div></div>
 </section>
 
 <!-- ═════ RESULTS (teacher) ═════ -->
@@ -211,6 +218,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="card no-print">
     <div class="card-title">Tautan untuk siswa</div>
     <div class="link-row"><code id="r-student"></code><button class="btn btn-outline" data-copy="r-student">Salin</button></div>
+  </div>
+  <div class="card no-print">
+    <div class="card-title">Kelola data</div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:4px">Data kelas ini dihapus otomatis 180 hari setelah kelas dibuat. Anda juga bisa menghapus nilai satu siswa atau seluruh kelas kapan saja.</p>
+    <div class="btns"><button class="btn btn-outline" id="r-del-all">Hapus kelas ini</button></div>
   </div>
   <div class="card no-print">
     <div class="card-title">Simpan tautan guru</div>
@@ -237,7 +249,8 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   const code = (params.get('kode') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
   const key = (new URLSearchParams(location.hash.slice(1))).get('guru') || '';
   const base = location.origin + '/kelas.html';
-  const studentLink = c => base + '?kode=' + c;
+  // The student link carries the units and question count, so the quiz can start even without internet.
+  const studentLink = (c, k) => base + '?kode=' + c + (k && k.units ? '&u=' + k.units.join(',') + '&n=' + k.n : '');
   const teacherLink = (c, k) => base + '?kode=' + c + '#guru=' + k;
   /* Let the teacher send the secret link to themselves, so it is not lost with this device. */
   function setSendLinks(waId, mailId, c, k, title) {
@@ -253,9 +266,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   const show = id => { ['v-create', 'v-join', 'v-results'].forEach(v => $(v).classList.toggle('hide', v !== id)); };
   const fail = msg => { $('v-msg').textContent = msg; $('v-msg').classList.remove('hide'); };
 
-  async function api(method, body, query) {
+  async function api(method, body, query, kunci) {
+    const headers = body ? { 'content-type': 'application/json' } : {};
+    if (kunci) headers['x-kunci'] = kunci; // kept out of the address so it is not logged
     const r = await fetch('/api/kelas' + (query || ''), {
-      method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined,
+      method, headers, body: body ? JSON.stringify(body) : undefined,
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) { const e = new Error(data.error || 'http_' + r.status); e.status = r.status; throw e; }
@@ -303,7 +318,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
         const list = mine(); list.unshift({ code: r.kode, key: r.kunci, title: r.kelas.title, at: Date.now() });
         localStorage.setItem(MINE, JSON.stringify(list.slice(0, 30)));
         $('c-code').textContent = r.kode;
-        $('c-student').textContent = studentLink(r.kode);
+        $('c-student').textContent = studentLink(r.kode, r.kelas);
         $('c-teacher').textContent = teacherLink(r.kode, r.kunci);
         $('c-open').href = teacherLink(r.kode, r.kunci);
         setSendLinks('c-wa', 'c-mail', r.kode, r.kunci, r.kelas.title);
@@ -318,37 +333,84 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   }
 
   /* ── Join ── */
+  /* Scores wait in this device's queue until they reach the server, so a dropped connection loses nothing. */
+  const QUEUE = 'rf-kelas-antre';
+  const queue = () => { try { return JSON.parse(localStorage.getItem(QUEUE)) || []; } catch (e) { return []; } };
+  const saveQueue = q => localStorage.setItem(QUEUE, JSON.stringify(q.slice(-50)));
+  let flushing = false;
+  async function flushQueue() {
+    if (flushing) return { sent: 0, left: queue().length };
+    flushing = true;
+    let sent = 0;
+    try {
+      for (const item of queue()) {
+        try {
+          await api('POST', item);
+          sent++;
+          saveQueue(queue().filter(x => x.id !== item.id));
+        } catch (e) {
+          // A refusal from the server (bad code, class deleted, full) will not change on retry: drop it.
+          if (e.status && e.status >= 400 && e.status < 500 && e.status !== 429) saveQueue(queue().filter(x => x.id !== item.id));
+          else break;
+        }
+      }
+    } finally { flushing = false; }
+    return { sent, left: queue().filter(x => x.kode === code).length };
+  }
+  window.addEventListener('online', () => { flushQueue().then(showQueueState); });
+  function showQueueState(r) {
+    if (!$('j-status')) return;
+    if (r && r.left === 0 && r.sent > 0) $('j-status').innerHTML = '<div class="co co-green">✓ ' + T('Nilai terkirim ke guru.', 'Score sent to your teacher.') + '</div>';
+  }
+
   async function initJoin() {
     show('v-join');
     $('j-title').textContent = T('Memuat…', 'Loading…');
-    let kelas;
-    try { kelas = (await api('GET', null, '?kode=' + code)).kelas; }
-    catch (e) { $('j-title').textContent = ''; $('j-name-card').classList.add('hide'); return fail(e.status === 404 ? T('Kelas tidak ditemukan. Periksa kembali kode dari gurumu.', 'Class not found. Check the code from your teacher.') : T('Tidak bisa terhubung. Periksa internet lalu muat ulang halaman.', 'Could not connect. Check your internet and reload the page.')); }
+    const INFO = 'rf-kelas-info:' + code;
+    let kelas = null;
+    try {
+      kelas = (await api('GET', null, '?kode=' + code)).kelas;
+      localStorage.setItem(INFO, JSON.stringify(kelas));
+    } catch (e) {
+      if (e.status === 404) { localStorage.removeItem(INFO); $('j-title').textContent = ''; $('j-name-card').classList.add('hide'); return fail(T('Kelas tidak ditemukan. Periksa kembali kode dari gurumu.', 'Class not found. Check the code from your teacher.')); }
+      // No internet: use what this device saved last time, or what the class link carries.
+      try { kelas = JSON.parse(localStorage.getItem(INFO)); } catch (x) { kelas = null; }
+      if (!kelas) {
+        const u = (params.get('u') || '').split(',').filter(id => window.QUIZ_BANKS && window.QUIZ_BANKS[id]);
+        const n = Math.max(5, Math.min(50, parseInt(params.get('n'), 10) || 10));
+        if (u.length) kelas = { code, title: T('Kelas ', 'Class ') + code, units: u, n };
+      }
+      if (!kelas) { $('j-title').textContent = ''; $('j-name-card').classList.add('hide'); return fail(T('Tidak bisa terhubung. Periksa internet lalu muat ulang halaman.', 'Could not connect. Check your internet and reload the page.')); }
+    }
     $('j-title').textContent = kelas.title + ' · ' + kelas.units.map(unitName).join(', ') + ' · ' + kelas.n + ' ' + T('soal', 'questions');
-    const NAME = 'rf-kelas-nama:' + code;
+    flushQueue().then(showQueueState);
+    const NAME = 'rf-kelas-absen:' + code;
     $('j-name').value = localStorage.getItem(NAME) || '';
+    $('j-name').addEventListener('input', () => { $('j-name').value = $('j-name').value.replace(/[^0-9]/g, '').slice(0, 2); });
     $('j-name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('j-go').click(); } });
     $('j-go').onclick = () => {
-      const name = $('j-name').value.trim();
-      if (!name) { $('j-name').focus(); return; }
-      localStorage.setItem(NAME, name);
+      const absen = $('j-name').value.replace(/^0+/, '');
+      if (!/^[1-9][0-9]?$/.test(absen)) { $('j-name').focus(); return; }
+      localStorage.setItem(NAME, absen);
       $('j-name-card').classList.add('hide');
       $('j-quiz-card').classList.remove('hide');
       const send = async res => {
         if (res.retry) return; // "retry missed" rounds are practice only
-        $('j-status').innerHTML = '';
-        try {
-          await api('POST', { aksi: 'kirim', kode: code, nama: name, skor: res.score, total: res.total, percobaan: res.attempt });
-          $('j-status').innerHTML = '<div class="co co-green">✓ ' + T('Nilai terkirim ke guru.', 'Score sent to your teacher.') + '</div>';
-        } catch (e) {
-          $('j-status').innerHTML = '<div class="co co-red">' + T('Nilai gagal terkirim. Periksa internet lalu coba lagi.', 'The score could not be sent. Check your internet and try again.') + ' <button class="btn btn-outline" id="j-retry">' + T('Kirim ulang', 'Send again') + '</button></div>';
-          $('j-retry').onclick = () => send(res);
+        const item = { aksi: 'kirim', kode: code, absen, skor: res.score, total: res.total, percobaan: res.attempt, waktu: Date.now(), id: Date.now() + '-' + Math.random().toString(36).slice(2, 8) };
+        saveQueue(queue().concat([item]));
+        $('j-status').innerHTML = '<div class="co co-amber">' + T('Mengirim nilai…', 'Sending your score…') + '</div>';
+        const r = await flushQueue();
+        if (r.left === 0) { $('j-status').innerHTML = '<div class="co co-green">✓ ' + T('Nilai terkirim ke guru.', 'Score sent to your teacher.') + '</div>'; }
+        else {
+          $('j-status').innerHTML = '<div class="co co-amber">' + T('Nilai tersimpan di perangkat ini dan akan terkirim otomatis saat internet kembali. Jangan hapus data browser.', 'Your score is saved on this device and will be sent automatically when the internet is back. Do not clear the browser data.') + ' <button class="btn btn-outline" id="j-retry">' + T('Kirim sekarang', 'Send now') + '</button></div>';
+          $('j-retry').onclick = () => flushQueue().then(x => { if (x.left === 0) showQueueState({ left: 0, sent: 1 }); });
         }
+        $('j-status').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
       const q = RFQuiz.create({
         container: 'j-quiz', units: kelas.units, min: kelas.n, max: kelas.n, defaultN: kelas.n,
         storeKey: 'rf-quiz-best:kelas-' + code,
-        title: () => kelas.title, desc: () => T('Halo ', 'Hi ') + name + '!',
+        title: () => kelas.title, desc: () => T('Nomor absen ', 'Roll number ') + absen,
         onFinish: send,
       });
       if (q) q.start(kelas.n);
@@ -360,11 +422,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   async function loadResults() {
     $('r-table').innerHTML = '<p style="color:var(--text3)">' + T('Memuat…', 'Loading…') + '</p>';
     let data;
-    try { data = await api('GET', null, '?kode=' + code + '&kunci=' + encodeURIComponent(key)); }
+    try { data = await api('GET', null, '?kode=' + code, key); }
     catch (e) { $('r-table').innerHTML = ''; return fail(e.status === 403 ? T('Tautan guru tidak cocok dengan kelas ini.', 'This teacher link does not match the class.') : e.status === 404 ? T('Kelas tidak ditemukan. Periksa kembali tautan guru Anda.', 'Class not found. Check your teacher link.') : T('Tidak bisa terhubung. Periksa internet lalu muat ulang halaman.', 'Could not connect. Check your internet and reload the page.')); }
     const k = data.kelas;
     $('r-title').textContent = k.title + ' · ' + T('Kode', 'Code') + ' ' + k.code + ' · ' + k.units.map(unitName).join(', ');
-    $('r-student').textContent = studentLink(k.code);
+    $('r-student').textContent = studentLink(k.code, k);
     setSendLinks('r-wa', 'r-mail', k.code, key, k.title);
     const by = new Map();
     data.hasil.sort((a, b) => a.at - b.at).forEach(r => {
@@ -379,16 +441,40 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
       .map(([l, v]) => `<div class="pill"><div class="pl">${l}</div><div class="pv">${v}</div></div>`).join('');
     const fmt = r => `${r.score}/${r.total} (${r.pct}%)`;
     const when = t => new Date(t).toLocaleString(RF.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    $('r-table').innerHTML = rows.length ? '<table><tr><th>' + [T('Nama', 'Name'), T('Percobaan pertama', 'First attempt'), T('Terbaik', 'Best'), T('Percobaan', 'Attempts'), T('Terakhir', 'Latest')].join('</th><th>') + '</th></tr>' +
-      rows.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.first)}</td><td class="num">${fmt(r.best)}</td><td class="num">${r.n}</td><td>${when(r.last.at)}</td></tr>`).join('') + '</table>'
+    $('r-table').innerHTML = rows.length ? '<table><tr><th>' + [T('No. absen', 'Roll no.'), T('Percobaan pertama', 'First attempt'), T('Terbaik', 'Best'), T('Jumlah percobaan', 'Attempts'), T('Terakhir', 'Latest')].join('</th><th>') + '</th><th class="no-print"></th></tr>' +
+      rows.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.first)}</td><td class="num">${fmt(r.best)}</td><td class="num">${r.n}</td><td>${when(r.last.at)}</td><td class="no-print"><button class="btn btn-outline" data-del="${esc(r.name)}">${T('Hapus', 'Delete')}</button></td></tr>`).join('') + '</table>'
       : '<p style="color:var(--text3);font-size:13px">' + T('Belum ada siswa yang mengerjakan.', 'No students have finished yet.') + '</p>';
   }
   function initResults() {
     show('v-results');
     $('r-refresh').onclick = loadResults;
+    /* Deleting needs a second click on the same button, so one slip can't wipe scores. */
+    const twoStep = (btn, doIt) => {
+      if (btn.dataset.armed) { doIt(); return; }
+      btn.dataset.armed = '1'; const label = btn.textContent;
+      btn.textContent = T('Yakin? Klik lagi', 'Sure? Click again');
+      setTimeout(() => { delete btn.dataset.armed; btn.textContent = label; }, 4000);
+    };
+    $('r-table').addEventListener('click', e => {
+      const b = e.target.closest('[data-del]'); if (!b) return;
+      twoStep(b, async () => {
+        b.disabled = true;
+        try { await api('POST', { aksi: 'hapus', kode: code, absen: b.dataset.del }, '', key); loadResults(); }
+        catch (x) { b.disabled = false; fail(T('Gagal menghapus. Periksa internet lalu coba lagi.', 'Could not delete. Check your internet and try again.')); }
+      });
+    });
+    $('r-del-all').onclick = () => twoStep($('r-del-all'), async () => {
+      $('r-del-all').disabled = true;
+      try {
+        await api('POST', { aksi: 'hapus', kode: code, semua: true }, '', key);
+        localStorage.setItem(MINE, JSON.stringify(mine().filter(c => c.code !== code)));
+        $('r-table').innerHTML = '<p>' + T('Kelas dan semua nilainya sudah dihapus.', 'The class and all its scores have been deleted.') + '</p>';
+        $('r-pills').innerHTML = '';
+      } catch (x) { $('r-del-all').disabled = false; fail(T('Gagal menghapus. Periksa internet lalu coba lagi.', 'Could not delete. Check your internet and try again.')); }
+    });
     $('r-csv').onclick = () => {
       const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }; // stop names running as spreadsheet formulas
-      const lines = [['name', 'first_score', 'first_total', 'first_pct', 'best_pct', 'attempts'].join(',')]
+      const lines = [['roll_no', 'first_score', 'first_total', 'first_pct', 'best_pct', 'attempts'].join(',')]
         .concat(lastRows.map(r => [q(r.name), r.first.score, r.first.total, r.first.pct, r.best.pct, r.n].join(',')));
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));

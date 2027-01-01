@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Atom, Search } from "lucide-react";
+import { Atom, Menu, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LangToggle, ThemeToggle } from "./ThemeToggle";
 import { UNITS, unitText } from "@/lib/curriculum";
@@ -8,6 +8,15 @@ import { useLang } from "@/lib/i18n";
 export function SiteHeader() {
   const { lang, t } = useLang();
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const links: { href: string; label: string }[] = [
+    { href: "/", label: t("Beranda", "Home") },
+    { href: "/#kurikulum", label: t("Simulasi", "Simulations") },
+    { href: "/kuis-kustom.html", label: t("Kuis Kustom", "Custom Quiz") },
+    { href: "/panduan", label: t("Panduan Guru", "Teacher Guides") },
+    { href: "/kelas.html", label: t("Kelas", "Classes") },
+    { href: "/tentang.html", label: t("Tentang", "About") },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -35,13 +44,35 @@ export function SiteHeader() {
           <UnitSearch />
           <LangToggle />
           <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="rf-mobile-menu"
+            aria-label={menuOpen ? t("Tutup menu", "Close menu") : t("Buka menu", "Open menu")}
+            className="grid h-9 w-9 place-items-center rounded-md border border-border bg-card text-foreground hover:bg-secondary lg:hidden"
+          >
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav id="rf-mobile-menu" className="border-t border-border bg-background px-4 pb-3 pt-2 lg:hidden" aria-label={t("Menu utama", "Main menu")}>
+          <div className="sm:hidden pb-2"><UnitSearch mobile /></div>
+          <ul className="grid gap-1">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-2.5 text-sm text-foreground hover:bg-secondary">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
 
-function UnitSearch() {
+function UnitSearch({ mobile = false }: { mobile?: boolean }) {
   const { lang, t } = useLang();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -65,7 +96,7 @@ function UnitSearch() {
   const go = (i: number) => { const u = results[i]; if (u) window.location.href = u.file; };
 
   return (
-    <div ref={box} className="relative hidden sm:block">
+    <div ref={box} className={mobile ? "relative" : "relative hidden sm:block"}>
       <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
         value={q}
@@ -79,10 +110,10 @@ function UnitSearch() {
         }}
         placeholder={t("Cari simulasi…", "Search simulations…")}
         aria-label={t("Cari simulasi", "Search simulations")}
-        className="h-9 w-48 rounded-md border border-border bg-card pl-8 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 md:w-56"
+        className={`h-9 ${mobile ? "w-full" : "w-48 md:w-56"} rounded-md border border-border bg-card pl-8 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40`}
       />
       {open && q.trim() && (
-        <div className="absolute right-0 top-11 z-50 w-80 overflow-hidden rounded-lg border border-border bg-popover shadow-card">
+        <div className={`absolute ${mobile ? "left-0 right-0" : "right-0 w-80"} top-11 z-50 overflow-hidden rounded-lg border border-border bg-popover shadow-card`}>
           {results.length === 0 ? (
             <div className="px-4 py-3 text-sm text-muted-foreground">{t("Tidak ada unit yang cocok.", "No matching units.")}</div>
           ) : (
