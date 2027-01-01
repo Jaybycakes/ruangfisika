@@ -14,7 +14,7 @@ export const Route = createFileRoute("/simulasi/$unitId")({
     const title = unit ? `${unit.title} · Simulasi` : "Simulasi";
     return {
       meta: [
-        { title: `${title} — Fisika Interaktif` },
+        { title: `${title} — Ruang Fisika` },
         { name: "description", content: unit?.description ?? "Ruang kerja simulasi fisika interaktif." },
       ],
     };

@@ -5,16 +5,16 @@ import {
   Printer, RotateCcw, Sparkles, Trophy,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { UNITS, unitText, type Unit } from "@/lib/curriculum";
+import { UNITS, phaseLabel, unitText, type Unit } from "@/lib/curriculum";
 import { useLang } from "@/lib/i18n";
 import { resetProgress, useProgress } from "@/lib/progress";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Fisika Interaktif · SMA 10 — Kurikulum Merdeka" },
-      { name: "description", content: "Simulasi fisika interaktif dwibahasa (Indonesia/English) untuk guru dan siswa SMA kelas 10 sesuai Kurikulum Merdeka." },
-      { property: "og:title", content: "Fisika Interaktif · SMA 10" },
+      { title: "Ruang Fisika · Simulasi Fisika SMA — Kurikulum Merdeka" },
+      { name: "description", content: "Simulasi fisika interaktif dwibahasa (Indonesia/English) untuk guru dan siswa SMA (Fase E dan F) sesuai Kurikulum Merdeka." },
+      { property: "og:title", content: "Ruang Fisika · Simulasi Fisika SMA" },
       { property: "og:description", content: "Simulasi fisika interaktif untuk ruang kelas modern." },
     ],
   }),
@@ -27,7 +27,8 @@ const accentClass: Record<Unit["accent"], string> = {
   orange: "bg-orange/15 text-orange ring-1 ring-orange/25",
 };
 
-const TOTAL_QUESTIONS = UNITS.length * 25;
+// 25 questions per unit, except Pemanasan Global (12). Update when a quiz bank changes.
+const TOTAL_QUESTIONS = (UNITS.length - 1) * 25 + 12;
 
 function Dashboard() {
   const { lang, t } = useLang();
@@ -48,12 +49,12 @@ function Dashboard() {
             {t("Untuk Guru & Siswa · Kurikulum Merdeka", "For Teachers & Students · Merdeka Curriculum")}
           </div>
           <h1 className="mt-5 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-            {t("Simulasi Fisika SMA Kelas 10", "Grade 10 Physics Simulations")}
+            {t("Simulasi Fisika SMA", "High School Physics Simulations")}
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
             {t(
-              "13 unit simulasi interaktif siap-proyektor, kuis latihan, dan panduan mengajar — dalam Bahasa Indonesia dan English.",
-              "13 interactive, projector-ready simulation units with practice quizzes and teaching guides — in Bahasa Indonesia and English.",
+              `${UNITS.length} unit simulasi interaktif siap-proyektor untuk Fase E (kelas 10) dan Fase F (kelas 11–12), lengkap dengan kuis latihan dan panduan mengajar — dalam Bahasa Indonesia dan English.`,
+              `${UNITS.length} interactive, projector-ready simulation units for Phase E (Grade 10) and Phase F (Grades 11–12), with practice quizzes and teaching guides — in Bahasa Indonesia and English.`,
             )}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -119,7 +120,7 @@ function Dashboard() {
                     <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-medium text-secondary-foreground">{tx.topic}</span>
                   </div>
                 </div>
-                <div className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Unit {u.n} · Semester {u.semester}</div>
+                <div className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Unit {u.n} · {phaseLabel(u, lang)}</div>
                 <h3 className="mt-1 text-base font-semibold text-card-foreground">{tx.title}</h3>
                 <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-muted-foreground">{tx.description}</p>
                 <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
@@ -159,7 +160,7 @@ function Dashboard() {
 
       <footer className="border-t border-border py-8">
         <div className="mx-auto max-w-7xl px-4 text-center text-xs text-muted-foreground sm:px-6">
-          © {new Date().getFullYear()} {t("Fisika Interaktif · Dibuat untuk guru dan siswa Indonesia.", "Interactive Physics · Made for Indonesian teachers and students.")}
+          © {new Date().getFullYear()} {t("Ruang Fisika · Dibuat untuk guru dan siswa Indonesia.", "Ruang Fisika · Made for Indonesian teachers and students.")}
         </div>
       </footer>
     </div>

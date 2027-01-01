@@ -4,7 +4,7 @@ import {
   AlertTriangle, Clock, Sparkles, GraduationCap, Play, MousePointerClick, Printer, ClipboardList,
 } from "lucide-react";
 import { LangToggle, ThemeToggle } from "@/components/ThemeToggle";
-import { getUnit, unitText, UNITS } from "@/lib/curriculum";
+import { getUnit, phaseLabel, unitText, UNITS } from "@/lib/curriculum";
 import { GUIDES } from "@/lib/guides";
 import { pick, useLang } from "@/lib/i18n";
 
@@ -14,12 +14,12 @@ export const Route = createFileRoute("/panduan/$unitId")({
     const title = unit ? `Panduan Guru · ${unit.title}` : "Panduan Guru";
     return {
       meta: [
-        { title: `${title} — Fisika Interaktif` },
+        { title: `${title} — Ruang Fisika` },
         {
           name: "description",
           content: unit
             ? `Panduan mengajar unit ${unit.title}: tujuan pembelajaran, alur sesi, aktivitas simulasi, pertanyaan diskusi, miskonsepsi, dan asesmen.`
-            : "Panduan mengajar untuk simulasi fisika SMA 10.",
+            : "Panduan mengajar untuk simulasi fisika SMA.",
         },
       ],
     };
@@ -97,7 +97,7 @@ function PanduanPage() {
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
                 <Badge>{tx.topic}</Badge>
                 <Badge><Clock className="mr-1 h-3 w-3" /> {t("2 × 45 menit", "2 × 45 minutes")}</Badge>
-                <Badge><GraduationCap className="mr-1 h-3 w-3" /> {t("Kelas X · Fase E", "Grade 10 · Phase E")}</Badge>
+                <Badge><GraduationCap className="mr-1 h-3 w-3" /> {phaseLabel(unit, lang)}</Badge>
                 <Badge>{t("Kurikulum Merdeka", "Merdeka Curriculum")}</Badge>
               </div>
             </div>
@@ -218,8 +218,8 @@ function PanduanPage() {
 
           <Section icon={<BookOpen className="h-4 w-4" />} title={t("Materi Pendukung", "Supporting Materials")}>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>• {t("Buku Paket Fisika SMA Kelas X (Kemendikbudristek)", "Grade 10 Physics Textbook (Kemendikbudristek)")}</li>
-              <li>• {t("Modul Ajar Kurikulum Merdeka — Fase E", "Merdeka Curriculum Teaching Module — Phase E")}</li>
+              <li>• {unit.phase === "E" ? t("Buku Siswa IPA SMA Kelas X (Kemendikbudristek)", "Grade 10 Science Student Book (Kemendikbudristek)") : t("Buku Siswa Fisika SMA Kelas XI/XII (Kemendikbudristek)", "Grade 11/12 Physics Student Book (Kemendikbudristek)")}</li>
+              <li>• {t(`Modul Ajar Kurikulum Merdeka — Fase ${unit.phase}`, `Merdeka Curriculum Teaching Module — Phase ${unit.phase}`)}</li>
               <li>• HyperPhysics, Khan Academy</li>
             </ul>
           </Section>

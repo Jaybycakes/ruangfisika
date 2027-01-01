@@ -30,7 +30,11 @@
     { id: 'optik',             file: 'unit12-cahaya-optik',      bank: 'optik',             sem: 2, id_t: 'Cahaya & Optik',       en_t: 'Light & Optics' },
     { id: 'listrik-statis',    file: 'unit5-listrik-statis',     bank: 'listrik-statis',    sem: 2, id_t: 'Listrik Statis',       en_t: 'Electrostatics' },
     { id: 'energi-terbarukan', file: 'unit13-energi-terbarukan', bank: 'energi-terbarukan', sem: 2, id_t: 'Energi Terbarukan',    en_t: 'Renewable Energy' },
+    { id: 'pemanasan-global',  file: 'unit14-pemanasan-global',  bank: 'pemanasan-global',  sem: 2, id_t: 'Pemanasan Global',     en_t: 'Global Warming' },
   ];
+  // Kurikulum Merdeka phase: E = kelas 10, F = kelas 11–12.
+  const PHASE_E = ['pengukuran', 'energi-terbarukan', 'pemanasan-global'];
+  UNITS.forEach(u => { u.phase = PHASE_E.includes(u.id) ? 'E' : 'F'; });
   UNITS.forEach((u, i) => { u.n = i + 1; u.href = '/' + u.file + '.html'; });
 
   const fileName = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
@@ -178,7 +182,7 @@
   let titleOrig = null;
   function trTitle() {
     if (unit) {
-      document.title = T(`Unit ${unit.n}: ${unit.id_t} — Fisika Interaktif`, `Unit ${unit.n}: ${unit.en_t} — Interactive Physics`);
+      document.title = T(`Unit ${unit.n}: ${unit.id_t} — Ruang Fisika`, `Unit ${unit.n}: ${unit.en_t} — Ruang Fisika`);
       return;
     }
     if (titleOrig == null) titleOrig = document.title;
@@ -273,13 +277,13 @@
     headerEl.setAttribute('data-rf-notr', '');
     const prev = unit && UNITS[unit.n - 2], next = unit && UNITS[unit.n];
     const crumb = unit
-      ? `<span class="rf-unit-badge">${T('Unit', 'Unit')} ${unit.n}</span><span class="rf-unit-title">${esc(title(unit))}</span>`
+      ? `<span class="rf-unit-badge">${T('Unit', 'Unit')} ${unit.n}</span><span class="rf-unit-badge rf-hide-sm" title="Kurikulum Merdeka">${unit.phase === 'E' ? T('Fase E · Kelas 10', 'Phase E · Grade 10') : T('Fase F · Kelas 11–12', 'Phase F · Grades 11–12')}</span><span class="rf-unit-title">${esc(title(unit))}</span>`
       : `<span class="rf-unit-title">${esc(headerEl.getAttribute('data-title-' + state.lang) || '')}</span>`;
     headerEl.innerHTML = `
       <a class="rf-brand" href="/" title="${T('Beranda', 'Home')}">
         <span class="rf-logo">${I.atom}</span>
-        <span class="rf-brand-text"><span class="rf-brand-name" style="display:block">${T('Fisika Interaktif', 'Interactive Physics')}</span>
-        <span class="rf-brand-sub" style="display:block">${T('SMA Kelas 10 · Kurikulum Merdeka', 'Grade 10 · Merdeka Curriculum')}</span></span>
+        <span class="rf-brand-text"><span class="rf-brand-name" style="display:block">${T('Ruang Fisika', 'Ruang Fisika')}</span>
+        <span class="rf-brand-sub" style="display:block">${T('Fisika SMA · Kurikulum Merdeka', 'High School Physics · Merdeka Curriculum')}</span></span>
       </a>
       <span class="rf-crumb-sep">›</span>
       <div class="rf-crumb">${crumb}</div>
@@ -324,7 +328,7 @@
     pagerEl.innerHTML =
       (prev ? `<a class="rf-prev" href="${prev.href}"><span class="rf-pager-k">← ${T('Unit sebelumnya', 'Previous unit')}</span><span class="rf-pager-t">${prev.n}. ${esc(title(prev))}</span></a>` : '') +
       (next ? `<a class="rf-next" href="${next.href}"><span class="rf-pager-k">${T('Unit berikutnya', 'Next unit')} →</span><span class="rf-pager-t">${next.n}. ${esc(title(next))}</span></a>` : '');
-    pagerEl.nextSibling.textContent = T(`Fisika Interaktif · Unit ${unit.n} dari ${UNITS.length}`, `Interactive Physics · Unit ${unit.n} of ${UNITS.length}`);
+    pagerEl.nextSibling.textContent = T(`Ruang Fisika · Unit ${unit.n} dari ${UNITS.length}`, `Ruang Fisika · Unit ${unit.n} of ${UNITS.length}`);
   }
 
   function renderChrome() { renderHeader(); renderPager(); }

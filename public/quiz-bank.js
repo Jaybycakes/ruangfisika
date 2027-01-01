@@ -648,4 +648,16 @@ window.QUIZ_BANKS = {"pengukuran":[{"q":"Alat ukur yang digunakan untuk mengukur
     {"q":"Energi pasang surut (tidal energy) memanfaatkan gaya tarik …","opts":["Matahari saja","Bulan dan matahari","Bumi","Gravitasi bumi"],
   "ans":1},
     {"q":"Mengapa pengembangan energi terbarukan penting bagi masa depan?","opts":["Hanya untuk mengurangi biaya","Untuk mengurangi ketergantungan bahan bakar fosil, menekan emisi gas rumah kaca, dan ketahanan energi","Karena pemerintah mewajibkan","Hanya untuk negara maju"],
-  "ans":1}]};
+  "ans":1}],
+"pemanasan-global":[{"q": "Radiasi yang diserap oleh gas rumah kaca di atmosfer terutama berupa …", "opts": ["Ultraviolet", "Cahaya tampak", "Inframerah", "Sinar-X"], "ans": 2},
+    {"q": "Tanpa efek rumah kaca, suhu rata-rata permukaan Bumi diperkirakan sekitar …", "opts": ["15 °C", "0 °C", "−18 °C", "−100 °C"], "ans": 2},
+    {"q": "Albedo Bumi sekitar 0,30. Artinya …", "opts": ["30% cahaya Matahari diserap permukaan", "30% cahaya Matahari dipantulkan kembali ke angkasa", "Suhu Bumi naik 30%", "30% atmosfer adalah CO₂"], "ans": 1},
+    {"q": "Pada rumus energi diserap S(1 − α)/4, faktor 4 muncul karena …", "opts": ["Luas permukaan bola 4 kali luas penampang lingkarannya", "Bumi berotasi 4 kali sehari", "Ada 4 musim dalam setahun", "Cahaya melewati 4 lapisan atmosfer"], "ans": 0},
+    {"q": "Konsentrasi CO₂ di atmosfer sebelum revolusi industri sekitar …", "opts": ["180 ppm", "280 ppm", "425 ppm", "560 ppm"], "ans": 1},
+    {"q": "Menurut hukum Stefan–Boltzmann, jika suhu mutlak sebuah benda menjadi 2 kali semula, daya pancarnya menjadi …", "opts": ["2 kali", "4 kali", "8 kali", "16 kali"], "ans": 3},
+    {"q": "Gas berikut yang BUKAN gas rumah kaca adalah …", "opts": ["Karbon dioksida (CO₂)", "Metana (CH₄)", "Uap air (H₂O)", "Nitrogen (N₂)"], "ans": 3},
+    {"q": "Menaikkan CO₂ dari 280 ke 560 ppm menambah gaya radiatif sekitar 3,7 W/m². Menaikkan dari 560 ke 1120 ppm menambah gaya radiatif …", "opts": ["Dua kali lebih besar", "Kira-kira sama besar", "Setengahnya", "Nol"], "ans": 1},
+    {"q": "Contoh upaya ADAPTASI terhadap perubahan iklim adalah …", "opts": ["Mengganti PLTU batu bara dengan PLTS", "Membangun tanggul laut dan sistem peringatan dini banjir", "Menghemat listrik di rumah", "Mengurangi penggunaan kendaraan pribadi"], "ans": 1},
+    {"q": "Pemutihan terumbu karang terutama dipicu oleh …", "opts": ["Suhu air laut yang meningkat", "Air laut yang lebih asin", "Cahaya bulan purnama", "Gempa bumi"], "ans": 0},
+    {"q": "Kenaikan muka air laut akibat pemanasan global terutama disebabkan oleh …", "opts": ["Mencairnya es laut di Kutub Utara saja", "Hujan yang lebih deras", "Pemuaian air laut yang menghangat dan mencairnya es daratan", "Gelombang pasang harian"], "ans": 2},
+    {"q": "Jika S = 1361 W/m² dan albedo 0,3, energi rata-rata yang diserap Bumi per m² sekitar …", "opts": ["953 W/m²", "340 W/m²", "238 W/m²", "1361 W/m²"], "ans": 2}]};

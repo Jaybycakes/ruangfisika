@@ -323,4 +323,16 @@ window.QUIZ_BANKS_EN = {"pengukuran":[{"q":"The instrument used to measure the d
     {"q":"A hydrogen fuel cell produces electricity from …","opts":["Burning hydrogen","Electrolysis of water","The reaction of hydrogen and oxygen producing water and electricity","Nuclear fusion"]},
     {"q":"The capacity factor of a power plant is …","opts":["The maximum power it can produce","The ratio of actual energy to the energy it would produce running at full power 100% of the time","The conversion efficiency","The cost per kWh"]},
     {"q":"Tidal energy uses the gravitational pull of …","opts":["The Sun only","The Moon and the Sun","The Earth","Earth’s gravity"]},
-    {"q":"Why is developing renewable energy important for the future?","opts":["Only to reduce costs","To reduce dependence on fossil fuels, cut greenhouse gas emissions and improve energy security","Because the government requires it","Only for developed countries"]}]};
+    {"q":"Why is developing renewable energy important for the future?","opts":["Only to reduce costs","To reduce dependence on fossil fuels, cut greenhouse gas emissions and improve energy security","Because the government requires it","Only for developed countries"]}],
+"pemanasan-global":[{"q": "The radiation absorbed by greenhouse gases in the atmosphere is mainly …", "opts": ["Ultraviolet", "Visible light", "Infrared", "X-rays"]},
+    {"q": "Without the greenhouse effect, Earth's average surface temperature would be about …", "opts": ["15 °C", "0 °C", "−18 °C", "−100 °C"]},
+    {"q": "Earth's albedo is about 0.30. This means …", "opts": ["30% of sunlight is absorbed by the surface", "30% of sunlight is reflected back to space", "Earth's temperature rises by 30%", "30% of the atmosphere is CO₂"]},
+    {"q": "In the absorbed-energy formula S(1 − α)/4, the factor 4 appears because …", "opts": ["A sphere's surface area is 4 times its circular cross-section", "Earth rotates 4 times a day", "There are 4 seasons a year", "Light passes through 4 atmospheric layers"]},
+    {"q": "The CO₂ concentration in the atmosphere before the industrial revolution was about …", "opts": ["180 ppm", "280 ppm", "425 ppm", "560 ppm"]},
+    {"q": "By the Stefan–Boltzmann law, if an object's absolute temperature doubles, the power it radiates becomes …", "opts": ["2 times", "4 times", "8 times", "16 times"]},
+    {"q": "Which of these is NOT a greenhouse gas?", "opts": ["Carbon dioxide (CO₂)", "Methane (CH₄)", "Water vapour (H₂O)", "Nitrogen (N₂)"]},
+    {"q": "Raising CO₂ from 280 to 560 ppm adds about 3.7 W/m² of radiative forcing. Raising it from 560 to 1120 ppm adds …", "opts": ["Twice as much", "About the same amount", "Half as much", "Nothing"]},
+    {"q": "An example of ADAPTATION to climate change is …", "opts": ["Replacing coal power plants with solar", "Building sea walls and flood early-warning systems", "Saving electricity at home", "Driving private cars less"]},
+    {"q": "Coral bleaching is mainly triggered by …", "opts": ["Rising sea temperatures", "Saltier seawater", "Full-moon light", "Earthquakes"]},
+    {"q": "Sea-level rise from global warming is mainly caused by …", "opts": ["Melting Arctic sea ice alone", "Heavier rain", "Warming seawater expanding and land ice melting", "Daily tides"]},
+    {"q": "If S = 1361 W/m² and the albedo is 0.3, the average energy Earth absorbs per m² is about …", "opts": ["953 W/m²", "340 W/m²", "238 W/m²", "1361 W/m²"]}]};

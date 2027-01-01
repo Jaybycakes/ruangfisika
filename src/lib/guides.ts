@@ -309,4 +309,28 @@ export const GUIDES: Record<string, Guide> = {
       { m: b("Energi terbarukan selalu tersedia kapan saja.", "Renewable energy is always available."), c: b("Surya dan angin bersifat intermiten — lihat simulator penyimpanan 24 jam.", "Solar and wind are intermittent — see the 24-hour storage simulator.") },
     ],
   },
+  "pemanasan-global": {
+    objectives: [
+      b("Menjelaskan efek rumah kaca sebagai penyerapan dan pemancaran ulang radiasi inframerah.", "Explain the greenhouse effect as the absorption and re-emission of infrared radiation."),
+      b("Menghitung suhu efektif Bumi dari neraca energi dan hukum Stefan–Boltzmann.", "Calculate Earth's effective temperature from the energy balance and the Stefan–Boltzmann law."),
+      b("Menghubungkan kenaikan CO₂ dengan gaya radiatif dan perubahan suhu.", "Relate rising CO₂ to radiative forcing and temperature change."),
+      b("Membedakan upaya mitigasi dan adaptasi, dengan contoh di Indonesia.", "Tell mitigation from adaptation, with examples from Indonesia."),
+    ],
+    activities: [
+      { tab: b("Efek Rumah Kaca", "Greenhouse Effect"), task: b("Bandingkan tombol Pra-industri, Saat ini, dan 2× pra-industri. Minta siswa mencatat suhu dan ΔF untuk tiap keadaan.", "Compare the Pre-industrial, Today and 2× buttons. Have students record the temperature and ΔF for each.") },
+      { tab: b("Neraca Energi", "Energy Balance"), task: b("Mulai dari ε = 0, lalu naikkan. Tanyakan mengapa Tₛ tidak bergantung pada ketebalan atmosfer di model ini.", "Start at ε = 0 and raise it. Ask why Tₛ does not depend on how thick the atmosphere is in this model.") },
+      { tab: b("CO₂ & Suhu", "CO₂ & Temperature"), task: b("Tunjukkan bahwa setiap penggandaan CO₂ menambah pemanasan yang hampir sama (hubungan logaritmik).", "Show that each doubling of CO₂ adds almost the same warming (a logarithmic relationship).") },
+      { tab: b("Dampak & Solusi", "Impacts & Solutions"), task: b("Diskusi kelompok: pilih satu dampak di daerah kalian dan usulkan satu mitigasi serta satu adaptasi.", "Group discussion: pick one local impact and propose one mitigation and one adaptation step.") },
+    ],
+    questions: [
+      b("Mengapa cahaya Matahari bisa menembus atmosfer, tetapi inframerah dari Bumi sebagian tertahan?", "Why can sunlight pass through the atmosphere while some of Earth's infrared is held back?"),
+      b("Apa yang terjadi pada suhu Bumi jika albedo naik karena lebih banyak awan atau es?", "What happens to Earth's temperature if the albedo rises because of more cloud or ice?"),
+      b("Mengapa pemanasan yang terukur sekarang lebih kecil daripada suhu setimbang dalam model?", "Why is the warming measured today smaller than the model's equilibrium temperature?"),
+      b("Sebutkan satu kebiasaan di sekolah yang dapat mengurangi emisi CO₂.", "Name one habit at school that could cut CO₂ emissions."),
+    ],
+    misconceptions: [
+      { m: b("Efek rumah kaca itu selalu buruk.", "The greenhouse effect is always bad."), c: b("Tanpa efek rumah kaca alami, Bumi sekitar −18 °C. Masalahnya adalah penambahan gas rumah kaca oleh manusia yang memperkuat efek tersebut.", "Without the natural greenhouse effect Earth would be about −18 °C. The problem is the extra greenhouse gas humans add, which strengthens it.") },
+      { m: b("Pemanasan global disebabkan oleh lubang ozon.", "Global warming is caused by the ozone hole."), c: b("Lubang ozon berkaitan dengan radiasi ultraviolet; pemanasan global berkaitan dengan gas yang menyerap inframerah. Keduanya masalah berbeda.", "The ozone hole concerns ultraviolet radiation; global warming concerns gases that absorb infrared. They are separate problems.") },
+    ],
+  },
 };

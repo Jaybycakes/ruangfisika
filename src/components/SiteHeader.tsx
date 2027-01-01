@@ -17,8 +17,8 @@ export function SiteHeader() {
             <Atom className="h-5 w-5" />
           </div>
           <div className="hidden min-w-0 leading-tight sm:block">
-            <div className="truncate text-sm font-semibold text-foreground">{t("Fisika Interaktif", "Interactive Physics")}</div>
-            <div className="truncate text-[11px] text-muted-foreground">{t("SMA Kelas 10 · Kurikulum Merdeka", "Grade 10 · Merdeka Curriculum")}</div>
+            <div className="truncate text-sm font-semibold text-foreground">Ruang Fisika</div>
+            <div className="truncate text-[11px] text-muted-foreground">{t("Fisika SMA · Kurikulum Merdeka", "High School Physics · Merdeka Curriculum")}</div>
           </div>
         </Link>
 

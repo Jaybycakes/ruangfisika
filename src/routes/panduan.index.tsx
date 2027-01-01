@@ -7,11 +7,11 @@ import { useLang } from "@/lib/i18n";
 export const Route = createFileRoute("/panduan/")({
   head: () => ({
     meta: [
-      { title: "Panduan Guru — Fisika Interaktif" },
+      { title: "Panduan Guru — Ruang Fisika" },
       {
         name: "description",
         content:
-          "Panduan mengajar untuk setiap unit simulasi fisika SMA 10 Kurikulum Merdeka: tujuan pembelajaran, aktivitas simulasi, pertanyaan diskusi, miskonsepsi, dan asesmen.",
+          "Panduan mengajar untuk setiap unit simulasi fisika SMA Kurikulum Merdeka: tujuan pembelajaran, aktivitas simulasi, pertanyaan diskusi, miskonsepsi, dan asesmen.",
       },
     ],
   }),
@@ -33,7 +33,7 @@ function PanduanIndex() {
             <BookOpen className="h-3.5 w-3.5" /> {t("Panduan Guru", "Teacher Guides")}
           </div>
           <h1 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
-            {t("Panduan Mengajar Fisika SMA 10", "Grade 10 Physics Teaching Guides")}
+            {t("Panduan Mengajar Fisika SMA", "High School Physics Teaching Guides")}
           </h1>
           <p className="mt-3 max-w-2xl text-base text-muted-foreground">
             {t(
@@ -42,7 +42,7 @@ function PanduanIndex() {
             )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs">
-            <Pill><GraduationCap className="mr-1 h-3 w-3" /> {t("Kelas X · Fase E", "Grade 10 · Phase E")}</Pill>
+            <Pill><GraduationCap className="mr-1 h-3 w-3" /> {t("Fase E & F", "Phases E & F")}</Pill>
             <Pill><Clock className="mr-1 h-3 w-3" /> {t("2 × 45 menit per unit", "2 × 45 minutes per unit")}</Pill>
             <Pill>{t("Kurikulum Merdeka", "Merdeka Curriculum")}</Pill>
             <a href="/kuis-kustom.html" className="inline-flex items-center rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent hover:bg-accent/15">

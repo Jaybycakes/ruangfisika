@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="rf-i18n.js?v=3"></script>
 <script src="rf-shared.js?v=3"></script>
-<title>Kuis Kustom — Fisika Interaktif</title>
+<title>Kuis Kustom — Ruang Fisika</title>
 <link rel="stylesheet" href="rf-shared.css?v=3">
 <style>
 .kk-sem { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text3); margin:18px 0 10px; }
@@ -183,7 +183,7 @@
   function texts() {
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = S[el.dataset.t](); });
     const pt = document.getElementById('pr-title');
-    if (!pt.dataset.touched) pt.value = T('Latihan Soal Fisika Kelas 10', 'Grade 10 Physics Practice');
+    if (!pt.dataset.touched) pt.value = T('Latihan Soal Fisika SMA', 'High School Physics Practice');
   }
 
   function sel(mode) {
@@ -234,7 +234,7 @@
     const title = document.getElementById('pr-title').value || S.title();
     document.getElementById('print-area').innerHTML = `
       <div class="pr-head"><div class="pr-title">${esc(title)}</div>
-        <div class="pr-sub">${esc(T('Fisika SMA Kelas 10 · Materi: ', 'Grade 10 Physics · Topics: ') + names.join(', '))} · ${n} ${T('soal pilihan ganda', 'multiple-choice questions')}</div></div>
+        <div class="pr-sub">${esc(T('Fisika SMA · Materi: ', 'High School Physics · Topics: ') + names.join(', '))} · ${n} ${T('soal pilihan ganda', 'multiple-choice questions')}</div></div>
       <div class="pr-meta"><span>${T('Nama', 'Name')}:</span><span>${T('Kelas', 'Class')}:</span><span>${T('Tanggal', 'Date')}:</span></div>
       <p style="font-size:10pt;margin:0 0 12px">${T('Petunjuk: lingkari huruf jawaban yang paling tepat.', 'Instructions: circle the letter of the best answer.')}</p>
       ${qs.map((x, k) => `<div class="pr-q">${selected.size > 1 ? `<div class="pr-q-u">${esc(names[[...selected].indexOf(x.u)])}</div>` : ''}
