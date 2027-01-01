@@ -19,7 +19,11 @@ Object.assign(window.RF_DICT = window.RF_DICT || {}, {
 "Kode kelas":"Class code",
 "Tautan untuk siswa":"Link for students",
 "Tautan guru (rahasia)":"Teacher link (secret)",
-"Simpan tautan guru ini. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.":"Save this teacher link. Anyone with it can see student scores, and it cannot be sent again.",
+"Simpan tautan guru ini, misalnya dengan mengirimnya ke WhatsApp atau email Anda sendiri. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.":"Save this teacher link, for example by sending it to your own WhatsApp or email. Anyone with it can see student scores, and it cannot be sent again.",
+"Kirim ke WhatsApp saya":"Send to my WhatsApp",
+"Kirim ke email saya":"Send to my email",
+"Simpan tautan guru":"Save the teacher link",
+"Kirim tautan ini ke WhatsApp atau email Anda sendiri agar tetap bisa membuka hasil kelas dari perangkat lain.":"Send this link to your own WhatsApp or email so you can open the class results from another device.",
 "Salin":"Copy",
 "Tersalin":"Copied",
 "Buka hasil kelas":"Open class results",
@@ -161,8 +165,12 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="link-row"><code id="c-student"></code><button class="btn btn-outline" data-copy="c-student">Salin</button></div>
     <div class="card-title">Tautan guru (rahasia)</div>
     <div class="link-row"><code id="c-teacher"></code><button class="btn btn-outline" data-copy="c-teacher">Salin</button></div>
-    <div class="co co-amber">Simpan tautan guru ini. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.</div>
-    <div class="btns"><a class="btn btn-primary" id="c-open">Buka hasil kelas</a></div>
+    <div class="co co-amber">Simpan tautan guru ini, misalnya dengan mengirimnya ke WhatsApp atau email Anda sendiri. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.</div>
+    <div class="btns">
+      <a class="btn btn-primary" id="c-open">Buka hasil kelas</a>
+      <a class="btn btn-outline" id="c-wa" target="_blank" rel="noopener">Kirim ke WhatsApp saya</a>
+      <a class="btn btn-outline" id="c-mail">Kirim ke email saya</a>
+    </div>
   </div>
   <div class="card">
     <div class="card-title">Kelas saya di perangkat ini</div>
@@ -200,6 +208,14 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="card-title">Tautan untuk siswa</div>
     <div class="link-row"><code id="r-student"></code><button class="btn btn-outline" data-copy="r-student">Salin</button></div>
   </div>
+  <div class="card no-print">
+    <div class="card-title">Simpan tautan guru</div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:4px">Kirim tautan ini ke WhatsApp atau email Anda sendiri agar tetap bisa membuka hasil kelas dari perangkat lain.</p>
+    <div class="btns">
+      <a class="btn btn-outline" id="r-wa" target="_blank" rel="noopener">Kirim ke WhatsApp saya</a>
+      <a class="btn btn-outline" id="r-mail">Kirim ke email saya</a>
+    </div>
+  </div>
 </section>
 
 <div id="v-msg" class="co co-red hide"></div>
@@ -219,6 +235,14 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   const base = location.origin + '/kelas.html';
   const studentLink = c => base + '?kode=' + c;
   const teacherLink = (c, k) => base + '?kode=' + c + '#guru=' + k;
+  /* Let the teacher send the secret link to themselves, so it is not lost with this device. */
+  function setSendLinks(waId, mailId, c, k, title) {
+    const msg = T('Tautan guru Ruang Fisika untuk kelas "', 'Ruang Fisika teacher link for the class "') + title + '" (' + T('kode', 'code') + ' ' + c + ').\n' +
+      T('Simpan tautan ini dan jangan dibagikan ke siswa:', 'Keep this link and do not share it with students:') + '\n' + teacherLink(c, k) + '\n\n' +
+      T('Tautan untuk siswa:', 'Link for students:') + '\n' + studentLink(c);
+    $(waId).href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    $(mailId).href = 'mailto:?subject=' + encodeURIComponent(T('Tautan guru Ruang Fisika', 'Ruang Fisika teacher link') + ' · ' + c) + '&body=' + encodeURIComponent(msg);
+  }
   window.addEventListener('hashchange', () => location.reload());
   const MINE = 'rf-kelas-saya';
   const mine = () => { try { return JSON.parse(localStorage.getItem(MINE)) || []; } catch (e) { return []; } };
@@ -269,6 +293,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
         $('c-student').textContent = studentLink(r.kode);
         $('c-teacher').textContent = teacherLink(r.kode, r.kunci);
         $('c-open').href = teacherLink(r.kode, r.kunci);
+        setSendLinks('c-wa', 'c-mail', r.kode, r.kunci, r.kelas.title);
         $('c-done').classList.remove('hide'); renderMine();
         $('c-done').scrollIntoView({ behavior: 'smooth' });
       } catch (e) {
@@ -326,6 +351,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     const k = data.kelas;
     $('r-title').textContent = k.title + ' · ' + T('Kode', 'Code') + ' ' + k.code + ' · ' + k.units.map(unitName).join(', ');
     $('r-student').textContent = studentLink(k.code);
+    setSendLinks('r-wa', 'r-mail', k.code, key, k.title);
     const by = new Map();
     data.hasil.sort((a, b) => a.at - b.at).forEach(r => {
       const id = r.name.toLowerCase();
