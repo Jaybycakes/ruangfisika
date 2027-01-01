@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 7: Usaha &amp; Energi — Ruang Fisika</title>
 <style>
@@ -122,20 +122,20 @@ tr:last-child td{border-bottom:none}
 ══════════════════════════════════════ -->
 <div class="sec active" id="s-usaha">
   <div class="sec-title">Usaha &amp; Energi</div>
-  <div class="sec-desc">Usaha adalah perubahan energi. Hukum kekekalan energi: Eₘ = Eₖ + Eₚ = konstan (tanpa gesekan).</div>
+  <div class="sec-desc">Usaha adalah energi yang dipindahkan oleh gaya saat benda berpindah; usaha total sama dengan perubahan energi kinetik (W = ΔEₖ). Hukum kekekalan energi mekanik: Eₘ = Eₖ + Eₚ = konstan jika hanya gaya konservatif (misalnya gravitasi) yang melakukan usaha.</div>
 
   <div class="card">
     <div class="card-title">Kalkulator Usaha</div>
     <div class="two">
       <div>
         <div class="fm">W = F · Δx · cos θ</div>
-        <div class="cr"><label>Gaya F (N)</label><input type="range" id="uF" min="1" max="200" value="50" oninput="calcUsaha()"><span class="cv" id="uFv">50 N</span></div>
-        <div class="cr"><label>Perpindahan Δx (m)</label><input type="range" id="udx" min="0" max="20" value="5" step="0.5" oninput="calcUsaha()"><span class="cv" id="udxv">5 m</span></div>
-        <div class="cr"><label>Sudut θ (°)</label><input type="range" id="uth" min="0" max="90" value="0" oninput="calcUsaha()"><span class="cv" id="uthv">0°</span></div>
+        <div class="cr"><label for="uF">Gaya F (N)</label><input type="range" id="uF" min="1" max="200" value="50" oninput="calcUsaha()"><span class="cv" id="uFv">50 N</span></div>
+        <div class="cr"><label for="udx">Perpindahan Δx (m)</label><input type="range" id="udx" min="0" max="20" value="5" step="0.5" oninput="calcUsaha()"><span class="cv" id="udxv">5 m</span></div>
+        <div class="cr"><label for="uth">Sudut θ (°)</label><input type="range" id="uth" min="0" max="90" value="0" oninput="calcUsaha()"><span class="cv" id="uthv">0°</span></div>
       </div>
       <div id="usaha-res"></div>
     </div>
-    <canvas id="usaha-c" height="110" class="cv-bg" style="margin-top:12px"></canvas>
+    <canvas id="usaha-c" role="img" aria-label="Diagram usaha: balok berpindah sejauh Δx ditarik gaya F yang membentuk sudut θ" height="110" class="cv-bg" style="margin-top:12px"></canvas>
   </div>
 
   <div class="card">
@@ -145,9 +145,9 @@ tr:last-child td{border-bottom:none}
         <div class="fm">Eₖ = ½mv²</div>
         <div class="fm">Eₚ = mgh</div>
         <div class="fm">Eₚₑₗ = ½kx²</div>
-        <div class="cr" style="margin-top:10px"><label>Massa m (kg)</label><input type="range" id="em" min="1" max="50" value="10" oninput="calcE()"><span class="cv" id="emv">10 kg</span></div>
-        <div class="cr"><label>Kecepatan v (m/s)</label><input type="range" id="ev" min="0" max="30" value="10" oninput="calcE()"><span class="cv" id="evv">10 m/s</span></div>
-        <div class="cr"><label>Ketinggian h (m)</label><input type="range" id="eh" min="0" max="50" value="5" oninput="calcE()"><span class="cv" id="ehv">5 m</span></div>
+        <div class="cr" style="margin-top:10px"><label for="em">Massa m (kg)</label><input type="range" id="em" min="1" max="50" value="10" oninput="calcE()"><span class="cv" id="emv">10 kg</span></div>
+        <div class="cr"><label for="ev">Kecepatan v (m/s)</label><input type="range" id="ev" min="0" max="30" value="10" oninput="calcE()"><span class="cv" id="evv">10 m/s</span></div>
+        <div class="cr"><label for="eh">Ketinggian h (m)</label><input type="range" id="eh" min="0" max="50" value="5" oninput="calcE()"><span class="cv" id="ehv">5 m</span></div>
       </div>
       <div>
         <div id="e-bars">
@@ -183,11 +183,11 @@ tr:last-child td{border-bottom:none}
     <div class="card-title">Parameter</div>
     <div class="two">
       <div>
-        <div class="cr"><label>Massa m (kg)</label><input type="range" id="rcm" min="10" max="500" value="100" step="10" oninput="updateRC()"><span class="cv" id="rcmv">100 kg</span></div>
-        <div class="cr"><label>Ketinggian awal h₀ (m)</label><input type="range" id="rch0" min="10" max="80" value="40" oninput="updateRC()"><span class="cv" id="rch0v">40 m</span></div>
-        <div class="cr"><label>Kecepatan awal v₀ (m/s)</label><input type="range" id="rcv0" min="0" max="20" value="0" oninput="updateRC()"><span class="cv" id="rcv0v">0 m/s</span></div>
+        <div class="cr"><label for="rcm">Massa m (kg)</label><input type="range" id="rcm" min="10" max="500" value="100" step="10" oninput="updateRC()"><span class="cv" id="rcmv">100 kg</span></div>
+        <div class="cr"><label for="rch0">Ketinggian awal h₀ (m)</label><input type="range" id="rch0" min="10" max="80" value="40" oninput="updateRC()"><span class="cv" id="rch0v">40 m</span></div>
+        <div class="cr"><label for="rcv0">Kecepatan awal v₀ (m/s)</label><input type="range" id="rcv0" min="0" max="20" value="0" oninput="updateRC()"><span class="cv" id="rcv0v">0 m/s</span></div>
         <div class="cr">
-          <label>Gesekan aktif</label>
+          <label for="rc-fric">Gesekan aktif</label>
           <input type="checkbox" id="rc-fric" onchange="updateRC()">
           <span style="font-size:12px;color:var(--text2)">Model sederhana: 18% Eₘ hilang sepanjang lintasan</span>
         </div>
@@ -198,7 +198,7 @@ tr:last-child td{border-bottom:none}
 
   <div class="card" style="padding:12px">
     <div class="card-title">Lintasan &amp; Energi Real-time</div>
-    <canvas id="rc-c" height="260" class="cv-bg"></canvas>
+    <canvas id="rc-c" role="img" aria-label="Animasi kereta roller coaster di lintasan naik-turun dengan pita energi kinetik, potensial, dan energi hilang" height="260" class="cv-bg"></canvas>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px">
       <span><span style="color:var(--Ek)">■</span> Eₖ kinetik</span>
       <span><span style="color:var(--Ep)">■</span> Eₚ potensial</span>
@@ -219,12 +219,15 @@ tr:last-child td{border-bottom:none}
     <div class="card-title">Parameter Bandul</div>
     <div class="two">
       <div>
-        <div class="cr"><label>Panjang tali L (m)</label><input type="range" id="bL" min="0.3" max="3" value="1" step="0.1" oninput="resetBandul()"><span class="cv" id="bLv">1.0 m</span></div>
-        <div class="cr"><label>Massa m (kg)</label><input type="range" id="bm" min="0.1" max="5" value="1" step="0.1" oninput="resetBandul()"><span class="cv" id="bmv">1.0 kg</span></div>
-        <div class="cr"><label>Sudut awal θ₀ (°)</label><input type="range" id="bth" min="5" max="60" value="30" oninput="resetBandul()"><span class="cv" id="bthv">30°</span></div>
+        <div class="cr"><label for="bL">Panjang tali L (m)</label><input type="range" id="bL" min="0.3" max="3" value="1" step="0.1" oninput="resetBandul()"><span class="cv" id="bLv">1.0 m</span></div>
+        <div class="cr"><label for="bm">Massa m (kg)</label><input type="range" id="bm" min="0.1" max="5" value="1" step="0.1" oninput="resetBandul()"><span class="cv" id="bmv">1.0 kg</span></div>
+        <div class="cr"><label for="bth">Sudut awal θ₀ (°)</label><input type="range" id="bth" min="5" max="60" value="30" oninput="resetBandul()"><span class="cv" id="bthv">30°</span></div>
         <div class="cr">
-          <label>Redaman (gesekan udara)</label>
+          <label for="b-damp">Redaman (gesekan udara)</label>
           <input type="checkbox" id="b-damp" onchange="resetBandul()">
+        </div>
+        <div class="btns" style="margin-top:8px">
+          <button class="btn btn-outline" id="b-pause" onclick="toggleBandul()">⏸ Jeda</button>
         </div>
       </div>
       <div class="pills" id="b-pills"></div>
@@ -234,8 +237,8 @@ tr:last-child td{border-bottom:none}
   <div class="card" style="padding:12px">
     <div class="card-title">Animasi &amp; Grafik Energi</div>
     <div class="two">
-      <canvas id="b-anim" height="220" class="cv-bg"></canvas>
-      <canvas id="b-graph" height="220" class="cv-bg"></canvas>
+      <canvas id="b-anim" role="img" aria-label="Animasi bandul yang berayun dengan panah kecepatan dan tinggi h" height="220" class="cv-bg"></canvas>
+      <canvas id="b-graph" role="img" aria-label="Grafik energi kinetik, potensial, dan mekanik bandul terhadap waktu" height="220" class="cv-bg"></canvas>
     </div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px">
       <span><span style="color:var(--Ek)">■</span> Eₖ</span>
@@ -257,9 +260,9 @@ tr:last-child td{border-bottom:none}
     <div class="two">
       <div>
         <div class="fm">Eₚₑₗ = ½kx²   |   Eₖ = ½mv²   |   Eₘ = ½kA²</div>
-        <div class="cr" style="margin-top:8px"><label>Konstanta k (N/m)</label><input type="range" id="pk" min="5" max="200" value="40" oninput="resetPegas()"><span class="cv" id="pkv">40 N/m</span></div>
-        <div class="cr"><label>Massa m (kg)</label><input type="range" id="pm" min="0.1" max="5" value="1" step="0.1" oninput="resetPegas()"><span class="cv" id="pmv">1.0 kg</span></div>
-        <div class="cr"><label>Amplitudo A (cm)</label><input type="range" id="pA" min="2" max="25" value="10" oninput="resetPegas()"><span class="cv" id="pAv">10 cm</span></div>
+        <div class="cr" style="margin-top:8px"><label for="pk">Konstanta k (N/m)</label><input type="range" id="pk" min="5" max="200" value="40" oninput="resetPegas()"><span class="cv" id="pkv">40 N/m</span></div>
+        <div class="cr"><label for="pm">Massa m (kg)</label><input type="range" id="pm" min="0.1" max="5" value="1" step="0.1" oninput="resetPegas()"><span class="cv" id="pmv">1.0 kg</span></div>
+        <div class="cr"><label for="pA">Amplitudo A (cm)</label><input type="range" id="pA" min="2" max="25" value="10" oninput="resetPegas()"><span class="cv" id="pAv">10 cm</span></div>
       </div>
       <div class="pills" id="p-pills"></div>
     </div>
@@ -268,7 +271,7 @@ tr:last-child td{border-bottom:none}
   <div class="card" style="padding:12px">
     <div class="card-title">Animasi &amp; Bar Energi</div>
     <div class="two">
-      <canvas id="p-anim" height="220" class="cv-bg"></canvas>
+      <canvas id="p-anim" role="img" aria-label="Animasi beban yang berosilasi pada pegas vertikal" height="220" class="cv-bg"></canvas>
       <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px">
         <div class="card-title" style="margin:0">Energi saat ini</div>
         <div class="ebar-wrap" id="p-ebar" style="height:160px"></div>
@@ -279,7 +282,7 @@ tr:last-child td{border-bottom:none}
 
   <div class="card">
     <div class="card-title">Grafik x(t), v(t), E(t)</div>
-    <canvas id="p-graph" height="180" class="cv-bg"></canvas>
+    <canvas id="p-graph" role="img" aria-label="Grafik simpangan x, kecepatan v, dan energi terhadap waktu untuk sistem pegas" height="180" class="cv-bg"></canvas>
   </div>
 </div>
 
@@ -295,20 +298,20 @@ tr:last-child td{border-bottom:none}
     <div class="fm">Wf = −fₖ · d = −μₖmg cosθ · d &nbsp;|&nbsp; Eₘ₂ = Eₘ₁ + Wf</div>
     <div class="two" style="margin-top:10px">
       <div>
-        <div class="cr"><label>Massa m (kg)</label><input type="range" id="fm" min="1" max="30" value="5" oninput="updateFric()"><span class="cv" id="fmv">5 kg</span></div>
-        <div class="cr"><label>Sudut bidang θ (°)</label><input type="range" id="fth" min="10" max="70" value="30" oninput="updateFric()"><span class="cv" id="fthv">30°</span></div>
-        <div class="cr"><label>Koef. gesekan μₖ</label><input type="range" id="fmu" min="0" max="0.8" value="0.2" step="0.05" oninput="updateFric()"><span class="cv" id="fmuv">0.20</span></div>
-        <div class="cr"><label>Panjang lintasan d (m)</label><input type="range" id="fd" min="1" max="20" value="8" oninput="updateFric()"><span class="cv" id="fdv">8 m</span></div>
+        <div class="cr"><label for="fm">Massa m (kg)</label><input type="range" id="fm" min="1" max="30" value="5" oninput="updateFric()"><span class="cv" id="fmv">5 kg</span></div>
+        <div class="cr"><label for="fth">Sudut bidang θ (°)</label><input type="range" id="fth" min="10" max="70" value="30" oninput="updateFric()"><span class="cv" id="fthv">30°</span></div>
+        <div class="cr"><label for="fmu">Koef. gesekan μₖ</label><input type="range" id="fmu" min="0" max="0.8" value="0.2" step="0.05" oninput="updateFric()"><span class="cv" id="fmuv">0.20</span></div>
+        <div class="cr"><label for="fd">Panjang lintasan d (m)</label><input type="range" id="fd" min="1" max="20" value="8" oninput="updateFric()"><span class="cv" id="fdv">8 m</span></div>
       </div>
       <div class="pills" id="f-pills"></div>
     </div>
-    <canvas id="f-c" height="220" class="cv-bg" style="margin-top:12px"></canvas>
+    <canvas id="f-c" role="img" aria-label="Diagram balok meluncur di bidang miring dengan sudut θ dan gaya gesek" height="220" class="cv-bg" style="margin-top:12px"></canvas>
     <div id="f-info" style="margin-top:10px"></div>
   </div>
 
   <div class="card">
     <div class="card-title">Perbandingan: Tanpa vs Dengan Gesekan</div>
-    <canvas id="f-compare" height="140" class="cv-bg"></canvas>
+    <canvas id="f-compare" role="img" aria-label="Diagram batang: energi kinetik akhir tanpa gesekan, dengan gesekan, dan energi yang hilang" height="140" class="cv-bg"></canvas>
     <div id="f-compare-info" style="margin-top:8px"></div>
   </div>
 </div>
@@ -332,17 +335,17 @@ tr:last-child td{border-bottom:none}
       .sc-btn{padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;border:1px solid var(--bd2);background:var(--bg3);color:var(--text);transition:.15s}
       .sc-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
     </style>
-    <canvas id="sc-c" height="220" class="cv-bg"></canvas>
+    <canvas id="sc-c" role="img" aria-label="Animasi skenario konversi energi yang dipilih" height="220" class="cv-bg"></canvas>
     <div id="sc-info" style="margin-top:12px"></div>
   </div>
 
   <div class="card">
     <div class="card-title">Efisiensi Energi</div>
     <div class="fm">η = (E_keluaran / E_masukan) × 100%</div>
-    <div class="cr" style="margin-top:10px"><label>Energi masukan (J)</label><input type="range" id="ein" min="100" max="5000" value="1000" step="100" oninput="calcEff()"><span class="cv" id="einv">1000 J</span></div>
-    <div class="cr"><label>Efisiensi η (%)</label><input type="range" id="eeta" min="10" max="99" value="80" oninput="calcEff()"><span class="cv" id="eetav">80%</span></div>
+    <div class="cr" style="margin-top:10px"><label for="ein">Energi masukan (J)</label><input type="range" id="ein" min="100" max="5000" value="1000" step="100" oninput="calcEff()"><span class="cv" id="einv">1000 J</span></div>
+    <div class="cr"><label for="eeta">Efisiensi η (%)</label><input type="range" id="eeta" min="10" max="99" value="80" oninput="calcEff()"><span class="cv" id="eetav">80%</span></div>
     <div id="eff-res" style="margin-top:10px"></div>
-    <canvas id="eff-c" height="60" class="cv-bg" style="margin-top:10px"></canvas>
+    <canvas id="eff-c" role="img" aria-label="Pita efisiensi: bagian energi yang berguna dan yang hilang" height="60" class="cv-bg" style="margin-top:10px"></canvas>
   </div>
 
   <div class="card">
@@ -354,7 +357,7 @@ tr:last-child td{border-bottom:none}
       <tr><td>Panel surya (PV)</td><td>Cahaya matahari</td><td>Listrik</td><td>18–25%</td></tr>
       <tr><td>Mesin bensin</td><td>Kimia (BBM)</td><td>Mekanik</td><td>25–35%</td></tr>
       <tr><td>Lampu LED</td><td>Listrik</td><td>Cahaya</td><td>sekitar 30–50%</td></tr>
-      <tr><td>Otot manusia</td><td>Kimia (ATP)</td><td>Mekanik</td><td>25–30%</td></tr>
+      <tr><td>Otot manusia</td><td>Kimia (ATP)</td><td>Mekanik</td><td>sekitar 20–25%</td></tr>
     </table>
   </div>
 </div>
@@ -379,8 +382,8 @@ function go(id, el) {
   requestAnimationFrame(() => requestAnimationFrame(() => initActive()));
 }
 function cancelAll() {
-  [rcRAF, bRAF, pRAF].forEach(r => r && cancelAnimationFrame(r));
-  rcRAF = bRAF = pRAF = null;
+  [rcRAF, bRAF, pRAF, scRAF2].forEach(r => r && cancelAnimationFrame(r));
+  rcRAF = bRAF = pRAF = scRAF2 = null;
 }
 function initActive() {
   const id = document.querySelector('.sec.active')?.id;
@@ -397,7 +400,7 @@ function initActive() {
 ═══════════════════════════════════════════ */
 function gc(id, h) {
   const cv = document.getElementById(id);
-  const W  = cv.offsetWidth || cv.parentElement?.offsetWidth || 480;
+  const W  = fitWidth(cv, 480);
   const dpr = window.devicePixelRatio || 1;
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(h*dpr)) {
     cv.width  = Math.round(W * dpr);
@@ -408,6 +411,16 @@ function gc(id, h) {
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return { W, H: h, ctx };
+}
+// Width available to a canvas. Block parent: its content box (clientWidth minus padding).
+// Grid/flex parent (e.g. the .two columns): the canvas's own cell, measured at width:100%.
+function fitWidth(cv, fb) {
+  const p = cv.parentElement; if (!p) return fb;
+  const cs = getComputedStyle(p);
+  let w;
+  if (/grid|flex/.test(cs.display)) { cv.style.width = '100%'; w = cv.clientWidth; }
+  else w = p.clientWidth - (parseFloat(cs.paddingLeft)||0) - (parseFloat(cs.paddingRight)||0);
+  return w > 0 ? Math.floor(w) : fb;
 }
 const dark   = () => matchMedia('(prefers-color-scheme:dark)').matches;
 const TC     = () => dark() ? '#c5c2ba' : '#28271f';
@@ -457,12 +470,14 @@ function calcUsaha() {
   document.getElementById('uFv').textContent  = F + ' N';
   document.getElementById('udxv').textContent = dx + ' m';
   document.getElementById('uthv').textContent = th + '°';
-  const W = F * dx * Math.cos(th * Math.PI / 180);
+  const cosT = th === 90 ? 0 : Math.cos(th * Math.PI / 180);   // exact 0 at 90°
+  const W = F * dx * cosT;
   document.getElementById('usaha-res').innerHTML =
     `<div class="fm">W = ${F} × ${dx} × cos${th}°</div>
      <div class="fm" style="color:var(--Em);font-size:14px;font-weight:700">W = ${W.toFixed(1)} J</div>
      <div class="co ${W>0?'co-green':W<0?'co-red':'co-amber'}" style="margin-top:6px">
-       ${W>0?'Usaha positif: gaya searah perpindahan, energi bertambah':
+       ${dx===0?'Usaha nol: benda tidak berpindah (Δx = 0)':
+         W>0?'Usaha positif: komponen gaya searah perpindahan, energi benda bertambah':
          W<0?'Usaha negatif: gaya berlawanan arah, energi berkurang':
              'Usaha nol: gaya tegak lurus perpindahan'}
      </div>`;
@@ -482,6 +497,18 @@ function calcUsaha() {
   const bx = 40, bw = 44, bh = 34;
   const progress = Math.min(0.7, dx / 22);
   const objX = bx + progress * (cW - 140);
+  // Start position (ghost) and displacement arrow Δx
+  ctx.strokeStyle = dark_ ? '#666' : '#aaa'; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+  ctx.strokeRect(bx, cy - bh, bw, bh); ctx.setLineDash([]);
+  if (objX - bx > 12) {
+    const ay = cy + 14;
+    ctx.strokeStyle = Ep_col(); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(bx, ay); ctx.lineTo(objX, ay); ctx.stroke();
+    ctx.fillStyle = Ep_col();
+    ctx.beginPath(); ctx.moveTo(objX, ay); ctx.lineTo(objX-7, ay-4); ctx.lineTo(objX-7, ay+4); ctx.closePath(); ctx.fill();
+    ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('Δx = ' + dx + ' m', (bx + objX) / 2, ay - 4);
+  }
   ctx.fillStyle = dark_ ? '#4a4a46' : '#d0cdc8';
   ctx.beginPath(); ctx.roundRect(objX, cy - bh, bw, bh, 4); ctx.fill();
   ctx.fillStyle = dark_ ? '#888' : '#666'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
@@ -496,8 +523,10 @@ function calcUsaha() {
   ctx.fillStyle = Ek_col();
   const a = Math.atan2(fey-fay, fex-fax);
   ctx.beginPath(); ctx.moveTo(fex,fey); ctx.lineTo(fex-10*Math.cos(a-0.35),fey-10*Math.sin(a-0.35)); ctx.lineTo(fex-10*Math.cos(a+0.35),fey-10*Math.sin(a+0.35)); ctx.closePath(); ctx.fill();
-  ctx.font = '11px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText(`F=${F}N, θ=${th}°`, fex+4, fey);
+  ctx.font = '11px system-ui';
+  const lbl = `F=${F}N, θ=${th}°`, roomRight = fex + 4 + ctx.measureText(lbl).width < cW - 2;
+  ctx.textAlign = roomRight ? 'left' : 'right';
+  ctx.fillText(lbl, roomRight ? fex + 4 : cW - 2, Math.max(12, roomRight ? fey : fey - 8));
 
   // W label
   ctx.fillStyle = Em_col(); ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
@@ -563,8 +592,11 @@ function updateRC() {
   const Em0  = 0.5 * m * v0 * v0 + m * g * h0;
   const hNorm0 = trackH(0);
 
+  const vTop = Math.sqrt(2 * Em0 / m);     // speed if all Eₘ were kinetic
+  let vPrev = v0;
   function draw() {
-    rcT = (rcT + 0.004) % 1;
+    // advance faster where the cart is faster (visual pace only; energies are exact)
+    rcT = (rcT + 0.0012 + 0.0045 * vPrev / vTop) % 1;
     const { W, H, ctx } = gc('rc-c', 260);
     ctx.clearRect(0, 0, W, H);
     const dark_ = dark();
@@ -613,6 +645,7 @@ function updateRC() {
     }
     const Elostnow = Em0 - Epnow - Eknow;
     const vnow = Math.sqrt(Math.max(0, 2 * Eknow / m));
+    vPrev = vnow;
 
     // Cart
     const cx = toX(rcT), cy2 = toY(hn) - 8;
@@ -665,12 +698,25 @@ function updateRC() {
 /* ═══════════════════════════════════════════
    3. BANDUL
 ═══════════════════════════════════════════ */
-let bRAF = null, bT = 0;
+let bRAF = null, bT = 0, bDraw = null, bPaused = false;
 const bHistory = [];
+
+function setPauseLabel() {
+  const b = document.getElementById('b-pause');
+  if (b) b.textContent = bPaused ? '▶ Lanjut' : '⏸ Jeda';
+}
+function toggleBandul() {
+  if (!bDraw) return;
+  bPaused = !bPaused;
+  if (bPaused) { if (bRAF) cancelAnimationFrame(bRAF); bRAF = null; }
+  else bRAF = requestAnimationFrame(bDraw);
+  setPauseLabel();
+}
 
 function resetBandul() {
   bT = 0; bHistory.length = 0;
   if (bRAF) cancelAnimationFrame(bRAF);
+  bPaused = false; setPauseLabel();
 
   const L    = +document.getElementById('bL').value;
   const m    = +document.getElementById('bm').value;
@@ -689,8 +735,8 @@ function resetBandul() {
 
   pills('b-pills', [
     ['Eₘ total', fmtJ(Em0), Em_col()],
-    ['Periode T', T.toFixed(2)+' s', null],
-    ['h₀ (max)', h0.toFixed(3)+' m', null],
+    ['T = 2π√(L/g)', T.toFixed(2)+' s', null],
+    ['h₀ (maks)', h0.toFixed(3)+' m', null],
     ['ω₀', w0.toFixed(2)+' rad/s', null],
   ]);
 
@@ -731,23 +777,28 @@ function resetBandul() {
     grad.addColorStop(1, dark_?'#b04010':'#802010');
     ac.fillStyle = grad;
     ac.beginPath(); ac.arc(bx, by, r, 0, Math.PI*2); ac.fill();
-    // Velocity arrow
-    const vScale = Math.min(40, v * 8);
+    // Velocity arrow, tangent to the arc (speed from energy: v = √(2Eₖ/m))
+    const vE = Math.sqrt(2 * Ek / m);
+    const vScale = Math.min(40, vE * 8);
     if (vScale > 2) {
       const vDir = omega > 0 ? 1 : -1;
+      const ux = vDir * Math.cos(theta), uy = -vDir * Math.sin(theta); // canvas y points down
+      const exv = bx + ux * vScale, eyv = by + uy * vScale;
       ac.strokeStyle = Ek_col(); ac.lineWidth = 2;
-      ac.beginPath(); ac.moveTo(bx, by); ac.lineTo(bx + vDir * vScale, by); ac.stroke();
+      ac.beginPath(); ac.moveTo(bx, by); ac.lineTo(exv, eyv); ac.stroke();
       ac.fillStyle = Ek_col();
-      const ad = vDir > 0 ? 0 : Math.PI;
-      ac.beginPath(); ac.moveTo(bx+vDir*vScale, by); ac.lineTo(bx+vDir*vScale-8*Math.cos(ad-0.4), by-8*Math.sin(ad-0.4)); ac.lineTo(bx+vDir*vScale-8*Math.cos(ad+0.4), by-8*Math.sin(ad+0.4)); ac.closePath(); ac.fill();
+      const ad = Math.atan2(uy, ux);
+      ac.beginPath(); ac.moveTo(exv, eyv); ac.lineTo(exv-8*Math.cos(ad-0.4), eyv-8*Math.sin(ad-0.4)); ac.lineTo(exv-8*Math.cos(ad+0.4), eyv-8*Math.sin(ad+0.4)); ac.closePath(); ac.fill();
     }
     // Height indicator
     const baseY = pivY + scaleL * L;
     ac.strokeStyle = Ep_col(); ac.lineWidth = 1; ac.setLineDash([3,3]);
     ac.beginPath(); ac.moveTo(bx, by); ac.lineTo(bx, baseY); ac.stroke();
     ac.setLineDash([]);
-    ac.fillStyle = Ep_col(); ac.font = '10px system-ui'; ac.textAlign = 'left';
-    ac.fillText('h='+h.toFixed(3)+'m', bx+6, (by+baseY)/2+4);
+    ac.fillStyle = Ep_col(); ac.font = '10px system-ui';
+    const hLeft = bx > aW/2;                       // keep the label on the inner side of the bob
+    ac.textAlign = hLeft ? 'right' : 'left';
+    ac.fillText('h='+h.toFixed(3)+'m', hLeft ? bx-6 : bx+6, (by+baseY)/2+4);
     // Energy labels
     ac.font = '11px system-ui'; ac.textAlign = 'left';
     ac.fillStyle = Ek_col(); ac.fillText('Eₖ='+fmtJ(Ek), 6, aH-24);
@@ -781,8 +832,9 @@ function resetBandul() {
     gc2.textAlign = 'right';
     gc2.fillText(damp?'(teredam)':'(ideal)', gW-4, 13);
 
-    bRAF = requestAnimationFrame(draw);
+    if (!bPaused) bRAF = requestAnimationFrame(draw);
   }
+  bDraw = draw;
   draw();
 }
 
@@ -823,7 +875,7 @@ function resetPegas() {
     const Ep = 0.5 * k * x * x;
     const Ek = 0.5 * m * v * v;
 
-    pHistory.push({ x, v, Ek, Ep });
+    pHistory.push({ x, v, Ek, Ep, Em: Ek + Ep });
     if (pHistory.length > histLen) pHistory.shift();
 
     // ── Spring animation ──
@@ -962,6 +1014,7 @@ function updateFric() {
   const Em1  = Em0 + Wf;                       // energy at bottom
   const Ek1  = slides ? Math.max(0, Em1) : 0; // all remaining = kinetic at bottom
   const v1   = Math.sqrt(2 * Ek1 / m);
+  const lost = slides ? Ep0 - Ek1 : 0;         // block at rest: nothing converted to heat
 
   pills('f-pills', [
     ['Eₚ awal', fmtJ(Ep0), Ep_col()],
@@ -972,21 +1025,15 @@ function updateFric() {
 
   document.getElementById('f-info').innerHTML = !slides ?
     `<div class="fm">N = mg cosθ = ${m}×9.8×cos${th}° = ${N.toFixed(1)} N</div>
-     <div class="fm">tan θ = tan${th}° = ${Math.tan(thR).toFixed(2)} ≤ μₖ = ${mu}</div>
-     <div class="co co-amber" style="margin-top:6px">Benda tidak meluncur (μₖ ≥ tan θ)</div>` :
+     <div class="fm">tan θ = tan${th}° = ${Math.tan(thR).toFixed(2)} ≤ μ = ${mu.toFixed(2)}</div>
+     <div class="co co-amber" style="margin-top:6px">Benda tidak meluncur (μ ≥ tan θ). Di model ini μₛ = μₖ = μ; gesekan statis menahan benda sehingga Eₚ tidak berubah.</div>` :
     `<div class="fm">N = mg cosθ = ${m}×9.8×cos${th}° = ${N.toFixed(1)} N</div>
-     <div class="fm">fₖ = μₖN = ${mu}×${N.toFixed(1)} = ${fk.toFixed(1)} N</div>
+     <div class="fm">fₖ = μₖN = ${mu.toFixed(2)}×${N.toFixed(1)} = ${fk.toFixed(1)} N</div>
      <div class="fm">W_gesek = −fₖ×d = −${fk.toFixed(1)}×${d} = ${Wf.toFixed(1)} J</div>
      <div class="fm">Eₖ akhir = Eₘ₀ + W_gesek = ${Em0.toFixed(1)} + (${Wf.toFixed(1)}) = ${Ek1.toFixed(1)} J</div>
      <div class="co ${mu===0?'co-green':'co-amber'}" style="margin-top:6px">
        ${mu===0?'Tanpa gesekan: semua energi potensial → kinetik (100%)':
          `${((1-Ek1/Ep0)*100).toFixed(0)}% energi hilang akibat gesekan → panas`}
-     </div>
-     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-       <div class="pill"><div class="pl">Eₚ awal</div><div class="pv" style="color:var(--Ep)">${fmtJ(Ep0)}</div></div>
-       <div class="pill"><div class="pl">W gesekan</div><div class="pv" style="color:var(--Ef)">${fmtJ(Wf)}</div></div>
-       <div class="pill"><div class="pl">Eₖ akhir</div><div class="pv" style="color:var(--Ek)">${fmtJ(Ek1)}</div></div>
-       <div class="pill"><div class="pl">v akhir</div><div class="pv" style="color:var(--Ek)">${v1.toFixed(2)} m/s</div></div>
      </div>`;
 
   // Incline diagram
@@ -997,42 +1044,49 @@ function updateFric() {
   // Reserve bottom 52px for energy labels — ramp lives above that
   const labelZoneY = H - 52;
 
-  // Ramp geometry (top ~12%, bottom ~labelZoneY - small margin)
+  // Ramp drawn at the real angle θ; the angle sits at the bottom vertex
   const rx = W*0.08,  ry = labelZoneY - 10;
-  const tx = W*0.82,  ty = H*0.10;
+  const maxRun = W - rx - 74, maxRise = ry - H*0.10;
+  const run = Math.min(maxRun, maxRise / Math.tan(thR)), rise = run * Math.tan(thR);
+  const tx = rx + run, ty = ry - rise;
   ctx.fillStyle = dark_?'#3a3634':'#c4bfb8';
   ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(tx,ty); ctx.lineTo(tx,ry); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = dark_?'#666':'#888'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(tx,ty); ctx.stroke();
 
-  // Angle arc
+  // Angle arc at the bottom vertex
   ctx.strokeStyle = TC(); ctx.lineWidth=1;
-  ctx.beginPath(); ctx.arc(tx,ry,30,-Math.PI/2,-(Math.PI/2+thR),true); ctx.stroke();
-  ctx.fillStyle=TC(); ctx.font='12px system-ui'; ctx.textAlign='center';
-  ctx.fillText(th+'°', tx-22, ry-12);
+  ctx.beginPath(); ctx.arc(rx,ry,30,0,-thR,true); ctx.stroke();
+  ctx.fillStyle=TC(); ctx.font='12px system-ui'; ctx.textAlign='left';
+  ctx.fillText(th+'°', rx+34*Math.cos(thR/2)+2, ry-34*Math.sin(thR/2)+5);
 
-  // Block at top (start)
+  // Blocks resting on the slope: s = fraction of the slope from the bottom
   const bw=28, bh=22;
-  const startX=tx-40, startY=ty+2;
-  ctx.fillStyle=dark_?'#5588e6':'#1a56c4';
-  ctx.beginPath(); ctx.roundRect(startX, startY, bw, bh, 3); ctx.fill();
-  ctx.fillStyle='#fff'; ctx.font='9px system-ui'; ctx.textAlign='center';
-  ctx.fillText('START', startX+bw/2, startY+bh/2+3);
+  const onSlope = (s, fill, label) => {
+    ctx.save(); ctx.translate(rx + s*run, ry - s*rise); ctx.rotate(-thR);
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(-bw/2, -bh, bw, bh, 3); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='9px system-ui'; ctx.textAlign='center';
+    ctx.fillText(label, 0, -bh/2+3);
+    ctx.restore();
+  };
+  const sTop = 1 - (bw/2+4)/Math.hypot(run,rise), sBot = (bw/2+34)/Math.hypot(run,rise);
+  onSlope(sTop, dark_?'#5588e6':'#1a56c4', 'AWAL');
+  if (slides) onSlope(sBot, dark_?'#e05050':'#b01e1e', 'AKHIR');
 
-  // Block at bottom (end)
-  const endX=rx+20, endY=ry-bh-2;
-  ctx.fillStyle=dark_?'#e05050':'#b01e1e';
-  ctx.beginPath(); ctx.roundRect(endX, endY, bw, bh, 3); ctx.fill();
-  ctx.fillStyle='#fff'; ctx.textAlign='center';
-  ctx.fillText('END', endX+bw/2, endY+bh/2+3);
-
-  // Friction arrow along ramp
-  const midX=(startX+endX)/2+14, midY=(startY+endY)/2+11;
-  ctx.strokeStyle=Ef_col(); ctx.lineWidth=2; ctx.setLineDash([]);
-  const rAngle=Math.atan2(ty-ry,tx-rx);
-  ctx.beginPath(); ctx.moveTo(midX,midY); ctx.lineTo(midX+20*Math.cos(rAngle+Math.PI), midY+20*Math.sin(rAngle+Math.PI)); ctx.stroke();
-  ctx.fillStyle=Ef_col(); ctx.font='10px system-ui'; ctx.textAlign='center';
-  ctx.fillText(slides ? 'fₖ='+fk.toFixed(1)+'N' : 'fₛ='+(m*g*Math.sin(thR)).toFixed(1)+'N', midX, midY-8);
+  // Friction on the block: up the slope (opposes sliding, or holds the block at rest)
+  const sF = slides ? (sTop + sBot) / 2 : sTop;
+  const px = rx + sF*run, py = ry - sF*rise;
+  const ux = Math.cos(thR), uy = -Math.sin(thR);            // up-slope unit vector (canvas)
+  const fx0 = px + Math.sin(thR)*4, fy0 = py + Math.cos(thR)*4; // just under the surface
+  const fLen = 26, fx1 = fx0 + ux*fLen, fy1 = fy0 + uy*fLen;
+  ctx.strokeStyle=Ef_col(); ctx.fillStyle=Ef_col(); ctx.lineWidth=2; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(fx0,fy0); ctx.lineTo(fx1,fy1); ctx.stroke();
+  const fa = Math.atan2(uy, ux);
+  ctx.beginPath(); ctx.moveTo(fx1,fy1); ctx.lineTo(fx1-7*Math.cos(fa-0.45),fy1-7*Math.sin(fa-0.45)); ctx.lineTo(fx1-7*Math.cos(fa+0.45),fy1-7*Math.sin(fa+0.45)); ctx.closePath(); ctx.fill();
+  if (mu > 0) {
+    ctx.font='10px system-ui'; ctx.textAlign='left';
+    ctx.fillText(slides ? 'fₖ='+fk.toFixed(1)+'N' : 'fₛ='+(m*g*Math.sin(thR)).toFixed(1)+'N', fx0 + Math.sin(thR)*10 + 4, fy0 + Math.cos(thR)*10 + 8);
+  }
 
   // Height arrow (right side)
   ctx.strokeStyle=Ep_col(); ctx.lineWidth=1; ctx.setLineDash([3,3]);
@@ -1073,7 +1127,7 @@ function updateFric() {
   const cases = [
     { label:'Tanpa gesek (μ=0)', Ek: Ep0, color: Em_col() },
     { label:`μ=${mu.toFixed(2)}`, Ek: Ek1, color: Ek_col() },
-    { label:'Hilang (panas)', Ek: Ep0-Ek1, color: Ef_col() },
+    { label:'Hilang (panas)', Ek: lost, color: Ef_col() },
   ];
   cases.forEach((c,i) => {
     const bx2 = 30 + i*(barWide+10);
@@ -1084,8 +1138,9 @@ function updateFric() {
     cc.fillText(c.label, bx2+barWide/2, cH-22);
     cc.fillText(fmtJ(c.Ek), bx2+barWide/2, barsY+barsH2-bh2-4);
   });
-  document.getElementById('f-compare-info').innerHTML =
-    `<div class="co co-amber">Tanpa gesekan: v = ${Math.sqrt(2*Ep0/m).toFixed(2)} m/s &nbsp;|&nbsp; Dengan gesekan μ=${mu}: v = ${v1.toFixed(2)} m/s &nbsp;|&nbsp; Selisih = ${(Math.sqrt(2*Ep0/m)-v1).toFixed(2)} m/s</div>`;
+  document.getElementById('f-compare-info').innerHTML = slides
+    ? `<div class="co co-amber">Tanpa gesekan: v = ${Math.sqrt(2*Ep0/m).toFixed(2)} m/s &nbsp;|&nbsp; Dengan gesekan μ=${mu.toFixed(2)}: v = ${v1.toFixed(2)} m/s &nbsp;|&nbsp; Selisih = ${(Math.sqrt(2*Ep0/m)-v1).toFixed(2)} m/s</div>`
+    : `<div class="co co-amber">Dengan μ=${mu.toFixed(2)} benda tetap diam: tidak ada energi yang berubah menjadi panas, energinya tetap Eₚ = ${fmtJ(Ep0)}.</div>`;
 }
 
 /* ═══════════════════════════════════════════
@@ -1137,7 +1192,7 @@ const scenarios = [
       const w0=Math.sqrt(g/L), theta=th0*Math.cos(w0*t);
       const h=L*(1-Math.cos(theta)), Em=m*g*L*(1-Math.cos(th0));
       const Ep=m*g*h, Ek=Em-Ep;
-      const pivX=W/2, pivY=H*0.15, sc=Math.min((H*0.7)/L,80);
+      const pivX=W/2, pivY=H*0.15, sc=Math.min((H*0.6)/L,80);
       const bx=pivX+sc*L*Math.sin(theta), by=pivY+sc*L*Math.cos(theta);
       ctx.fillStyle=dark_?'#22262e':'#eef4f8'; ctx.fillRect(0,0,W,H);
       ctx.fillStyle=dark_?'#3a3836':'#ccc'; ctx.fillRect(0,pivY-6,W,6);
@@ -1211,7 +1266,7 @@ const scenarios = [
   },
   {
     name:'Bendungan PLTA',
-    desc:'Air bermassa 1000 kg/s jatuh dari ketinggian 80 m menggerakkan turbin. η = 90%.',
+    desc:'Setiap detik 1000 kg air jatuh dari ketinggian 80 m dan memutar turbin. Daya masuk P = (m/t)·g·h = 1000 × 9.8 × 80 = 784 kW; η = 90%.',
     draw(ctx, W, H, t) {
       const dark_=dark(), eta=0.9, h0=80, flowRate=1000;
       const Ein=flowRate*g*h0, Eout=Ein*eta, Eloss=Ein-Eout;
@@ -1239,11 +1294,11 @@ const scenarios = [
       }
       // Labels
       ctx.font='11px system-ui'; ctx.textAlign='left'; ctx.fillStyle=Ep_col();
-      ctx.fillText('Eₚ masuk='+fmtJ(Ein)+'/s', 4, H-30);
+      ctx.fillText('Daya masuk='+(Ein/1000).toFixed(0)+' kW', 4, H-30);
       ctx.fillStyle=Em_col();
-      ctx.fillText('Listrik='+fmtJ(Eout)+'/s (η=90%)', 4, H-18);
+      ctx.fillText('Listrik='+(Eout/1000).toFixed(1)+' kW (η=90%)', 4, H-18);
       ctx.fillStyle=Ef_col(); ctx.textAlign='right';
-      ctx.fillText('Panas='+fmtJ(Eloss)+'/s', W-4, H-18);
+      ctx.fillText('Hilang='+(Eloss/1000).toFixed(1)+' kW', W-4, H-18);
       // Height
       ctx.strokeStyle=Ep_col(); ctx.lineWidth=1; ctx.setLineDash([3,3]);
       ctx.beginPath(); ctx.moveTo(W*0.32,H*0.28); ctx.lineTo(W*0.32,H*0.88); ctx.stroke(); ctx.setLineDash([]);
@@ -1283,7 +1338,7 @@ function calcEff() {
   const eloss = ein - eout;
 
   document.getElementById('eff-res').innerHTML =
-    `<div class="fm">E_out = E_in × η = ${ein} × ${eta}% = ${eout.toFixed(0)} J</div>
+    `<div class="fm">E_keluaran = E_masukan × η = ${ein} × ${eta}% = ${eout.toFixed(0)} J</div>
      <div class="fm">E_hilang = ${ein} − ${eout.toFixed(0)} = ${eloss.toFixed(0)} J (panas, suara, dll)</div>`;
 
   const { W, H, ctx } = gc('eff-c', 60);
@@ -1292,30 +1347,26 @@ function calcEff() {
   ctx.fillStyle = Em_col(); ctx.beginPath(); ctx.roundRect(0, 10, usable, 30, [4,0,0,4]); ctx.fill();
   ctx.fillStyle = Ef_col(); ctx.beginPath(); ctx.roundRect(usable, 10, W - usable, 30, [0,4,4,0]); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
-  if (usable > 50) ctx.fillText('E_out = ' + eout.toFixed(0) + ' J (' + eta + '%)', usable / 2, 30);
-  if (W - usable > 50) ctx.fillText('Hilang: ' + eloss.toFixed(0) + ' J', usable + (W - usable) / 2, 30);
+  // draw each label only where it fits inside its own segment (the numbers are also in the text above)
+  const l1 = 'Berguna: ' + eout.toFixed(0) + ' J (' + eta + '%)', l2 = 'Hilang: ' + eloss.toFixed(0) + ' J';
+  if (ctx.measureText(l1).width + 10 < usable) ctx.fillText(l1, usable / 2, 30);
+  if (ctx.measureText(l2).width + 10 < W - usable) ctx.fillText(l2, usable + (W - usable) / 2, 30);
 }
 
 /* ═══════════════════════════════════════════
    INIT
 ═══════════════════════════════════════════ */
-window.addEventListener('load', () => {
-  calcUsaha(); calcE();
-  setTimeout(() => {
-    updateRC();
-    setTimeout(() => {
-      resetBandul();
-      resetPegas();
-      updateFric();
-      setSc(0, document.querySelector('.sc-btn'));
-      calcEff();
-    }, 80);
-  }, 80);
+window.addEventListener('load', () => initActive());
+window.addEventListener('resize', () => {
+  // animated tabs re-measure their canvases every frame; restarting them here would reset them
+  const id = document.querySelector('.sec.active')?.id;
+  if (id === 's-usaha')    { calcUsaha(); calcE(); }
+  if (id === 's-gesekan')  updateFric();
+  if (id === 's-konversi') calcEff();
 });
-window.addEventListener('resize', () => initActive());
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('usaha-energi','quiz-container');}</script>
 </body>

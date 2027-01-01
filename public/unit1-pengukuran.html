@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 1: Pengukuran & Besaran — Ruang Fisika</title>
 <style>
@@ -109,6 +109,9 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 .conv-label{font-size:11px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 .conv-result{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);margin-top:2px}
 .conv-sep{font-size:22px;color:var(--text3);text-align:center}
+/* Let selects and text boxes shrink on narrow phones instead of pushing the card wider */
+html.rf .cr select,html.rf .cr input[type=text],html.rf .cr input[type=number]{min-width:0;max-width:100%}
+html.rf .cr select{flex:1 1 auto}
 </style>
 <link rel="stylesheet" href="rf-shared.css?v=3">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -123,11 +126,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 <script>RF.renderHeader()</script>
 
 <nav class="rf-tabs">
-  <div class="nt active" onclick="showSec('alat',this)">📏 Alat Ukur</div>
-  <div class="nt" onclick="showSec('konversi',this)">⇄ Konversi Satuan</div>
-  <div class="nt" onclick="showSec('angpent',this)">✦ Angka Penting</div>
-  <div class="nt" onclick="showSec('analisis',this)">⊕ Analisis Kesalahan</div>
-  <div class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</div>
+  <button type="button" class="nt active" aria-current="true" onclick="showSec('alat',this)">📏 Alat Ukur</button>
+  <button type="button" class="nt" onclick="showSec('konversi',this)">⇄ Konversi Satuan</button>
+  <button type="button" class="nt" onclick="showSec('angpent',this)">✦ Angka Penting</button>
+  <button type="button" class="nt" onclick="showSec('analisis',this)">⊕ Analisis Kesalahan</button>
+  <button type="button" class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</button>
 </nav>
 
 <main>
@@ -141,26 +144,26 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="card-title">Pilih Alat &amp; Benda</div>
     <div class="two">
       <div>
-        <div class="cr"><label>Alat ukur</label>
+        <div class="cr"><label for="a-tool">Alat ukur</label>
           <select id="a-tool" onchange="aReset()">
             <option value="ruler">Penggaris (±0.5 mm)</option>
             <option value="vernier">Jangka Sorong (±0.05 mm)</option>
             <option value="mikro">Mikrometer (±0.005 mm)</option>
           </select>
         </div>
-        <div class="cr"><label>Panjang benda (mm)</label><input type="range" id="a-len" min="2" max="55" value="23.7" step="0.1" oninput="aReset()"><span class="cv" id="a-lenv">23.7</span></div>
+        <div class="cr"><label for="a-len">Panjang benda (mm)</label><input type="range" id="a-len" min="2" max="55" value="23.7" step="0.1" oninput="aReset()"><span class="cv" id="a-lenv">23.7</span></div>
         <div class="btns">
           <button class="btn btn-primary" onclick="aMeasure()">📐 Ukur</button>
           <button class="btn btn-outline" onclick="aReset()">↺ Reset</button>
         </div>
       </div>
-      <div id="a-pills"></div>
+      <div id="a-pills" class="pills" style="margin-top:0"></div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Tampilan Alat Ukur</div>
-    <canvas id="a-canvas"></canvas>
+    <canvas id="a-canvas" role="img" aria-label="Gambar alat ukur dan benda yang diukur"></canvas>
   </div>
 
   <div class="card">
@@ -175,10 +178,10 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Masukkan nilai, pilih kategori besaran dan satuan asal, lalu lihat semua konversinya sekaligus.</div>
 
   <div class="card">
-    <div class="card-title">Input</div>
+    <div class="card-title">Masukan</div>
     <div class="two">
       <div>
-        <div class="cr"><label>Kategori</label>
+        <div class="cr"><label for="k-cat">Kategori</label>
           <select id="k-cat" onchange="kUpdate()">
             <option value="panjang">Panjang</option>
             <option value="massa">Massa</option>
@@ -188,17 +191,19 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
             <option value="volume">Volume</option>
           </select>
         </div>
-        <div class="cr"><label>Satuan asal</label>
+        <div class="cr"><label for="k-from">Satuan asal</label>
           <select id="k-from" onchange="kUpdate()"></select>
         </div>
-        <div class="cr"><label>Nilai</label>
+        <div class="cr"><label for="k-val">Nilai</label>
           <input type="number" id="k-val" value="1" style="max-width:120px" oninput="kUpdate()">
         </div>
       </div>
       <div class="co co-blue" style="align-self:start">
-        Sistem Internasional (SI) menggunakan satuan dasar:<br>
+        Sistem Internasional (SI) memiliki tujuh besaran pokok dengan satuan dasar:<br>
         <b>panjang</b>: meter (m) &nbsp;|&nbsp; <b>massa</b>: kilogram (kg)<br>
-        <b>waktu</b>: sekon (s) &nbsp;|&nbsp; <b>suhu</b>: kelvin (K)
+        <b>waktu</b>: sekon (s) &nbsp;|&nbsp; <b>suhu</b>: kelvin (K)<br>
+        <b>kuat arus listrik</b>: ampere (A) &nbsp;|&nbsp; <b>jumlah zat</b>: mol (mol)<br>
+        <b>intensitas cahaya</b>: kandela (cd)
       </div>
     </div>
   </div>
@@ -216,7 +221,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 
   <div class="card">
     <div class="card-title">Hitung Angka Penting</div>
-    <div class="cr"><label>Masukkan bilangan</label><input type="text" id="ap-in" placeholder="Contoh: 0.00520" style="flex:1;max-width:220px" oninput="apCheck()"></div>
+    <div class="cr"><label for="ap-in">Masukkan bilangan</label><input type="text" id="ap-in" placeholder="Contoh: 0.00520" style="flex:1;max-width:220px" oninput="apCheck()"></div>
     <div id="ap-result" style="margin-top:10px"></div>
   </div>
 
@@ -243,19 +248,19 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="card-title">Kalkulator Kesalahan</div>
     <div class="two">
       <div>
-        <div class="cr"><label>Nilai terukur (x)</label><input type="number" id="e-meas" value="9.5" step="0.01" style="max-width:120px" oninput="eUpdate()"></div>
-        <div class="cr"><label>Nilai benar (x₀)</label><input type="number" id="e-true" value="9.8" step="0.01" style="max-width:120px" oninput="eUpdate()"></div>
-        <div class="cr"><label>Ketidakpastian (δx)</label><input type="number" id="e-unc" value="0.1" step="0.001" min="0" style="max-width:120px" oninput="eUpdate()"></div>
+        <div class="cr"><label for="e-meas">Nilai terukur (x)</label><input type="number" id="e-meas" value="9.5" step="0.01" style="max-width:120px" oninput="eUpdate()"></div>
+        <div class="cr"><label for="e-true">Nilai benar (x₀)</label><input type="number" id="e-true" value="9.8" step="0.01" style="max-width:120px" oninput="eUpdate()"></div>
+        <div class="cr"><label for="e-unc">Ketidakpastian (δx)</label><input type="number" id="e-unc" value="0.1" step="0.001" min="0" style="max-width:120px" oninput="eUpdate()"></div>
       </div>
-      <div id="e-pills"></div>
+      <div id="e-pills" class="pills" style="margin-top:0"></div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Distribusi Pengukuran Berulang</div>
-    <div class="cr"><label>Jumlah pengukuran</label><input type="range" id="e-n" min="5" max="40" value="15" oninput="eDrawDist()"><span class="cv" id="e-nv">15</span></div>
-    <div class="cr"><label>Simpangan acak σ</label><input type="range" id="e-sigma" min="0.01" max="2" value="0.3" step="0.01" oninput="eDrawDist()"><span class="cv" id="e-sigmav">0.30</span></div>
-    <canvas id="e-canvas" height="200"></canvas>
+    <div class="cr"><label for="e-n">Jumlah pengukuran</label><input type="range" id="e-n" min="5" max="40" value="15" oninput="eDrawDist()"><span class="cv" id="e-nv">15</span></div>
+    <div class="cr"><label for="e-sigma">Simpangan acak σ</label><input type="range" id="e-sigma" min="0.01" max="2" value="0.3" step="0.01" oninput="eDrawDist()"><span class="cv" id="e-sigmav">0.30</span></div>
+    <canvas id="e-canvas" height="200" role="img" aria-label="Sebaran hasil pengukuran berulang terhadap nilai benar"></canvas>
     <div id="e-stats" style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"></div>
   </div>
 </div>
@@ -278,10 +283,17 @@ const gc_  = () => dark()?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.04)';
 const bg2  = () => dark()?'#242535':'#ffffff';
 const bg3  = () => dark()?'#2a2c3e':'#edf0f8';
 
+// Width of an element's content box (clientWidth includes padding, which would make the canvas
+// wider than the card; max-width:100% then squashes the drawing horizontally).
+function innerW(el){
+  if(!el) return 0;
+  const cs=getComputedStyle(el);
+  return Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0));
+}
 function getCanvas(id, h) {
   const cv = document.getElementById(id);
-  // Prefer parent width — canvas default offsetWidth is 300px regardless of layout
-  const W  = cv.parentElement?.clientWidth || cv.offsetWidth || 520;
+  const inner = innerW(cv.parentElement);
+  const W  = inner > 0 ? inner : 520;
   const dpr = window.devicePixelRatio || 1;
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(h*dpr)) {
     cv.width  = Math.round(W * dpr);
@@ -304,9 +316,9 @@ function rr(ctx, x, y, w, h, r) {
 
 function showSec(id, el) {
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>{t.classList.remove('active');t.removeAttribute('aria-current');});
   document.getElementById('s-'+id).classList.add('active');
-  el.classList.add('active');
+  el.classList.add('active');el.setAttribute('aria-current','true');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(id==='alat') aReset();
     if(id==='konversi') kUpdate();
@@ -316,14 +328,14 @@ function showSec(id, el) {
 }
 
 /* ══════ 1. ALAT UKUR ══════ */
-let aMeasurements=[], aState='idle';
+let aMeasurements=[], aState='idle', aLast=null;
 
 function aReset(){
-  aMeasurements=[];aState='idle';
+  aMeasurements=[];aState='idle';aLast=null;
   const len=+document.getElementById('a-len').value;
   document.getElementById('a-lenv').textContent=len.toFixed(1);
   document.getElementById('a-pills').innerHTML='';
-  document.getElementById('a-history').innerHTML='<p style="color:var(--text3);font-size:13px">Belum ada pengukuran. Tekan Ukur beberapa kali.</p>';
+  document.getElementById('a-history').innerHTML='<p style="color:var(--text3);font-size:13px">Belum ada pengukuran. Tekan Ukur beberapa kali untuk melihat variasi pengukuran.</p>';
   aDraw(len,null);
 }
 
@@ -338,14 +350,15 @@ function aMeasure(){
   const val=Math.round(raw/p)*p;
   aMeasurements.push(val);
   aState='measured';
-  aDraw(len,{val,u,p,tool});
+  aLast={val,u,p,tool};
+  aDraw(len,aLast);
   aUpdatePills(val,u,tool);
   aUpdateHistory(tool,u,p);
 }
 
 function aDraw(len,meas){
   const cv=document.getElementById('a-canvas');
-  const W0=cv.offsetWidth||cv.parentElement?.offsetWidth||520;
+  const W0=innerW(cv.parentElement)||520;
   const h=Math.max(200,Math.min(400,Math.round(W0*0.32)));
   const {W,H,ctx}=getCanvas('a-canvas',h);
   const tool=document.getElementById('a-tool').value;
@@ -388,7 +401,7 @@ function drawRuler(ctx,W,H,len,meas){
     ctx.beginPath();ctx.moveTo(mx,oy-6);ctx.lineTo(mx,oy+32);ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle=dark()?'#e05050':'#c01010';ctx.font='11px system-ui';ctx.textAlign='left';
-    ctx.fillText(meas.val.toFixed(0)+' mm',mx+3,oy-8);
+    ctx.fillText(meas.val.toFixed(1)+' mm',mx+3,oy-8);
   }
   // Scale label
   ctx.fillStyle=tc2();ctx.font='10px system-ui';ctx.textAlign='left';
@@ -424,8 +437,9 @@ function drawVernier(ctx,W,H,len,meas){
   ctx.fillStyle=dark()?'#9890c0':'#6a63b0';
   ctx.fillRect(ox,oy+28,len*scale,14);
 
-  // Sliding jaw: left face = measurement point; wide enough to contain all 10 nonius divisions
-  const jawX=ox+len*scale;
+  // Sliding jaw: left face = measurement point (the reading, once measured); wide enough for all 10 nonius divisions
+  const pos=meas?meas.val:len;
+  const jawX=ox+pos*scale;
   const vStep=scale*0.9;         // nonius division width (0.9 mm each)
   const noniusSpan=10*vStep;
   const jawW=noniusSpan+6;
@@ -438,7 +452,7 @@ function drawVernier(ctx,W,H,len,meas){
 
   // Nonius ticks on jaw
   // Base the coincident nonius line on the measured value (when shown) so the drawing matches the reading
-  const coincide=Math.round((meas?meas.val:len)*10)%10;
+  const coincide=Math.round(pos*10)%10;
   ctx.save();
   ctx.beginPath();ctx.rect(jawX,oy-4,jawW,jawH);ctx.clip(); // clip to jaw
   for(let i=0;i<=10;i++){
@@ -460,12 +474,11 @@ function drawVernier(ctx,W,H,len,meas){
   ctx.font='8px system-ui';ctx.textAlign='left';
   ctx.fillText('nonius',jawX+4,oy+10);
 
-  // Reading box
-  if(meas){
+  // Reading box (below the scale; on narrow screens the reading is shown in the pills instead)
+  if(meas&&W>=420){
     const boxW=132,boxH=56;
-    // Prefer placing box to the right of jaw; if it clips, put it left
-    const boxX=(jawX+jawW+8+boxW<W)? jawX+jawW+8 : jawX-boxW-8;
-    const boxY=oy+32;
+    const boxX=Math.max(4,Math.min(W-boxW-4,jawX+jawW/2-boxW/2));
+    const boxY=Math.max(oy+48,H-boxH-6);
     ctx.fillStyle=dark()?'rgba(20,30,50,0.93)':'rgba(240,245,255,0.96)';
     rr(ctx,boxX,boxY,boxW,boxH,6);ctx.fill();
     ctx.strokeStyle=dark()?'rgba(60,80,160,0.5)':'rgba(80,100,180,0.3)';ctx.lineWidth=1;
@@ -493,8 +506,9 @@ function drawMikro(ctx,W,H,len,meas){
   const thimbleW=W*0.13;
   const thimbleH=instrH*0.55;
 
-  const barOffset=Math.floor(len/25)*25;
-  const lenInBar=len-barOffset;
+  const pos=meas?meas.val:len;        // the drawing shows the reading once measured
+  const barOffset=Math.min(Math.floor(pos/25),2)*25;
+  const lenInBar=pos-barOffset;
   // thimbleX = left edge of thimble block
   const thimbleX=barStart+lenInBar*barLen/25;
 
@@ -533,6 +547,12 @@ function drawMikro(ctx,W,H,len,meas){
     ctx.beginPath();ctx.moveTo(x,cy-barH/2);ctx.lineTo(x,cy-barH/2-(major?8:4));ctx.stroke();
     if(major)ctx.fillText(barOffset+m,x,cy-barH/2-tickFs-2);
   }
+  // Half-millimetre ticks on the other side of the datum line
+  for(let m=0;m<25;m++){
+    const x=barStart+(m+0.5)*barLen/25;
+    ctx.strokeStyle=dark()?'#9098b0':'#606890';ctx.lineWidth=0.8;
+    ctx.beginPath();ctx.moveTo(x,cy+barH/2);ctx.lineTo(x,cy+barH/2+5);ctx.stroke();
+  }
 
   // ── Spindle ──
   ctx.fillStyle=dark()?'#9090a0':'#8088a8';
@@ -549,7 +569,7 @@ function drawMikro(ctx,W,H,len,meas){
   const visLines=12;
   const lSp=thimbleH/visLines;         // pixel spacing between lines
   // Which fractional line should sit at centre (0–50)
-  const reading=((len%0.5)/0.5)*50;
+  const reading=((pos%0.5)/0.5)*50;
   const nearLine=Math.round(reading);
   const frac=(reading-nearLine)*lSp;   // sub-line pixel shift
 
@@ -572,7 +592,7 @@ function drawMikro(ctx,W,H,len,meas){
   ctx.restore();
 
   // ── Reading box ──
-  if(meas){
+  if(meas&&W>=820){ // narrower canvases would put the box over the thimble; the pills show the reading
     const boxW=140,boxH=56,boxX=W-boxW-14,boxY=cy-instrH/2;
     ctx.fillStyle=dark()?'rgba(20,25,45,0.92)':'rgba(238,242,252,0.95)';
     rr(ctx,boxX,boxY,boxW,boxH,6);ctx.fill();
@@ -591,13 +611,19 @@ function drawMikro(ctx,W,H,len,meas){
   ctx.fillText('Benda: '+len.toFixed(2)+' mm',W*0.38,cy+instrH*0.62);
 }
 
+const A_DEC={ruler:1,vernier:2,mikro:3}; // decimals that match the ± uncertainty of each instrument
+function aReadParts(val,tool){
+  if(tool==='vernier'){const mm0=Math.floor(val+1e-9);return [['Skala utama',mm0+' mm'],['Skala nonius',Math.round((val-mm0)*10)+' × 0.1 mm']];}
+  if(tool==='mikro'){const main=Math.floor(val*2+1e-9)/2;return [['Skala utama',main.toFixed(1)+' mm'],['Skala putar',Math.round((val-main)*100)+' × 0.01 mm']];}
+  return [];
+}
 function aUpdatePills(val,u,tool){
   const nm={ruler:'Penggaris',vernier:'Jangka Sorong',mikro:'Mikrometer'};
-  const dec={ruler:0,vernier:2,mikro:3};
-  const d=dec[tool];
+  const d=A_DEC[tool];
   document.getElementById('a-pills').innerHTML=[
     ['Hasil',val.toFixed(d)+' mm'],
     ['Ketidakpastian','±'+u+' mm'],
+    ...aReadParts(val,tool),
     ['Alat Ukur',nm[tool]],
     ['Jumlah Ukur',aMeasurements.length+'×'],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv">${v}</div></div>`).join('');
@@ -605,7 +631,7 @@ function aUpdatePills(val,u,tool){
 
 function aUpdateHistory(tool,u,p){
   if(aMeasurements.length===0)return;
-  const dec={ruler:0,vernier:2,mikro:3}[tool];
+  const dec=A_DEC[tool];
   const thead=`<tr><th>#</th><th>Nilai (mm)</th><th>Notasi ±</th></tr>`;
   const rows=aMeasurements.map((v,i)=>`<tr><td>${i+1}</td><td class="num">${v.toFixed(dec)}</td><td class="num">${v.toFixed(dec)} ± ${u}</td></tr>`).join('');
   const mean=aMeasurements.reduce((a,b)=>a+b,0)/aMeasurements.length;
@@ -623,8 +649,8 @@ const CATS = {
     toSI: {mg:1e-6,g:1e-3,kg:1,ton:1e3,'lb':0.453592,'oz':0.0283495},
   },
   waktu: {
-    units:['ms','s','min','jam','hari','minggu'],
-    toSI: {ms:1e-3,s:1,min:60,jam:3600,hari:86400,minggu:604800},
+    units:['ms','s','menit','jam','hari','minggu'],
+    toSI: {ms:1e-3,s:1,menit:60,jam:3600,hari:86400,minggu:604800},
   },
   suhu: {
     units:['°C','°F','K'],
@@ -672,7 +698,9 @@ function kUpdate(){
     const hi=u===from?' style="background:color-mix(in srgb,var(--accent) 9%,transparent)"':'';
     return `<tr${hi}><td>${u}</td><td class="num">${fmtNum(v)}</td></tr>`;
   }).join('');
-  document.getElementById('k-table').innerHTML=`<table><tr><th>Satuan</th><th>Nilai</th></tr>${rows}</table>`;
+  const belowZero=cat==='suhu'&&results['K']<-1e-9;
+  document.getElementById('k-table').innerHTML=`<table><tr><th>Satuan</th><th>Nilai</th></tr>${rows}</table>`+
+    (belowZero?'<div class="co co-red">Suhu ini di bawah nol mutlak (0 K), jadi tidak mungkin secara fisika.</div>':'');
 }
 
 function fmtNum(v){
@@ -715,7 +743,8 @@ function apCheck(){
   if(!inp){div.innerHTML='';return;}
   const sf=countSF(inp);
   if(sf===null){div.innerHTML='<div class="co co-red">Bukan angka yang valid.</div>';return;}
-  div.innerHTML=`<div class="co co-blue"><b>${inp}</b> memiliki <b>${sf} angka penting</b>.</div>`;
+  const safe=inp.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  div.innerHTML=`<div class="co co-blue"><b>${safe}</b> memiliki <b>${sf} angka penting</b>.</div>`;
 }
 
 const AP_RULES=[
@@ -777,16 +806,23 @@ let eData=[];
 function eUpdate(){
   const x=parseFloat(document.getElementById('e-meas').value)||0;
   const x0=parseFloat(document.getElementById('e-true').value)||0;
-  const dx=parseFloat(document.getElementById('e-unc').value)||0;
+  const dx=Math.abs(parseFloat(document.getElementById('e-unc').value)||0);
   const absErr=Math.abs(x-x0);
   const relErr=x0!==0?absErr/Math.abs(x0):0;
   const pctErr=relErr*100;
+  const relUnc=x!==0?dx/Math.abs(x)*100:null;
+  const inRange=absErr<=dx+1e-12;
   document.getElementById('e-pills').innerHTML=[
     ['Kesalahan Absolut',absErr.toFixed(4)+' (sama satuan)'],
     ['Kesalahan Relatif',relErr.toFixed(4)],
     ['Kesalahan Persentase',pctErr.toFixed(2)+'%'],
     ['Ketepatan',pctErr<1?'Sangat Baik':pctErr<5?'Baik':pctErr<10?'Sedang':'Buruk'],
-  ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v}</div></div>`).join('');
+    ['Hasil pengukuran','('+x+' ± '+dx+')'],
+    ['Ketidakpastian relatif',relUnc===null?'—':relUnc.toFixed(2)+'%'],
+  ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v}</div></div>`).join('')+
+  (x0===0&&x===0?'':inRange
+    ?'<div class="co co-green" style="grid-column:1/-1">Nilai benar x₀ berada di dalam rentang x ± δx: hasil pengukuran sesuai.</div>'
+    :'<div class="co co-amber" style="grid-column:1/-1">Nilai benar x₀ berada di luar rentang x ± δx: kemungkinan ada kesalahan sistematis atau δx terlalu kecil.</div>');
   eDrawDist();
 }
 
@@ -857,6 +893,7 @@ function drawDist(){
     ['Rata-rata x̄',mean.toFixed(3)],
     ['Simpangan baku s',std.toFixed(3)],
     ['x̄ ± s',(mean-std).toFixed(3)+' – '+(mean+std).toFixed(3)],
+    ['Ketidakpastian Δx̄ = s/√n',(std/Math.sqrt(eData.length)).toFixed(3)],
     ['Nilai benar x₀',x0],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v}</div></div>`).join('');
 }
@@ -870,12 +907,12 @@ window.addEventListener('load',()=>{
 });
 window.addEventListener('resize',()=>{
   const id=document.querySelector('.sec.active')?.id;
-  if(id==='s-alat')     { const len=+document.getElementById('a-len').value; aDraw(len,null); }
+  if(id==='s-alat')     { const len=+document.getElementById('a-len').value; aDraw(len,aLast); }
   if(id==='s-analisis') drawDist();
 });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('pengukuran','quiz-container');}</script>
 </body>

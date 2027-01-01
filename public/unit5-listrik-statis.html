@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 12: Listrik Statis — Ruang Fisika</title>
 <style>
@@ -80,11 +80,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 <header id="rf-header" class="rf-header"></header>
 <script>RF.renderHeader()</script>
 <nav class="rf-tabs">
-  <div class="nt active" onclick="showSec('coulomb',this)">Hukum Coulomb</div>
-  <div class="nt" onclick="showSec('medan',this)">Medan Listrik</div>
-  <div class="nt" onclick="showSec('potensial',this)">Potensial Listrik</div>
-  <div class="nt" onclick="showSec('referensi',this)">📖 Referensi</div>
-  <div class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</div>
+  <button type="button" class="nt active" aria-current="true" onclick="showSec('coulomb',this)">Hukum Coulomb</button>
+  <button type="button" class="nt" onclick="showSec('medan',this)">Medan Listrik</button>
+  <button type="button" class="nt" onclick="showSec('potensial',this)">Potensial Listrik</button>
+  <button type="button" class="nt" onclick="showSec('referensi',this)">📖 Referensi</button>
+  <button type="button" class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</button>
 </nav>
 <main>
 
@@ -95,22 +95,22 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="two">
     <div class="card">
       <div class="card-title">Muatan 1</div>
-      <div class="cr"><label>q₁ (nC)</label><input type="range" id="c-q1" min="-100" max="100" value="30" oninput="cUpdate()"><span class="cv" id="c-q1v">+30</span></div>
+      <div class="cr"><label for="c-q1">q₁ (nC)</label><input type="range" id="c-q1" min="-100" max="100" value="30" oninput="cUpdate()"><span class="cv" id="c-q1v">+30</span></div>
       <div style="margin-top:8px;font-size:12px;color:var(--text2)">Tanda: positif (+) atau negatif (−)</div>
     </div>
     <div class="card">
       <div class="card-title">Muatan 2</div>
-      <div class="cr"><label>q₂ (nC)</label><input type="range" id="c-q2" min="-100" max="100" value="-20" oninput="cUpdate()"><span class="cv" id="c-q2v">−20</span></div>
+      <div class="cr"><label for="c-q2">q₂ (nC)</label><input type="range" id="c-q2" min="-100" max="100" value="-20" oninput="cUpdate()"><span class="cv" id="c-q2v">-20</span></div>
       <div style="margin-top:8px;font-size:12px;color:var(--text2)">Tanda: positif (+) atau negatif (−)</div>
     </div>
   </div>
   <div class="card">
     <div class="card-title">Jarak</div>
-    <div class="cr"><label>r (cm)</label><input type="range" id="c-r" min="1" max="50" value="15" oninput="cUpdate()"><span class="cv" id="c-rv">15</span></div>
+    <div class="cr"><label for="c-r">r (cm)</label><input type="range" id="c-r" min="1" max="50" value="15" oninput="cUpdate()"><span class="cv" id="c-rv">15</span></div>
   </div>
   <div class="card">
     <div class="card-title">Diagram Gaya</div>
-    <canvas id="c-canvas" height="180"></canvas>
+    <canvas id="c-canvas" height="180" role="img" aria-label="Dua muatan titik dengan panah gaya Coulomb di antaranya"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Hasil</div>
@@ -126,18 +126,18 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="two">
     <div class="card">
       <div class="card-title">Muatan Sumber 1 (Kiri)</div>
-      <div class="cr"><label>q₁ (nC)</label><input type="range" id="m-q1" min="-80" max="80" value="40" oninput="mDraw()"><span class="cv" id="m-q1v">+40</span></div>
+      <div class="cr"><label for="m-q1">q₁ (nC)</label><input type="range" id="m-q1" min="-80" max="80" value="40" oninput="mDraw()"><span class="cv" id="m-q1v">+40</span></div>
     </div>
     <div class="card">
       <div class="card-title">Muatan Sumber 2 (Kanan)</div>
-      <div class="cr"><label>q₂ (nC)</label><input type="range" id="m-q2" min="-80" max="80" value="-40" oninput="mDraw()"><span class="cv" id="m-q2v">−40</span></div>
+      <div class="cr"><label for="m-q2">q₂ (nC)</label><input type="range" id="m-q2" min="-80" max="80" value="-40" oninput="mDraw()"><span class="cv" id="m-q2v">-40</span></div>
     </div>
   </div>
   <div class="card">
     <div class="card-title">Peta Medan Listrik (Panah = Arah & Besar Relatif E)</div>
-    <canvas id="m-canvas" height="300"></canvas>
+    <canvas id="m-canvas" height="300" role="img" aria-label="Peta panah medan listrik di sekitar dua muatan sumber"></canvas>
   </div>
-  <div class="co co-blue" style="margin:0 0 14px">Panah merah = menuju muatan negatif (masuk). Panah biru = menjauhi muatan positif (keluar). Panjang panah menunjukkan besar medan relatif.</div>
+  <div class="co co-blue" style="margin:0 0 14px">Warna panah mengikuti muatan yang paling kuat memengaruhi titik itu: biru = muatan positif (panah menjauhi), merah = muatan negatif (panah menuju). Panjang panah menunjukkan besar medan relatif (skala logaritmik).</div>
 </div>
 
 <!-- ══ POTENSIAL ══ -->
@@ -146,15 +146,15 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Potensial listrik adalah energi potensial per satuan muatan. Berbeda dengan gaya, potensial adalah besaran skalar.</div>
   <div class="card">
     <div class="card-title">Muatan Sumber</div>
-    <div class="cr"><label>Muatan q (nC)</label><input type="range" id="pot-q" min="-80" max="80" value="40" oninput="potUpdate()"><span class="cv" id="pot-qv">+40</span></div>
+    <div class="cr"><label for="pot-q">Muatan q (nC)</label><input type="range" id="pot-q" min="-80" max="80" value="40" oninput="potUpdate()"><span class="cv" id="pot-qv">+40</span></div>
   </div>
   <div class="card">
     <div class="card-title">Titik Uji</div>
-    <div class="cr"><label>Jarak r dari q (cm)</label><input type="range" id="pot-r" min="1" max="60" value="20" oninput="potUpdate()"><span class="cv" id="pot-rv">20</span></div>
+    <div class="cr"><label for="pot-r">Jarak r dari q (cm)</label><input type="range" id="pot-r" min="1" max="60" value="20" oninput="potUpdate()"><span class="cv" id="pot-rv">20</span></div>
   </div>
   <div class="card">
     <div class="card-title">Grafik V vs r</div>
-    <canvas id="pot-canvas" height="220"></canvas>
+    <canvas id="pot-canvas" height="220" role="img" aria-label="Grafik potensial listrik V terhadap jarak r dari muatan sumber"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Hasil di Titik Uji</div>
@@ -211,7 +211,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
       <tr><th>Konstanta</th><th>Nilai</th></tr>
       <tr><td>Konstanta Coulomb k</td><td class="num">8.99 × 10⁹ N·m²/C²</td></tr>
       <tr><td>Permitivitas vakum ε₀</td><td class="num">8.85 × 10⁻¹² C²/(N·m²)</td></tr>
-      <tr><td>Muatan elektron e</td><td class="num">1.60 × 10⁻¹⁹ C</td></tr>
+      <tr><td>Muatan elementer e (muatan elektron = −e)</td><td class="num">1.60 × 10⁻¹⁹ C</td></tr>
     </table>
   </div>
 </div>
@@ -232,9 +232,17 @@ const oc=()=>dark()?'#e08040':'#d06020';
 const rc=()=>dark()?'#e05050':'#b02020';
 const k_e=8.99e9;
 
+// Width of the parent's content box (the old "offsetWidth − 32" was wider than the card's
+// content, so max-width:100% squashed the drawing; it also went negative for a hidden card).
+function innerW(el){
+  if(!el) return 0;
+  const cs=getComputedStyle(el);
+  return Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0));
+}
 function getCanvas(id,h){
   const cv=document.getElementById(id);
-  const W=cv.parentElement.offsetWidth-32||500;
+  const inner=innerW(cv.parentElement);
+  const W=inner>0?inner:500;
   const dpr=window.devicePixelRatio||1;
   cv.width=Math.round(W*dpr);cv.height=Math.round(h*dpr);
   cv.style.width=W+'px';cv.style.height=h+'px';
@@ -307,9 +315,10 @@ function fmtN(F){
 }
 function fmtSci(x){
   if(x===0)return'0';
-  const exp=Math.floor(Math.log10(Math.abs(x)));
-  const m=(x/10**exp).toFixed(2);
-  return m+'×10'+sup(exp);
+  let exp=Math.floor(Math.log10(Math.abs(x)));
+  let m=x/10**exp;
+  if(Math.abs(+m.toFixed(2))>=10){m/=10;exp++;} // 9.996 → 1.00×10¹, not 10.00×10⁰
+  return m.toFixed(2)+'×10'+sup(exp);
 }
 function sup(n){const s=n.toString();return s.split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c]||c)).join('');}
 
@@ -350,7 +359,7 @@ function cDraw(q1,q2,r_cm,F,attract){
     ctx.fillStyle=col;ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(q>0?'+':q<0?'−':'0',x,cy);ctx.textBaseline='alphabetic';
     ctx.fillStyle=tc();ctx.font='bold 11px system-ui';ctx.textAlign='center';
-    ctx.fillText('q'+(i+1)+'='+(q>=0?'+':'')+q+'nC',x,cy-r_draw-10);
+    ctx.fillText('q'+(i===0?'₁':'₂')+' = '+(q>=0?'+':'')+q+' nC',x,cy-r_draw-10);
   });
 }
 
@@ -384,13 +393,18 @@ function mDraw(){
       if(Emag<1) continue;
       const len=Math.max(4,Math.min(18,4+3*Math.log10(Emag/1e3)));
       const ux=Ex/Emag,uy=Ey/Emag;
-      // Color by dominant charge
-      const nearQ1=r1<r2;
-      const col=nearQ1?(q1>0?ac():rc()):(q2>0?ac():rc());
+      // Colour by the charge whose field is stronger at this point
+      const q1Wins=Math.hypot(E1x,E1y)>=Math.hypot(E2x,E2y);
+      const qd=q1Wins?q1:q2;
+      const col=qd>0?ac():rc();
       drawArrow(ctx,px-ux*len/2,py_-uy*len/2,px+ux*len/2,py_+uy*len/2,col,1.3);
     }
   }
 
+  if(q1===0&&q2===0){
+    ctx.fillStyle=tc2();ctx.font='12px system-ui';ctx.textAlign='center';
+    ctx.fillText('Kedua muatan nol: tidak ada medan listrik.',W/2,24);
+  }
   // Draw charges
   [[px1,q1],[px2,q2]].forEach(([x,q])=>{
     const col=chargeColor(q);
@@ -399,7 +413,7 @@ function mDraw(){
     ctx.fillStyle=col;ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(q>0?'+':q<0?'−':'0',x,py);ctx.textBaseline='alphabetic';
     ctx.fillStyle=tc();ctx.font='bold 10px system-ui';ctx.textAlign='center';
-    ctx.fillText((q>=0?'+':'')+q+'nC',x,py+30);
+    ctx.fillText((q>=0?'+':'')+q+' nC',x,py+30);
   });
 }
 
@@ -435,7 +449,7 @@ function potDraw(q,r_test_cm){
     const r=minR+(maxR-minR)*i/(N-1);
     return[r*100,k_e*qC/r];
   });
-  const maxV=k_e*Math.abs(qC)/minR;
+  const maxV=k_e*Math.abs(qC)/Math.min(0.03,r_test_cm/100);
   const yRange=(maxV||1)*1.1;
   const toX=r=>ml+((r-1)/(60-1))*pw;
   const toY=v=>mt+ph/2-(v/yRange)*ph/2;
@@ -475,6 +489,8 @@ function potDraw(q,r_test_cm){
   ctx.beginPath();ctx.moveTo(ml,ry);ctx.lineTo(rx,ry);ctx.stroke();
   ctx.setLineDash([]);
   ctx.beginPath();ctx.arc(rx,ry,5,0,Math.PI*2);ctx.fill();
+  ctx.font='bold 10px system-ui';ctx.textAlign=rx>ml+pw*0.7?'right':'left';
+  ctx.fillText('V = '+fmtSci(Vtest)+' V',rx+(rx>ml+pw*0.7?-8:8),Vtest>=0?ry-8:ry+14);
   // Axis labels
   ctx.fillStyle=tc3();ctx.font='9px system-ui';
   ctx.textAlign='center';ctx.fillText('r (cm)',ml+pw/2,H-4);
@@ -484,9 +500,9 @@ function potDraw(q,r_test_cm){
 
 function showSec(id,el){
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>{t.classList.remove('active');t.removeAttribute('aria-current');});
   document.getElementById('s-'+id).classList.add('active');
-  el.classList.add('active');
+  el.classList.add('active');el.setAttribute('aria-current','true');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(id==='coulomb') cUpdate();
     if(id==='medan') mDraw();
@@ -502,8 +518,8 @@ window.addEventListener('resize',()=>{
   if(id==='s-potensial') potUpdate();
 });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('listrik-statis','quiz-container');}</script>
 </body>

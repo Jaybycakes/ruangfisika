@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 8: Momentum &amp; Impuls — Ruang Fisika</title>
 <style>
@@ -98,18 +98,18 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="two">
     <div class="card">
       <div class="card-title">Benda 1 (Biru)</div>
-      <div class="cr"><label>Massa m₁ (kg)</label><input type="range" id="t-m1" min="0.5" max="10" value="3" step="0.5" oninput="tUpdate()"><span class="cv" id="t-m1v">3.0</span></div>
-      <div class="cr"><label>Kecepatan awal v₁ (m/s)</label><input type="range" id="t-v1" min="-10" max="10" value="6" step="0.5" oninput="tUpdate()"><span class="cv" id="t-v1v">6.0</span></div>
+      <div class="cr"><label for="t-m1">Massa m₁ (kg)</label><input type="range" id="t-m1" min="0.5" max="10" value="3" step="0.5" oninput="tUpdate()"><span class="cv" id="t-m1v">3.0</span></div>
+      <div class="cr"><label for="t-v1">Kecepatan awal v₁ (m/s)</label><input type="range" id="t-v1" min="-10" max="10" value="6" step="0.5" oninput="tUpdate()"><span class="cv" id="t-v1v">6.0</span></div>
     </div>
     <div class="card">
       <div class="card-title">Benda 2 (Oranye)</div>
-      <div class="cr"><label>Massa m₂ (kg)</label><input type="range" id="t-m2" min="0.5" max="10" value="5" step="0.5" oninput="tUpdate()"><span class="cv" id="t-m2v">5.0</span></div>
-      <div class="cr"><label>Kecepatan awal v₂ (m/s)</label><input type="range" id="t-v2" min="-10" max="10" value="-2" step="0.5" oninput="tUpdate()"><span class="cv" id="t-v2v">-2.0</span></div>
+      <div class="cr"><label for="t-m2">Massa m₂ (kg)</label><input type="range" id="t-m2" min="0.5" max="10" value="5" step="0.5" oninput="tUpdate()"><span class="cv" id="t-m2v">5.0</span></div>
+      <div class="cr"><label for="t-v2">Kecepatan awal v₂ (m/s)</label><input type="range" id="t-v2" min="-10" max="10" value="-2" step="0.5" oninput="tUpdate()"><span class="cv" id="t-v2v">-2.0</span></div>
     </div>
   </div>
   <div class="card">
     <div class="card-title">Jenis Tumbukan</div>
-    <select class="sel" id="t-type" onchange="tUpdate()">
+    <select class="sel" id="t-type" onchange="tUpdate()" aria-label="Jenis tumbukan">
       <option value="1">Lenting sempurna (e = 1) — energi kinetik kekal</option>
       <option value="0.5">Lenting sebagian (e = 0.5)</option>
       <option value="0">Tidak lenting sama sekali (e = 0) — benda menyatu</option>
@@ -117,7 +117,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   </div>
   <div class="card">
     <div class="card-title">Simulasi Tumbukan</div>
-    <canvas id="t-canvas" height="180"></canvas>
+    <canvas id="t-canvas" height="180" role="img" aria-label="Animasi tumbukan satu dimensi antara benda 1 (biru) dan benda 2 (oranye)"></canvas>
     <div class="btns">
       <button class="btn btn-primary" onclick="tPlay()">▶ Animasi</button>
       <button class="btn btn-outline" onclick="tReset()">↺ Reset</button>
@@ -135,14 +135,14 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Impuls adalah hasil kali gaya dan selang waktu. Impuls sama dengan perubahan momentum benda.</div>
   <div class="card">
     <div class="card-title">Parameter</div>
-    <div class="cr"><label>Gaya rata-rata F̄ (N)</label><input type="range" id="i-f" min="10" max="500" value="150" oninput="iUpdate()"><span class="cv" id="i-fv">150</span></div>
-    <div class="cr"><label>Selang waktu Δt (s)</label><input type="range" id="i-dt" min="0.05" max="2" value="0.5" step="0.05" oninput="iUpdate()"><span class="cv" id="i-dtv">0.50</span></div>
-    <div class="cr"><label>Massa benda m (kg)</label><input type="range" id="i-m" min="0.5" max="20" value="5" step="0.5" oninput="iUpdate()"><span class="cv" id="i-mv">5.0</span></div>
-    <div class="cr"><label>Kecepatan awal v₀ (m/s)</label><input type="range" id="i-vi" min="-20" max="20" value="0" step="0.5" oninput="iUpdate()"><span class="cv" id="i-viv">0.0</span></div>
+    <div class="cr"><label for="i-f">Gaya rata-rata F̄ (N)</label><input type="range" id="i-f" min="10" max="500" value="150" oninput="iUpdate()"><span class="cv" id="i-fv">150</span></div>
+    <div class="cr"><label for="i-dt">Selang waktu Δt (s)</label><input type="range" id="i-dt" min="0.05" max="2" value="0.5" step="0.05" oninput="iUpdate()"><span class="cv" id="i-dtv">0.50</span></div>
+    <div class="cr"><label for="i-m">Massa benda m (kg)</label><input type="range" id="i-m" min="0.5" max="20" value="5" step="0.5" oninput="iUpdate()"><span class="cv" id="i-mv">5.0</span></div>
+    <div class="cr"><label for="i-vi">Kecepatan awal v₀ (m/s)</label><input type="range" id="i-vi" min="-20" max="20" value="0" step="0.5" oninput="iUpdate()"><span class="cv" id="i-viv">0.0</span></div>
   </div>
   <div class="card">
     <div class="card-title">Grafik Gaya–Waktu (Area = Impuls)</div>
-    <canvas id="i-canvas" height="200"></canvas>
+    <canvas id="i-canvas" height="200" role="img" aria-label="Grafik gaya terhadap waktu; luas persegi panjang di bawah garis sama dengan impuls"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Hasil</div>
@@ -172,7 +172,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="card-title">Hukum Kekekalan Momentum</div>
     <div class="fm">p_total sebelum = p_total sesudah</div>
     <div class="fm">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</div>
-    <div class="co co-amber">Berlaku jika tidak ada gaya luar (sistem terisolasi)</div>
+    <div class="co co-amber">Berlaku jika resultan gaya luar pada sistem nol (sistem terisolasi)</div>
   </div>
   <div class="card">
     <div class="card-title">Jenis Tumbukan</div>
@@ -189,10 +189,13 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="card">
     <div class="card-title">Contoh Soal</div>
     <table>
-      <tr><th>Situasi</th><th>m₁</th><th>v₁</th><th>m₂</th><th>v₂</th><th>Jenis</th></tr>
-      <tr><td>Bola biliar</td><td class="num">0.17 kg</td><td class="num">3 m/s</td><td class="num">0.17 kg</td><td class="num">0 m/s</td><td>Lenting sempurna</td></tr>
-      <tr><td>Mobil tabrakan</td><td class="num">1500 kg</td><td class="num">10 m/s</td><td class="num">1200 kg</td><td class="num">−5 m/s</td><td>Tidak lenting sama sekali</td></tr>
+      <tr><th>Situasi</th><th>m₁</th><th>v₁</th><th>m₂</th><th>v₂</th><th>Jenis</th><th>Hasil</th></tr>
+      <tr><td>Bola biliar</td><td class="num">0.17 kg</td><td class="num">3 m/s</td><td class="num">0.17 kg</td><td class="num">0 m/s</td><td>Lenting sempurna</td><td class="num">v₁′ = 0 m/s, v₂′ = 3 m/s</td></tr>
+      <tr><td>Mobil tabrakan</td><td class="num">1500 kg</td><td class="num">10 m/s</td><td class="num">1200 kg</td><td class="num">−5 m/s</td><td>Tidak lenting sama sekali</td><td class="num">v′ = 3.33 m/s</td></tr>
     </table>
+    <div class="fm" style="margin-top:10px">Biliar (massa sama, e = 1): kedua bola bertukar kecepatan → v₁′ = 0, v₂′ = 3 m/s.</div>
+    <div class="fm">Mobil: v′ = (m₁v₁ + m₂v₂)/(m₁ + m₂) = (1500×10 + 1200×(−5))/2700 = 9000/2700 = 3.33 m/s</div>
+    <div class="fm">Eₖ sebelum = ½·1500·10² + ½·1200·5² = 90 000 J; sesudah = ½·2700·3.33² = 15 000 J → 75 000 J berubah menjadi panas, bunyi, dan deformasi.</div>
   </div>
 </div>
 <div class="sec" id="s-quiz">
@@ -213,13 +216,21 @@ const gc=()=>dark()?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.04)';
 
 function getCanvas(id,h){
   const cv=document.getElementById(id);
-  const W=cv.parentElement.offsetWidth-32||500;
+  const W=fitWidth(cv,500);
   const dpr=window.devicePixelRatio||1;
   cv.width=Math.round(W*dpr);cv.height=Math.round(h*dpr);
   cv.style.width=W+'px';cv.style.height=h+'px';
   const ctx=cv.getContext('2d');
   ctx.setTransform(dpr,0,0,dpr,0,0);
   return{W,H:h,ctx};
+}
+
+// Width available to a canvas: the parent's content box (clientWidth minus padding)
+function fitWidth(cv,fb){
+  const p=cv.parentElement; if(!p) return fb;
+  const cs=getComputedStyle(p);
+  const w=p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+  return w>0?Math.floor(w):fb;
 }
 
 function arrow(ctx,x1,y1,x2,y2,color,lw=2){
@@ -336,9 +347,11 @@ function tPlay(){
   const spd=W/25/60;
   tPv1=v1*spd;tPv2=v2*spd;
   tCollided=false;
+  let frames=0;
 
   const by=H/2-24,bh=48;
   function step(){
+    frames++;
     tPx1+=tPv1;tPx2+=tPv2;
     if(!tCollided && tPx1+tBw1>=tPx2){
       tCollided=true;
@@ -354,8 +367,13 @@ function tPlay(){
     ctx.beginPath();ctx.moveTo(0,H-20);ctx.lineTo(tW,H-20);ctx.stroke();
     drawBlock(ctx,tPx1,by,tBw1,bh,ac(),'1');
     drawBlock(ctx,tPx2,by,tBw2,bh,oc(),'2');
+    // current velocities above the blocks (v′ after the collision)
+    const u1=tCollided?tV1post:v1, u2=tCollided?tV2post:v2;
+    ctx.font='bold 11px system-ui';ctx.textAlign='center';
+    ctx.fillStyle=ac();ctx.fillText((tCollided?'v₁′=':'v₁=')+u1.toFixed(2)+' m/s',Math.min(tW-40,Math.max(40,tPx1+tBw1/2)),by-8);
+    ctx.fillStyle=oc();ctx.fillText((tCollided?'v₂′=':'v₂=')+u2.toFixed(2)+' m/s',Math.min(tW-40,Math.max(40,tPx2+tBw2/2)),by+bh+16);
     const outOfBounds=tPx1+tBw1<0||tPx1>tW||tPx2<0||tPx2>tW+tBw2;
-    if(!outOfBounds) tAnim=requestAnimationFrame(step);
+    if(!outOfBounds&&frames<60*15) tAnim=requestAnimationFrame(step); // stop after 15 s (e.g. both at rest)
   }
   tAnim=requestAnimationFrame(step);
 }
@@ -381,7 +399,7 @@ function iUpdate(){
     ['Impuls J',J.toFixed(2)+' N·s'],
     ['Δp = J',dp.toFixed(2)+' kg·m/s'],
     ['v awal',vi.toFixed(2)+' m/s'],
-    ['v akhir vf',vf.toFixed(2)+' m/s'],
+    ['v akhir (v_f)',vf.toFixed(2)+' m/s'],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:13px">${v}</div></div>`).join('');
   iDraw(F,dt,J,vf,m,vi);
 }
@@ -440,8 +458,8 @@ window.addEventListener('resize',()=>{
   if(id==='s-impuls') iUpdate();
 });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('momentum-impuls','quiz-container');}</script>
 </body>

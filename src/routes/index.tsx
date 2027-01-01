@@ -27,8 +27,8 @@ const accentClass: Record<Unit["accent"], string> = {
   orange: "bg-orange/15 text-orange ring-1 ring-orange/25",
 };
 
-// 25 questions per unit, except Pemanasan Global (12). Update when a quiz bank changes.
-const TOTAL_QUESTIONS = (UNITS.length - 1) * 25 + 12;
+// 25 questions per unit. Update when a quiz bank changes.
+const TOTAL_QUESTIONS = UNITS.length * 25;
 
 function Dashboard() {
   const { lang, t } = useLang();

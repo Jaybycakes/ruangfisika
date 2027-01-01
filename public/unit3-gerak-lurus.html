@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 3: Gerak Lurus — Ruang Fisika</title>
 <style>
@@ -87,11 +87,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 <header id="rf-header" class="rf-header"></header>
 <script>RF.renderHeader()</script>
 <nav class="rf-tabs">
-  <div class="nt active" onclick="showSec('glb',this)">→ GLB</div>
-  <div class="nt" onclick="showSec('glbb',this)">⟹ GLBB</div>
-  <div class="nt" onclick="showSec('grafik',this)">📈 Grafik v-t</div>
-  <div class="nt" onclick="showSec('referensi',this)">📖 Referensi</div>
-  <div class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</div>
+  <button type="button" class="nt active" aria-current="true" onclick="showSec('glb',this)">→ GLB</button>
+  <button type="button" class="nt" onclick="showSec('glbb',this)">⟹ GLBB</button>
+  <button type="button" class="nt" onclick="showSec('grafik',this)">📈 Grafik v-t</button>
+  <button type="button" class="nt" onclick="showSec('referensi',this)">📖 Referensi</button>
+  <button type="button" class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</button>
 </nav>
 <main>
 
@@ -101,9 +101,9 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Benda bergerak dengan kecepatan tetap. Posisi berubah secara linear terhadap waktu.</div>
   <div class="card">
     <div class="card-title">Parameter</div>
-    <div class="cr"><label>Kecepatan v (m/s)</label><input type="range" id="glb-v" min="-20" max="20" value="8" step="0.5" oninput="glbUpdate()"><span class="cv" id="glb-vv">8.0 m/s</span></div>
-    <div class="cr"><label>Posisi awal x₀ (m)</label><input type="range" id="glb-x0" min="-40" max="40" value="0" step="1" oninput="glbUpdate()"><span class="cv" id="glb-x0v">0 m</span></div>
-    <div class="cr"><label>Durasi (s)</label><input type="range" id="glb-t" min="1" max="20" value="10" step="0.5" oninput="glbUpdate()"><span class="cv" id="glb-tv">10.0 s</span></div>
+    <div class="cr"><label for="glb-v">Kecepatan v (m/s)</label><input type="range" id="glb-v" min="-20" max="20" value="8" step="0.5" oninput="glbUpdate()"><span class="cv" id="glb-vv">8.0 m/s</span></div>
+    <div class="cr"><label for="glb-x0">Posisi awal x₀ (m)</label><input type="range" id="glb-x0" min="-40" max="40" value="0" step="1" oninput="glbUpdate()"><span class="cv" id="glb-x0v">0 m</span></div>
+    <div class="cr"><label for="glb-t">Durasi (s)</label><input type="range" id="glb-t" min="1" max="20" value="10" step="0.5" oninput="glbUpdate()"><span class="cv" id="glb-tv">10.0 s</span></div>
     <div class="btns">
       <button class="btn btn-primary" onclick="glbPlay()">▶ Animasi</button>
       <button class="btn btn-outline" onclick="glbReset()">↺ Reset</button>
@@ -119,7 +119,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   </div>
   <div class="card">
     <div class="card-title">Grafik x–t (Posisi vs Waktu)</div>
-    <canvas id="glb-canvas" height="200"></canvas>
+    <canvas id="glb-canvas" height="200" role="img" aria-label="Grafik posisi terhadap waktu untuk GLB"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Nilai Saat Ini</div>
@@ -130,13 +130,13 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 <!-- ══ 2. GLBB ══ -->
 <div class="sec" id="s-glbb">
   <div class="sec-title">Gerak Lurus Berubah Beraturan (GLBB)</div>
-  <div class="sec-desc">Benda bergerak dengan percepatan tetap. Kecepatan bertambah/berkurang secara linier.</div>
+  <div class="sec-desc">Benda bergerak dengan percepatan tetap. Kecepatan berubah secara linear terhadap waktu.</div>
   <div class="card">
     <div class="card-title">Parameter</div>
-    <div class="cr"><label>Kecepatan awal v₀ (m/s)</label><input type="range" id="bb-v0" min="-15" max="15" value="0" step="0.5" oninput="bbUpdate()"><span class="cv" id="bb-v0v">0.0 m/s</span></div>
-    <div class="cr"><label>Percepatan a (m/s²)</label><input type="range" id="bb-a" min="-10" max="10" value="3" step="0.5" oninput="bbUpdate()"><span class="cv" id="bb-av">3.0 m/s²</span></div>
-    <div class="cr"><label>Posisi awal x₀ (m)</label><input type="range" id="bb-x0" min="-40" max="40" value="0" step="1" oninput="bbUpdate()"><span class="cv" id="bb-x0v">0 m</span></div>
-    <div class="cr"><label>Durasi (s)</label><input type="range" id="bb-t" min="1" max="15" value="6" step="0.5" oninput="bbUpdate()"><span class="cv" id="bb-tv">6.0 s</span></div>
+    <div class="cr"><label for="bb-v0">Kecepatan awal v₀ (m/s)</label><input type="range" id="bb-v0" min="-15" max="15" value="0" step="0.5" oninput="bbUpdate()"><span class="cv" id="bb-v0v">0.0 m/s</span></div>
+    <div class="cr"><label for="bb-a">Percepatan a (m/s²)</label><input type="range" id="bb-a" min="-10" max="10" value="3" step="0.5" oninput="bbUpdate()"><span class="cv" id="bb-av">3.0 m/s²</span></div>
+    <div class="cr"><label for="bb-x0">Posisi awal x₀ (m)</label><input type="range" id="bb-x0" min="-40" max="40" value="0" step="1" oninput="bbUpdate()"><span class="cv" id="bb-x0v">0 m</span></div>
+    <div class="cr"><label for="bb-t">Durasi (s)</label><input type="range" id="bb-t" min="1" max="15" value="6" step="0.5" oninput="bbUpdate()"><span class="cv" id="bb-tv">6.0 s</span></div>
     <div class="btns">
       <button class="btn btn-primary" onclick="bbPlay()">▶ Animasi</button>
       <button class="btn btn-outline" onclick="bbReset()">↺ Reset</button>
@@ -152,11 +152,12 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   </div>
   <div class="card">
     <div class="card-title">Grafik (posisi, kecepatan, percepatan)</div>
-    <canvas id="bb-canvas" height="300"></canvas>
+    <canvas id="bb-canvas" height="300" role="img" aria-label="Grafik posisi, kecepatan, dan percepatan terhadap waktu untuk GLBB"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Tabel Nilai</div>
     <div id="bb-table"></div>
+    <div id="bb-note"></div>
   </div>
 </div>
 
@@ -166,13 +167,13 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Luas daerah di bawah kurva v–t menyatakan perpindahan. Kemiringan grafik v–t menyatakan percepatan.</div>
   <div class="card">
     <div class="card-title">Pengaturan Grafik</div>
-    <div class="cr"><label>v pada t=0 (m/s)</label><input type="range" id="vt-v0" min="-15" max="15" value="5" step="0.5" oninput="vtDraw()"><span class="cv" id="vt-v0v">5.0</span></div>
-    <div class="cr"><label>v pada t=T (m/s)</label><input type="range" id="vt-v1" min="-15" max="15" value="15" step="0.5" oninput="vtDraw()"><span class="cv" id="vt-v1v">15.0</span></div>
-    <div class="cr"><label>Durasi T (s)</label><input type="range" id="vt-T" min="1" max="20" value="10" step="0.5" oninput="vtDraw()"><span class="cv" id="vt-Tv">10.0</span></div>
+    <div class="cr"><label for="vt-v0">v pada t=0 (m/s)</label><input type="range" id="vt-v0" min="-15" max="15" value="5" step="0.5" oninput="vtDraw()"><span class="cv" id="vt-v0v">5.0</span></div>
+    <div class="cr"><label for="vt-v1">v pada t=T (m/s)</label><input type="range" id="vt-v1" min="-15" max="15" value="15" step="0.5" oninput="vtDraw()"><span class="cv" id="vt-v1v">15.0</span></div>
+    <div class="cr"><label for="vt-T">Durasi T (s)</label><input type="range" id="vt-T" min="1" max="20" value="10" step="0.5" oninput="vtDraw()"><span class="cv" id="vt-Tv">10.0</span></div>
   </div>
   <div class="card">
     <div class="card-title">Grafik v–t</div>
-    <canvas id="vt-canvas" height="260"></canvas>
+    <canvas id="vt-canvas" height="260" role="img" aria-label="Grafik kecepatan terhadap waktu dengan luas daerah sebagai perpindahan"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Analisis</div>
@@ -215,7 +216,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="fm">v = g · t</div>
     <div class="fm">h = ½g · t²</div>
     <div class="fm">v² = 2gh</div>
-    <div style="margin:10px 0 6px"><b>Gerak ke atas</b> (v₀ ke atas, a = −g)</div>
+    <div style="margin:10px 0 6px"><b>Gerak vertikal ke atas</b> (v₀ ke atas, a = −g)</div>
     <div class="fm">t_puncak = v₀ / g</div>
     <div class="fm">h_maks = v₀² / (2g)</div>
   </div>
@@ -242,9 +243,20 @@ const gc=()=>dark()?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.04)';
 const bg2=()=>dark()?'#242535':'#ffffff';
 const bg3=()=>dark()?'#2a2c3e':'#edf0f8';
 
+// Width of the parent's content box (offsetWidth includes padding and border, which made the
+// canvas wider than the card so max-width:100% squashed the drawing horizontally).
+function innerW(el){
+  if(!el) return 0;
+  const cs=getComputedStyle(el);
+  return Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0));
+}
+const par=n=>n<0?'('+n+')':String(n);             // (−3) inside a sum
+const TR=s=>(window.RF&&RF.lang==='en')?RF.tr(s):s; // translate a word that is joined to numbers on a canvas
+const TRACK_OBJ=50;                                  // width of the moving object on the track (px)
 function getCanvas(id,h){
   const cv=document.getElementById(id);
-  const W=cv.parentElement.offsetWidth||500;
+  const inner=innerW(cv.parentElement);
+  const W=inner>0?inner:500;
   const dpr=window.devicePixelRatio||1;
   cv.width=Math.round(W*dpr); cv.height=Math.round(h*dpr);
   cv.style.width=W+'px'; cv.style.height=h+'px';
@@ -341,9 +353,11 @@ function glbSetPos(v,x0,t){
   const xfin=x0+v*tmax;
   const xrange=Math.max(Math.abs(xfin-x0),10);
   const track=document.getElementById('glb-track');
-  const W=track.offsetWidth-44;
+  const W=Math.max(0,track.offsetWidth-TRACK_OBJ-8);
   const pct=Math.min(Math.max((x-Math.min(x0,xfin)+xrange*0.1)/(xrange*1.2),0),1);
-  document.getElementById('glb-obj').style.left=(22+pct*W)+'px';
+  const obj=document.getElementById('glb-obj');
+  obj.style.left=(4+pct*W)+'px';
+  obj.style.transform=v>0?'scaleX(-1)':''; // the car emoji faces left
   document.getElementById('glb-pos').textContent='x = '+x.toFixed(1)+' m';
 }
 
@@ -396,11 +410,12 @@ function bbDrawChart(v0,a,x0,tmax,tCur){
   const vmin_=Math.min(...vs), vmax_=Math.max(...vs);
   const xpad=(xmax_-xmin_)*0.1||5, vpad=(vmax_-vmin_)*0.15||2;
 
-  const panelH=(H-16)/3;
-  const ml=50,mr=16,mt=10,mb=20;
+  const ml=50,mr=16,mt=10,mb=20,axisH=30;   // axisH: room for the time ticks and "t (s)" under the last panel
+  const panelH=(H-3*mt-axisH)/3;            // plot height of each panel
+  const rowH=panelH+mt;
 
   // x-t panel
-  ctx.save(); ctx.rect(0,0,W,panelH+mt); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,rowH+1); ctx.clip();
   const{toX:tx1,toY:ty1}=drawAxes(ctx,W,panelH+mt+mb,ml,mr,mt,mb,0,tmax,xmin_-xpad,xmax_+xpad,'','x (m)');
   ctx.strokeStyle=ac(); ctx.lineWidth=2; ctx.setLineDash([]);
   ctx.beginPath();
@@ -413,8 +428,8 @@ function bbDrawChart(v0,a,x0,tmax,tCur){
   ctx.restore();
 
   // v-t panel
-  const oy=panelH+4;
-  ctx.save(); ctx.translate(0,oy); ctx.rect(0,0,W,panelH+mt); ctx.clip();
+  const oy=rowH;
+  ctx.save(); ctx.translate(0,oy); ctx.beginPath(); ctx.rect(0,0,W,rowH+1); ctx.clip();
   const{toX:tx2,toY:ty2}=drawAxes(ctx,W,panelH+mt+mb,ml,mr,mt,mb,0,tmax,vmin_-vpad,vmax_+vpad,'','v (m/s)');
   ctx.strokeStyle=oc(); ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(tx2(0),ty2(v0)); ctx.lineTo(tx2(tmax),ty2(v0+a*tmax)); ctx.stroke();
@@ -425,10 +440,10 @@ function bbDrawChart(v0,a,x0,tmax,tCur){
   ctx.restore();
 
   // a-t panel
-  const oy2=panelH*2+8;
-  ctx.save(); ctx.translate(0,oy2); ctx.rect(0,0,W,panelH+mt); ctx.clip();
+  const oy2=rowH*2;
+  ctx.save(); ctx.translate(0,oy2); ctx.beginPath(); ctx.rect(0,0,W,rowH+axisH); ctx.clip();
   const apad=Math.max(Math.abs(a)*0.3,1);
-  const{toX:tx3,toY:ty3}=drawAxes(ctx,W,panelH+mt+mb,ml,mr,mt,mb,0,tmax,a-apad,a+apad,'t (s)','a (m/s²)');
+  const{toX:tx3,toY:ty3}=drawAxes(ctx,W,rowH+axisH,ml,mr,mt,axisH,0,tmax,a-apad,a+apad,'t (s)','a (m/s²)');
   ctx.strokeStyle=dark()?'#4ab870':'#1a7a4a'; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(tx3(0),ty3(a)); ctx.lineTo(tx3(tmax),ty3(a)); ctx.stroke();
   ctx.restore();
@@ -440,6 +455,11 @@ function bbDrawChart(v0,a,x0,tmax,tCur){
     return`<tr><td class="num">${t.toFixed(1)}</td><td class="num">${x.toFixed(2)}</td><td class="num">${v_.toFixed(2)}</td><td class="num">${a.toFixed(2)}</td></tr>`;
   }).join('');
   document.getElementById('bb-table').innerHTML=`<table><tr><th>t (s)</th><th>x (m)</th><th>v (m/s)</th><th>a (m/s²)</th></tr>${rows}</table>`;
+  // When v₀ and a point opposite ways the object stops for an instant at t = −v₀/a, then turns back
+  const tStop=(a!==0&&v0*a<0)?-v0/a:null;
+  document.getElementById('bb-note').innerHTML=tStop!==null&&tStop<=tmax
+    ?`<div class="co co-blue" style="margin-top:10px">Benda berhenti sesaat pada <b>t = ${tStop.toFixed(2)} s</b>, di posisi <b>x = ${(x0+v0*tStop+0.5*a*tStop*tStop).toFixed(2)} m</b>, lalu berbalik arah.</div>`
+    :'';
 }
 
 function bbSetPos(v0,a,x0,t){
@@ -450,9 +470,9 @@ function bbSetPos(v0,a,x0,t){
   const xmin_=Math.min(...xs), xmax_=Math.max(...xs);
   const xrange=Math.max(xmax_-xmin_,10);
   const track=document.getElementById('bb-track');
-  const W=track.offsetWidth-44;
+  const W=Math.max(0,track.offsetWidth-TRACK_OBJ-8);
   const pct=Math.min(Math.max((x-xmin_)/xrange,0),1);
-  document.getElementById('bb-obj').style.left=(22+pct*W)+'px';
+  document.getElementById('bb-obj').style.left=(4+pct*W)+'px';
   document.getElementById('bb-pos').textContent=`x = ${x.toFixed(1)} m | v = ${v_.toFixed(1)} m/s`;
 }
 
@@ -514,22 +534,27 @@ function vtDraw(){
   // Slope label
   const slope=(v1-v0)/T;
   ctx.fillStyle=tc2(); ctx.font='11px system-ui'; ctx.textAlign='left';
-  ctx.fillText('kemiringan = a = '+(slope.toFixed(2))+' m/s²',(x0_+x1_)/2+8,Math.min(y0_,y1_)+14);
+  ctx.fillText(TR('kemiringan')+' = a = '+(slope.toFixed(2))+' m/s²',(x0_+x1_)/2+8,Math.min(y0_,y1_)+14);
 
   // Displacement
   const disp=(v0+v1)/2*T;
   ctx.fillStyle=dark()?'rgba(120,152,210,0.7)':'rgba(58,104,208,0.7)'; ctx.font='11px system-ui'; ctx.textAlign='center';
   ctx.fillText('Δx = '+disp.toFixed(2)+' m',(x0_+x1_)/2,Math.max(y0_,y1_,yz)-(disp!==0?18:4));
 
+  // Distance travelled: when v changes sign the two triangles count with the same sign
+  const dist=v0*v1<0?T*(v0*v0+v1*v1)/(2*Math.abs(v1-v0)):Math.abs(disp);
+  const kind=v0===0&&v1===0?'Diam (v = 0)':Math.abs(slope)<0.01?'GLB (a≈0)':v0*v1<0?'GLBB (berbalik arah)':Math.abs(v1)>Math.abs(v0)?'GLBB dipercepat':'GLBB diperlambat';
   document.getElementById('vt-analysis').innerHTML=`
     <div class="pills" style="margin:0 0 10px">
-      ${[['Percepatan a',(slope).toFixed(3)+' m/s²'],['Perpindahan Δx',disp.toFixed(3)+' m'],['v rata-rata',((v0+v1)/2).toFixed(3)+' m/s'],['Jenis gerak',Math.abs(slope)<0.01?'GLB (a≈0)':v0*v1<0?'GLBB (berbalik arah)':Math.abs(v1)>Math.abs(v0)?'GLBB dipercepat':'GLBB diperlambat']].map(([l,v_])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v_}</div></div>`).join('')}
+      ${[['Percepatan a',(slope).toFixed(3)+' m/s²'],['Perpindahan Δx',disp.toFixed(3)+' m'],['Jarak tempuh',dist.toFixed(3)+' m'],['v rata-rata',((v0+v1)/2).toFixed(3)+' m/s'],['Jenis gerak',kind]].map(([l,v_])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v_}</div></div>`).join('')}
     </div>
-    <div class="fm">a = Δv/Δt = (${v1}−${v0}) / ${T} = ${slope.toFixed(3)} m/s²</div>
-    <div class="fm">Δx = luas trapesium = ½(${v0}+${v1}) × ${T} = ${disp.toFixed(3)} m</div>
+    <div class="fm">a = Δv/Δt = (${v1} − ${par(v0)}) / ${T} = ${slope.toFixed(3)} m/s²</div>
+    <div class="fm">Δx = <span>luas di bawah kurva</span> = ½(${v0} + ${par(v1)}) × ${T} = ${disp.toFixed(3)} m</div>
     <div class="co co-${Math.abs(slope)<0.01?'green':'blue'}">
       ${Math.abs(slope)<0.01
         ?'Grafik horizontal → GLB. Perpindahan = v × t.'
+        :v0*v1<0
+        ?'Kurva memotong sumbu t: luas di bawah sumbu bernilai negatif. Perpindahan = jumlah luas bertanda; jarak tempuh = jumlah luas tanpa tanda.'
         :'Luas daerah berwarna di bawah kurva v–t = perpindahan benda.'}
     </div>`;
 }
@@ -549,9 +574,9 @@ function buildExamples(){
 
 function showSec(id,el){
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>{t.classList.remove('active');t.removeAttribute('aria-current');});
   document.getElementById('s-'+id).classList.add('active');
-  el.classList.add('active');
+  el.classList.add('active');el.setAttribute('aria-current','true');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(id==='glb') glbUpdate();
     if(id==='glbb') bbUpdate();
@@ -567,8 +592,8 @@ window.addEventListener('resize',()=>{
   if(id==='s-grafik') vtDraw();
 });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('gerak-lurus','quiz-container');}</script>
 </body>

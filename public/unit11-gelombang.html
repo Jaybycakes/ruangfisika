@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 10: Gelombang Mekanik — Ruang Fisika</title>
 <style>
@@ -113,13 +113,13 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
 <script>RF.renderHeader()</script>
 
 <nav class="rf-tabs">
-  <div class="nt active" onclick="showSec('gelombang',this)">Generator Gelombang</div>
-  <div class="nt" onclick="showSec('interferensi',this)">Interferensi</div>
-  <div class="nt" onclick="showSec('stasioner',this)">Gelombang Stasioner</div>
-  <div class="nt" onclick="showSec('pipa',this)">Pipa Resonansi</div>
-  <div class="nt" onclick="showSec('doppler',this)">Efek Doppler</div>
-  <div class="nt" onclick="showSec('intensitas',this)">Intensitas Bunyi</div>
-  <div class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</div>
+  <button type="button" class="nt active" onclick="showSec('gelombang',this)">Generator Gelombang</button>
+  <button type="button" class="nt" onclick="showSec('interferensi',this)">Interferensi</button>
+  <button type="button" class="nt" onclick="showSec('stasioner',this)">Gelombang Stasioner</button>
+  <button type="button" class="nt" onclick="showSec('pipa',this)">Pipa Resonansi</button>
+  <button type="button" class="nt" onclick="showSec('doppler',this)">Efek Doppler</button>
+  <button type="button" class="nt" onclick="showSec('intensitas',this)">Intensitas Bunyi</button>
+  <button type="button" class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</button>
 </nav>
 
 <main>
@@ -143,13 +143,13 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
     <div class="card-title">Parameter Gelombang</div>
     <div class="two">
       <div>
-        <div class="cr"><label>Amplitudo A (cm)</label><input type="range" id="wA" min="1" max="5" value="3" step="0.5" oninput="updateWave()"><span class="cv" id="wAv">3</span></div>
-        <div class="cr"><label>Frekuensi f (Hz)</label><input type="range" id="wf" min="0.5" max="4" value="1" step="0.5" oninput="updateWave()"><span class="cv" id="wfv">1</span></div>
-        <div class="cr"><label>Panjang gelombang λ (m)</label><input type="range" id="wlam" min="1" max="8" value="4" step="0.5" oninput="updateWave()"><span class="cv" id="wlamv">4</span></div>
+        <div class="cr"><label for="wA">Amplitudo A (cm)</label><input type="range" id="wA" min="1" max="5" value="3" step="0.5" oninput="updateWave()"><span class="cv" id="wAv">3</span></div>
+        <div class="cr"><label for="wf">Frekuensi f (Hz)</label><input type="range" id="wf" min="0.5" max="4" value="1" step="0.5" oninput="updateWave()"><span class="cv" id="wfv">1</span></div>
+        <div class="cr"><label for="wlam">Panjang gelombang λ (m)</label><input type="range" id="wlam" min="1" max="8" value="4" step="0.5" oninput="updateWave()"><span class="cv" id="wlamv">4</span></div>
       </div>
       <div class="pills" id="wave-pills"></div>
     </div>
-    <canvas id="wave-c" height="150" style="margin-top:10px"></canvas>
+    <canvas id="wave-c" role="img" aria-label="Animasi gelombang transversal atau longitudinal" height="150" style="margin-top:10px"></canvas>
     <div style="margin-top:10px" id="wave-eq"></div>
   </div>
 
@@ -170,7 +170,7 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
           <tr><td>Periode T</td><td>T = 1/f</td><td>sekon</td></tr>
           <tr><td>Frekuensi f</td><td>f = 1/T</td><td>Hz</td></tr>
           <tr><td>Cepat rambat v</td><td>v = λf</td><td>m/s</td></tr>
-          <tr><td>ω (ang. frek)</td><td>ω = 2πf</td><td>rad/s</td></tr>
+          <tr><td>ω (frek. sudut)</td><td>ω = 2πf</td><td>rad/s</td></tr>
           <tr><td>k (bil. gelombang)</td><td>k = 2π/λ</td><td>rad/m</td></tr>
         </table>
       </div>
@@ -190,22 +190,22 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
     <div class="two">
       <div>
         <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Gelombang 1 (biru)</div>
-        <div class="cr"><label>A₁ (cm)</label><input type="range" id="iA1" min="1" max="5" value="3" step="0.5" oninput="drawInterf()"><span class="cv" id="iA1v">3</span></div>
-        <div class="cr"><label>f₁ (Hz)</label><input type="range" id="if1" min="0.5" max="4" value="1" step="0.5" oninput="drawInterf()"><span class="cv" id="if1v">1</span></div>
-        <div class="cr"><label>φ₁ fase (°)</label><input type="range" id="ip1" min="0" max="360" value="0" step="10" oninput="drawInterf()"><span class="cv" id="ip1v">0°</span></div>
+        <div class="cr"><label for="iA1">A₁ (cm)</label><input type="range" id="iA1" min="1" max="5" value="3" step="0.5" oninput="drawInterf()"><span class="cv" id="iA1v">3</span></div>
+        <div class="cr"><label for="if1">f₁ (Hz)</label><input type="range" id="if1" min="0.5" max="4" value="1" step="0.5" oninput="drawInterf()"><span class="cv" id="if1v">1</span></div>
+        <div class="cr"><label for="ip1">φ₁ fase (°)</label><input type="range" id="ip1" min="0" max="360" value="0" step="10" oninput="drawInterf()"><span class="cv" id="ip1v">0°</span></div>
       </div>
       <div>
         <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Gelombang 2 (merah)</div>
-        <div class="cr"><label>A₂ (cm)</label><input type="range" id="iA2" min="1" max="5" value="3" step="0.5" oninput="drawInterf()"><span class="cv" id="iA2v">3</span></div>
-        <div class="cr"><label>f₂ (Hz)</label><input type="range" id="if2" min="0.5" max="4" value="1" step="0.5" oninput="drawInterf()"><span class="cv" id="if2v">1</span></div>
-        <div class="cr"><label>φ₂ fase (°)</label><input type="range" id="ip2" min="0" max="360" value="180" step="10" oninput="drawInterf()"><span class="cv" id="ip2v">180°</span></div>
+        <div class="cr"><label for="iA2">A₂ (cm)</label><input type="range" id="iA2" min="1" max="5" value="3" step="0.5" oninput="drawInterf()"><span class="cv" id="iA2v">3</span></div>
+        <div class="cr"><label for="if2">f₂ (Hz)</label><input type="range" id="if2" min="0.5" max="4" value="1" step="0.5" oninput="drawInterf()"><span class="cv" id="if2v">1</span></div>
+        <div class="cr"><label for="ip2">φ₂ fase (°)</label><input type="range" id="ip2" min="0" max="360" value="180" step="10" oninput="drawInterf()"><span class="cv" id="ip2v">180°</span></div>
       </div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Diagram Superposisi</div>
-    <canvas id="interf-c" height="220"></canvas>
+    <canvas id="interf-c" role="img" aria-label="Diagram superposisi dua gelombang dan resultannya" height="220"></canvas>
     <div style="margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
       <span style="font-size:12px"><span style="color:#3b8bd4">■</span> Gelombang 1</span>
       <span style="font-size:12px"><span style="color:#d04030">■</span> Gelombang 2</span>
@@ -245,9 +245,9 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
     <div class="fm">λₙ = 2L/n &nbsp;|&nbsp; fₙ = nv/2L &nbsp;(n = 1,2,3…)</div>
     <div class="two" style="margin-top:10px">
       <div>
-        <div class="cr"><label>Panjang senar L (m)</label><input type="range" id="sL" min="0.5" max="3" value="1" step="0.1" oninput="drawStanding()"><span class="cv" id="sLv">1.0 m</span></div>
-        <div class="cr"><label>Cepat rambat v (m/s)</label><input type="range" id="sv" min="50" max="400" value="200" step="10" oninput="drawStanding()"><span class="cv" id="svv">200 m/s</span></div>
-        <div class="cr"><label>Harmonik ke-n</label>
+        <div class="cr"><label for="sL">Panjang senar L (m)</label><input type="range" id="sL" min="0.5" max="3" value="1" step="0.1" oninput="drawStanding()"><span class="cv" id="sLv">1.0 m</span></div>
+        <div class="cr"><label for="sv">Cepat rambat v (m/s)</label><input type="range" id="sv" min="50" max="400" value="200" step="10" oninput="drawStanding()"><span class="cv" id="svv">200 m/s</span></div>
+        <div class="cr"><label for="sn">Harmonik ke-n</label>
           <select id="sn" onchange="drawStanding()">
             <option value="1">n = 1 (nada dasar)</option>
             <option value="2">n = 2 (harmonik ke-2)</option>
@@ -259,13 +259,13 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
       </div>
       <div class="pills" id="stand-pills"></div>
     </div>
-    <canvas id="stand-c" height="180" style="margin-top:10px"></canvas>
+    <canvas id="stand-c" role="img" aria-label="Animasi gelombang stasioner pada senar dengan simpul dan perut" height="180" style="margin-top:10px"></canvas>
     <div id="stand-info" style="margin-top:10px"></div>
   </div>
 
   <div class="card">
     <div class="card-title">Semua Harmonik Sekaligus</div>
-    <canvas id="harmonik-c" height="240"></canvas>
+    <canvas id="harmonik-c" role="img" aria-label="Pola lima harmonik pertama pada senar" height="240"></canvas>
   </div>
 </div>
 
@@ -288,9 +288,9 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
     <div class="card-title">Simulator Pipa Resonansi</div>
     <div class="two">
       <div>
-        <div class="cr"><label>Panjang pipa L (m)</label><input type="range" id="pL" min="0.1" max="2" value="0.5" step="0.05" oninput="drawPipe()"><span class="cv" id="pLv">0.50 m</span></div>
-        <div class="cr"><label>Cepat rambat bunyi v (m/s)</label><input type="range" id="pv" min="300" max="380" value="340" step="5" oninput="drawPipe()"><span class="cv" id="pvv">340 m/s</span></div>
-        <div class="cr"><label>Harmonik ke-n</label>
+        <div class="cr"><label for="pL">Panjang pipa L (m)</label><input type="range" id="pL" min="0.1" max="2" value="0.5" step="0.05" oninput="drawPipe()"><span class="cv" id="pLv">0.50 m</span></div>
+        <div class="cr"><label for="pv">Cepat rambat bunyi v (m/s)</label><input type="range" id="pv" min="300" max="380" value="340" step="5" oninput="drawPipe()"><span class="cv" id="pvv">340 m/s</span></div>
+        <div class="cr"><label for="pn">Harmonik ke-n</label>
           <select id="pn" onchange="drawPipe()">
             <option value="1">n = 1 (nada dasar)</option>
             <option value="2">n = 2</option>
@@ -302,7 +302,7 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
       </div>
       <div class="pills" id="pipe-pills"></div>
     </div>
-    <canvas id="pipe-c" height="200" style="margin-top:10px"></canvas>
+    <canvas id="pipe-c" role="img" aria-label="Animasi gelombang stasioner di dalam pipa organa" height="200" style="margin-top:10px"></canvas>
     <div id="pipe-info" style="margin-top:10px"></div>
   </div>
 
@@ -337,10 +337,10 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
     </div>
     <div class="two">
       <div>
-        <div class="cr"><label>Frekuensi sumber f (Hz)</label><input type="range" id="df" min="100" max="2000" value="440" step="10" oninput="updateDoppler()"><span class="cv" id="dfv">440</span></div>
-        <div class="cr"><label>Kec. bunyi v (m/s)</label><input type="range" id="dv" min="300" max="380" value="340" step="5" oninput="updateDoppler()"><span class="cv" id="dvv">340</span></div>
-        <div class="cr"><label>Kec. sumber vₛ (m/s)</label><input type="range" id="dvs" min="0" max="100" value="0" oninput="updateDoppler()"><span class="cv" id="dvsv">0</span></div>
-        <div class="cr"><label>Kec. pengamat vₒ (m/s)</label><input type="range" id="dvo" min="0" max="100" value="0" oninput="updateDoppler()"><span class="cv" id="dvov">0</span></div>
+        <div class="cr"><label for="df">Frekuensi sumber f (Hz)</label><input type="range" id="df" min="100" max="2000" value="440" step="10" oninput="updateDoppler()"><span class="cv" id="dfv">440</span></div>
+        <div class="cr"><label for="dv">Kec. bunyi v (m/s)</label><input type="range" id="dv" min="300" max="380" value="340" step="5" oninput="updateDoppler()"><span class="cv" id="dvv">340</span></div>
+        <div class="cr"><label for="dvs">Kec. sumber vₛ (m/s)</label><input type="range" id="dvs" min="0" max="100" value="0" oninput="updateDoppler()"><span class="cv" id="dvsv">0</span></div>
+        <div class="cr"><label for="dvo">Kec. pengamat vₒ (m/s)</label><input type="range" id="dvo" min="0" max="100" value="0" oninput="updateDoppler()"><span class="cv" id="dvov">0</span></div>
         <div class="rg" style="margin-top:8px">
           <label><input type="radio" name="ddir" value="mendekati" checked onchange="updateDoppler()"> Saling mendekati</label>
           <label><input type="radio" name="ddir" value="menjauh" onchange="updateDoppler()"> Saling menjauh</label>
@@ -351,17 +351,17 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
         <div id="dopp-eq" style="margin-top:10px"></div>
       </div>
     </div>
-    <canvas id="dopp-c" height="160" style="margin-top:14px"></canvas>
+    <canvas id="dopp-c" role="img" aria-label="Animasi muka gelombang dari sumber bunyi dan pengamat" height="160" style="margin-top:14px"></canvas>
   </div>
 
   <div class="card">
     <div class="card-title">Contoh Nyata Efek Doppler</div>
     <table>
       <tr><th>Situasi</th><th>vₛ (m/s)</th><th>Efek</th></tr>
-      <tr><td>Mobil ambulans mendekat (60 km/h)</td><td>16.7</td><td>f' naik ~5%</td></tr>
-      <tr><td>Kereta cepat (200 km/h)</td><td>55.6</td><td>f' naik ~20%</td></tr>
+      <tr><td>Mobil ambulans mendekat (60 km/jam)</td><td>16.7</td><td>f' naik ~5%</td></tr>
+      <tr><td>Kereta cepat (200 km/jam)</td><td>55.6</td><td>f' naik ~20%</td></tr>
       <tr><td>Pesawat tempur (Mach 0.8)</td><td>272</td><td>f' naik ~5×</td></tr>
-      <tr><td>Radar kecepatan (pengamat diam)</td><td>—</td><td>Digunakan polisi lalu lintas</td></tr>
+      <tr><td>Radar kecepatan polisi</td><td>—</td><td>Prinsip Doppler yang sama, memakai gelombang radio</td></tr>
     </table>
   </div>
 </div>
@@ -380,15 +380,15 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
         <div class="fm">I = P / (4πr²) &nbsp;[sumber titik]</div>
         <div class="fm">L = 10 log(I / I₀) &nbsp;dB &nbsp;[I₀ = 10⁻¹² W/m²]</div>
         <div class="fm">L₂ = L₁ − 20 log(r₂/r₁)</div>
-        <div class="cr" style="margin-top:12px"><label>Daya sumber P (W)</label><input type="range" id="iP" min="0.001" max="100" value="1" step="0.1" oninput="updateIntensity()"><span class="cv" id="iPv">1.0 W</span></div>
-        <div class="cr"><label>Jarak r (m)</label><input type="range" id="ir" min="1" max="100" value="10" oninput="updateIntensity()"><span class="cv" id="irv">10 m</span></div>
+        <div class="cr" style="margin-top:12px"><label for="iP">Daya sumber P (W)</label><input type="range" id="iP" min="-5" max="2" value="0" step="0.1" oninput="updateIntensity()"><span class="cv" id="iPv">1 W</span></div>
+        <div class="cr"><label for="ir">Jarak r (m)</label><input type="range" id="ir" min="1" max="100" value="10" oninput="updateIntensity()"><span class="cv" id="irv">10 m</span></div>
       </div>
       <div>
         <div class="pills" id="int-pills"></div>
         <div id="int-info" style="margin-top:10px"></div>
       </div>
     </div>
-    <canvas id="int-c" height="160" style="margin-top:14px"></canvas>
+    <canvas id="int-c" role="img" aria-label="Grafik taraf intensitas bunyi terhadap jarak" height="160" style="margin-top:14px"></canvas>
   </div>
 
   <div class="card">
@@ -425,9 +425,12 @@ function showSec(id, el) {
   requestAnimationFrame(() => requestAnimationFrame(() => redrawActive()));
 }
 
+// Animation loops only run while their tab is visible; showSec/redrawActive restart them.
+function secActive(id) { const s = document.getElementById(id); return !!s && s.classList.contains('active'); }
+
 function redrawActive() {
   const id = document.querySelector('.sec.active')?.id;
-  if (id === 's-gelombang')    { updateWave(); }
+  if (id === 's-gelombang')    { updateWave(); if (!waveRAF) animWave(); }
   if (id === 's-interferensi') { drawInterf(); }
   if (id === 's-stasioner')    { drawStanding(); drawAllHarmonics(); }
   if (id === 's-pipa')         { drawPipe(); }
@@ -504,7 +507,7 @@ function updateWave() {
   pills('wave-pills', [
     ['Cepat rambat v', v.toFixed(1) + ' m/s', null],
     ['Periode T', T.toFixed(2) + ' s', null],
-    ['ω (ang. frek.)', w + ' rad/s', null],
+    ['ω (frek. sudut)', w + ' rad/s', null],
     ['k (bil. gel.)', k + ' rad/m', null],
   ]);
 
@@ -602,7 +605,7 @@ function animWave() {
     ctx.fillText('Longitudinal — tampilan 8 m', 6, 14);
   }
 
-  waveRAF = requestAnimationFrame(animWave);
+  waveRAF = secActive('s-gelombang') ? requestAnimationFrame(animWave) : null;
 }
 
 /* ══════════════════════════════════════
@@ -690,7 +693,7 @@ function drawInterf() {
     [H*0.38, H*0.72].forEach(y => { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); });
     ctx.setLineDash([]);
 
-    interfRAF = requestAnimationFrame(animate);
+    interfRAF = secActive('s-interferensi') ? requestAnimationFrame(animate) : null;
   }
   animate();
 
@@ -702,17 +705,20 @@ function drawInterf() {
   if (!samef) {
     type = `Frekuensi berbeda (f₁=${f1}, f₂=${f2}) → pelayangan (beat), frekuensi pelayangan = |f₁−f₂| = ${Math.abs(f1-f2).toFixed(1)} Hz`;
     col = 'co-purple';
-  } else if (dPhiNorm < 20) {
+  } else if (dPhiNorm < 1) {
     type = `Beda fase ≈ 0° → Interferensi KONSTRUKTIF. A_maks = A₁+A₂ = ${A1+A2} cm`;
     col = 'co-green';
-  } else if (dPhiNorm > 160 && dPhiNorm < 200) {
+  } else if (dPhiNorm > 179) {
     type = `Beda fase ≈ 180° → Interferensi DESTRUKTIF. A_min = |A₁−A₂| = ${Math.abs(A1-A2)} cm`;
     col = 'co-red';
   } else {
-    type = `Beda fase = ${dPhiNorm.toFixed(0)}° → Interferensi sebagian. A antara ${Math.abs(A1-A2)} dan ${A1+A2} cm`;
+    // Same f and λ: resultant amplitude A = √(A₁² + A₂² + 2A₁A₂ cos Δφ)
+    const AR = Math.sqrt(A1*A1 + A2*A2 + 2*A1*A2*Math.cos(dPhiNorm*Math.PI/180));
+    type = `Beda fase = ${dPhiNorm.toFixed(0)}° → Interferensi sebagian. A_hasil = ${AR.toFixed(2)} cm (antara ${Math.abs(A1-A2)} dan ${A1+A2} cm)`;
     col = 'co-amber';
   }
-  document.getElementById('interf-result').innerHTML = `<div class="co ${col}">${type}</div>`;
+  document.getElementById('interf-result').innerHTML = `<div class="co ${col}">${type}</div>` +
+    (samef ? `<div class="fm">A_hasil = √(A₁² + A₂² + 2A₁A₂·cos Δφ)</div>` : '');
 }
 
 /* ══════════════════════════════════════
@@ -741,7 +747,7 @@ function drawStanding() {
 
   document.getElementById('stand-info').innerHTML =
     `<div class="fm">λ${n} = 2L/n = 2×${L}/${n} = ${lam.toFixed(3)} m &nbsp;|&nbsp; f${n} = v/λ = ${v}/${lam.toFixed(3)} = ${f.toFixed(1)} Hz</div>
-     <div class="co co-blue">Harmonik ke-${n}: ${n} perut, ${n+1} simpul. ${n===1?'Nada dasar (frekuensi paling rendah).':n===2?'Nada atas pertama (2× nada dasar).':'Harmonik ke-'+n+' ('+n+'× nada dasar).'}</div>`;
+     <div class="co co-blue">Harmonik ke-${n}: ${n} perut, ${n+1} simpul. ${n===1?'Nada dasar (frekuensi paling rendah).':n===2?'Nada atas pertama (2× nada dasar).':'Nada atas ke-'+(n-1)+' ('+n+'× nada dasar).'}</div>`;
 
   if (standRAF) cancelAnimationFrame(standRAF);
 
@@ -805,7 +811,7 @@ function drawStanding() {
     ctx.fillRect(0, cy - 30, 4, 60);
     ctx.fillRect(W - 4, cy - 30, 4, 60);
 
-    standRAF = requestAnimationFrame(animate);
+    standRAF = secActive('s-stasioner') ? requestAnimationFrame(animate) : null;
   }
   animate();
   drawAllHarmonics();
@@ -881,6 +887,10 @@ function drawPipe() {
 
   // For closed pipe: only odd harmonics
   const n = type === 'tertutup' ? (2 * nRaw - 1) : nRaw;
+  Array.from(document.getElementById('pn').options).forEach((o, i) => {
+    const k = type === 'tertutup' ? 2 * i + 1 : i + 1;
+    o.textContent = k === 1 ? 'n = 1 (nada dasar)' : 'n = ' + k;
+  });
   const f = type === 'tertutup' ? n * v / (4 * L) : n * v / (2 * L);
   const lam = v / f;
 
@@ -1029,7 +1039,7 @@ function drawPipe() {
     ctx.fillStyle = '#e05030'; ctx.fillText('● Simpul (node)', W - 4, H - 14);
     ctx.fillStyle = '#1d9e75'; ctx.fillText('● Perut (antinode)', W - 4, H - 2);
 
-    pipeRAF = requestAnimationFrame(animate);
+    pipeRAF = secActive('s-pipa') ? requestAnimationFrame(animate) : null;
   }
   animate();
 }
@@ -1137,7 +1147,7 @@ function updateDoppler() {
     ctx.fillStyle = delta > 0.5 ? (dark_?'#3dbe85':'#1d7a55') : delta < -0.5 ? (dark_?'#e05858':'#c02020') : (dark_?'#888':'#555');
     ctx.fillText("f' = " + fp.toFixed(0) + ' Hz', W - 6, 16);
 
-    doppRAF = requestAnimationFrame(animate);
+    doppRAF = secActive('s-doppler') ? requestAnimationFrame(animate) : null;
   }
   animate();
 }
@@ -1145,10 +1155,20 @@ function updateDoppler() {
 /* ══════════════════════════════════════
    6. INTENSITAS
 ══════════════════════════════════════ */
+// a × 10ⁿ with superscript exponent, e.g. 7.96×10⁻⁴
+function sci(x, d) {
+  const [m, e] = x.toExponential(d).split('e');
+  const sup = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  const ex = String(+e).replace(/./g, c => sup[c] || c);
+  return +e === 0 ? m : m + '×10' + ex;
+}
+function fmtP(P) { return P >= 0.01 ? String(+P.toPrecision(2)) : sci(P, 1); }
+
 function updateIntensity() {
-  const P = +document.getElementById('iP').value;
+  // Slider is logarithmic: 10⁻⁵ W … 100 W
+  const P = Math.pow(10, +document.getElementById('iP').value);
   const r = +document.getElementById('ir').value;
-  document.getElementById('iPv').textContent = P.toFixed(1) + ' W';
+  document.getElementById('iPv').textContent = fmtP(P) + ' W';
   document.getElementById('irv').textContent = r + ' m';
 
   const I0 = 1e-12;
@@ -1160,7 +1180,7 @@ function updateIntensity() {
   const L1 = 10 * Math.log10(I1 / I0);
 
   pills('int-pills', [
-    ['Intensitas I', I.toExponential(2) + ' W/m²', null],
+    ['Intensitas I', sci(I, 2) + ' W/m²', null],
     ['Taraf L', L.toFixed(1) + ' dB', L > 85 ? 'var(--red)' : L > 60 ? 'var(--amber)' : null],
     ['L pada r=1m', L1.toFixed(1) + ' dB', null],
   ]);
@@ -1168,13 +1188,13 @@ function updateIntensity() {
   let cat = '', catCol = 'co-blue';
   if (L >= 130)     { cat = '⚠️ Berbahaya — merusak pendengaran segera'; catCol = 'co-red'; }
   else if (L >= 85) { cat = '⚠️ Berbahaya jika paparan lama (>85 dB)'; catCol = 'co-amber'; }
-  else if (L >= 60) { cat = '🗣️ Tingkat percakapan normal'; catCol = 'co-blue'; }
+  else if (L >= 60) { cat = '🗣️ Setara percakapan normal hingga lalu lintas ramai'; catCol = 'co-blue'; }
   else if (L >= 30) { cat = '🤫 Tenang (perpustakaan, bisikan)'; catCol = 'co-green'; }
   else              { cat = '🔇 Sangat tenang / hampir tak terdengar'; catCol = 'co-green'; }
 
   document.getElementById('int-info').innerHTML =
-    `<div class="fm">I = P/(4πr²) = ${P.toFixed(1)}/(4π×${r}²) = ${I.toExponential(3)} W/m²</div>
-     <div class="fm">L = 10 log(I/I₀) = 10 log(${I.toExponential(2)}/10⁻¹²) = ${L.toFixed(1)} dB</div>
+    `<div class="fm">I = P/(4πr²) = ${fmtP(P)}/(4π×${r}²) = ${sci(I, 3)} W/m²</div>
+     <div class="fm">L = 10 log(I/I₀) = 10 log(${sci(I, 2)}/10⁻¹²) = ${L.toFixed(1)} dB</div>
      <div class="co ${catCol}" style="margin-top:6px">${cat}</div>`;
 
   // Draw I vs r graph
@@ -1189,8 +1209,10 @@ function updateIntensity() {
   // I(r) curve
   ctx.strokeStyle = dark() ? '#5588e8' : '#1755c4'; ctx.lineWidth = 2; ctx.setLineDash([]);
   ctx.beginPath();
+  // x axis: r = 1 m (left) … 100 m (right)
+  const xOf = ri => margin + (ri - 1) / (rMax - 1) * plotW;
   for (let px = 1; px <= plotW; px++) {
-    const ri = px / plotW * rMax + 1;
+    const ri = 1 + (px / plotW) * (rMax - 1);
     const Ii = P / (4 * Math.PI * ri * ri);
     const Li = 10 * Math.log10(Ii / I0);
     const y = margin + plotH * (1 - Math.max(0, Math.min(1, (Li - 20) / 120)));
@@ -1199,7 +1221,7 @@ function updateIntensity() {
   ctx.stroke();
 
   // Current point
-  const curX = margin + (r / rMax) * plotW;
+  const curX = xOf(r);
   const curL = L;
   const curY = margin + plotH * (1 - Math.max(0, Math.min(1, (curL - 20) / 120)));
   ctx.fillStyle = '#e05030';
@@ -1209,7 +1231,7 @@ function updateIntensity() {
   ctx.fillStyle = tc(); ctx.font = '11px system-ui'; ctx.textAlign = 'left';
   ctx.fillText('Taraf Intensitas (dB) vs Jarak (m)', margin, margin - 1);
   ctx.textAlign = 'right';
-  ctx.fillText('r=' + r + 'm, L=' + L.toFixed(1) + 'dB', W - margin, margin - 1);
+  ctx.fillText('r=' + r + 'm, L=' + L.toFixed(1) + 'dB', W - margin, margin + 12);
 
   // Axis labels
   ctx.fillStyle = dark() ? '#555' : '#bbb'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
@@ -1241,8 +1263,8 @@ window.addEventListener('resize', () => {
   redrawActive();
 });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('gelombang','quiz-container');}</script>
 </body>

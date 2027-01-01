@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 11: Cahaya &amp; Optik — Ruang Fisika</title>
 <style>
@@ -121,7 +121,7 @@
 
   /* ── Sub-tabs ── */
   .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-  .sub-tab { padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid var(--border2); background: var(--bg); color: var(--text2); transition: all .15s; }
+  .sub-tab { padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid var(--border2); background: var(--bg); color: var(--text2); transition: all .15s; font-family: inherit; }
   .sub-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
   /* ── Summary table ── */
@@ -144,14 +144,14 @@
 <script>RF.renderHeader()</script>
 
 <nav class="rf-tabs" id="main-nav">
-  <div class="nav-tab active" onclick="showSection('pemantulan',this)">Pemantulan</div>
-  <div class="nav-tab" onclick="showSection('pembiasan',this)">Pembiasan &amp; TIR</div>
-  <div class="nav-tab" onclick="showSection('cermin',this)">Cermin</div>
-  <div class="nav-tab" onclick="showSection('lensa',this)">Lensa</div>
-  <div class="nav-tab" onclick="showSection('dispersi',this)">Dispersi</div>
-  <div class="nav-tab" onclick="showSection('mata',this)">Mata &amp; Cacat</div>
-  <div class="nav-tab" onclick="showSection('alat',this)">Alat Optik</div>
-  <div class="nav-tab" onclick="showSection('quiz',this);_initQuiz()">📝 Kuis</div>
+  <button type="button" class="nav-tab active" onclick="showSection('pemantulan',this)">Pemantulan</button>
+  <button type="button" class="nav-tab" onclick="showSection('pembiasan',this)">Pembiasan &amp; TIR</button>
+  <button type="button" class="nav-tab" onclick="showSection('cermin',this)">Cermin</button>
+  <button type="button" class="nav-tab" onclick="showSection('lensa',this)">Lensa</button>
+  <button type="button" class="nav-tab" onclick="showSection('dispersi',this)">Dispersi</button>
+  <button type="button" class="nav-tab" onclick="showSection('mata',this)">Mata &amp; Cacat</button>
+  <button type="button" class="nav-tab" onclick="showSection('alat',this)">Alat Optik</button>
+  <button type="button" class="nav-tab" onclick="showSection('quiz',this);_initQuiz()">📝 Kuis</button>
 </nav>
 
 <main>
@@ -168,11 +168,11 @@
       <div class="card-title">Hukum Pemantulan</div>
       <div class="formula">θᵢ = θᵣ</div>
       <div class="ctrl-row">
-        <label>Sudut datang θᵢ (°)</label>
+        <label for="ref-ang">Sudut datang θᵢ (°)</label>
         <input type="range" id="ref-ang" min="5" max="85" value="40" oninput="drawReflection()">
         <span class="ctrl-val" id="ref-ang-v">40°</span>
       </div>
-      <canvas id="ref-c" height="200"></canvas>
+      <canvas id="ref-c" role="img" aria-label="Diagram hukum pemantulan: sinar datang, garis normal, dan sinar pantul" height="200"></canvas>
       <div class="results" id="ref-res"></div>
     </div>
     <div class="card">
@@ -180,11 +180,11 @@
       <div class="info">Bayangan pada cermin datar bersifat: maya, tegak, sama besar, dan jarak bayangan = jarak benda.</div>
       <div class="formula">dᵢ = dₒ &nbsp;|&nbsp; M = 1 &nbsp;|&nbsp; sifat: maya, tegak</div>
       <div class="ctrl-row">
-        <label>Jarak benda dₒ (cm)</label>
+        <label for="flat-d">Jarak benda dₒ (cm)</label>
         <input type="range" id="flat-d" min="5" max="30" value="15" oninput="drawFlatMirror()">
         <span class="ctrl-val" id="flat-d-v">15 cm</span>
       </div>
-      <canvas id="flat-c" height="200"></canvas>
+      <canvas id="flat-c" role="img" aria-label="Diagram cermin datar dengan benda dan bayangan mayanya" height="200"></canvas>
       <div class="callout callout-blue" id="flat-info">Bayangan: maya, tegak, dᵢ = 15 cm, M = 1×</div>
     </div>
   </div>
@@ -202,21 +202,21 @@
       <div class="card-title">Hukum Snell</div>
       <div class="formula">n₁ · sin θ₁ = n₂ · sin θ₂ &nbsp;|&nbsp; n = c/v</div>
       <div class="ctrl-row">
-        <label>n₁ (medium atas)</label>
+        <label for="sn-n1">n₁ (medium atas)</label>
         <input type="range" id="sn-n1" min="1.0" max="2.5" value="1.0" step="0.05" oninput="drawSnell()">
         <span class="ctrl-val" id="sn-n1-v">1.00</span>
       </div>
       <div class="ctrl-row">
-        <label>n₂ (medium bawah)</label>
+        <label for="sn-n2">n₂ (medium bawah)</label>
         <input type="range" id="sn-n2" min="1.0" max="2.5" value="1.50" step="0.05" oninput="drawSnell()">
         <span class="ctrl-val" id="sn-n2-v">1.50</span>
       </div>
       <div class="ctrl-row">
-        <label>Sudut datang θ₁ (°)</label>
+        <label for="sn-th">Sudut datang θ₁ (°)</label>
         <input type="range" id="sn-th" min="1" max="89" value="45" oninput="drawSnell()">
         <span class="ctrl-val" id="sn-th-v">45°</span>
       </div>
-      <canvas id="sn-c" height="220"></canvas>
+      <canvas id="sn-c" role="img" aria-label="Diagram pembiasan cahaya menurut hukum Snell" height="220"></canvas>
       <div id="sn-res" style="margin-top:10px"></div>
     </div>
     <div class="card">
@@ -224,21 +224,21 @@
       <div class="formula">sin θc = n₂/n₁ &nbsp; (n₁ &gt; n₂)</div>
       <div class="info">TIR terjadi ketika sudut datang &gt; sudut kritis θc. Contoh: serat optik, berlian, fatamorgana.</div>
       <div class="ctrl-row">
-        <label>n₁ (lebih rapat, bawah)</label>
+        <label for="tir-n1">n₁ (lebih rapat, bawah)</label>
         <input type="range" id="tir-n1" min="1.3" max="2.5" value="1.5" step="0.05" oninput="drawTIR()">
         <span class="ctrl-val" id="tir-n1-v">1.50</span>
       </div>
       <div class="ctrl-row">
-        <label>n₂ (lebih renggang, atas)</label>
+        <label for="tir-n2">n₂ (lebih renggang, atas)</label>
         <input type="range" id="tir-n2" min="1.0" max="1.5" value="1.0" step="0.05" oninput="drawTIR()">
         <span class="ctrl-val" id="tir-n2-v">1.00</span>
       </div>
       <div class="ctrl-row">
-        <label>Sudut datang θ (°)</label>
+        <label for="tir-th">Sudut datang θ (°)</label>
         <input type="range" id="tir-th" min="1" max="89" value="35" oninput="drawTIR()">
         <span class="ctrl-val" id="tir-th-v">35°</span>
       </div>
-      <canvas id="tir-c" height="220"></canvas>
+      <canvas id="tir-c" role="img" aria-label="Diagram pemantulan total dalam dan sudut kritis" height="220"></canvas>
       <div id="tir-res" style="margin-top:8px"></div>
     </div>
   </div>
@@ -268,27 +268,28 @@
     <div class="card-title">Jenis Cermin</div>
     <div class="radio-group">
       <label><input type="radio" name="mir-type" value="cekung" checked onchange="drawMirror()"> Cermin Cekung (f > 0)</label>
-      <label><input type="radio" name="mir-type" value="cembung" onchange="drawMirror()"> Cermin Cembung (f < 0)</label>
+      <label><input type="radio" name="mir-type" value="cembung" onchange="drawMirror()"> Cermin Cembung (f &lt; 0)</label>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Simulator Diagram Sinar</div>
     <div class="formula">1/f = 1/dₒ + 1/dᵢ &nbsp;|&nbsp; M = -dᵢ/dₒ = hᵢ/hₒ &nbsp;|&nbsp; f = R/2</div>
+    <div class="info">Notasi di buku SMA: s = dₒ (jarak benda), s′ = dᵢ (jarak bayangan), h = hₒ dan h′ = hᵢ, sehingga 1/f = 1/s + 1/s′ dan M = −s′/s = h′/h. Ruang benda: I (antara cermin dan F), II (antara F dan C), III (di luar C), IV (di belakang cermin). Titik C (pusat kelengkungan) di banyak buku ditulis M; R = 2f.</div>
     <div class="two-col">
       <div>
         <div class="ctrl-row">
-          <label>Panjang fokus |f| (cm)</label>
+          <label for="mir-f">Panjang fokus |f| (cm)</label>
           <input type="range" id="mir-f" min="5" max="25" value="10" oninput="drawMirror()">
           <span class="ctrl-val" id="mir-f-v">10</span>
         </div>
         <div class="ctrl-row">
-          <label>Jarak benda dₒ (cm)</label>
-          <input type="range" id="mir-do" min="2" max="40" value="20" oninput="drawMirror()">
-          <span class="ctrl-val" id="mir-do-v">20</span>
+          <label for="mir-do">Jarak benda dₒ (cm)</label>
+          <input type="range" id="mir-do" min="2" max="40" value="25" oninput="drawMirror()">
+          <span class="ctrl-val" id="mir-do-v">25</span>
         </div>
         <div class="ctrl-row">
-          <label>Tinggi benda hₒ (cm)</label>
+          <label for="mir-h">Tinggi benda hₒ (cm)</label>
           <input type="range" id="mir-h" min="1" max="10" value="5" oninput="drawMirror()">
           <span class="ctrl-val" id="mir-h-v">5</span>
         </div>
@@ -298,19 +299,19 @@
         <div id="mir-sifat" style="margin-top:8px"></div>
       </div>
     </div>
-    <canvas id="mir-c" height="240"></canvas>
+    <canvas id="mir-c" role="img" aria-label="Diagram sinar istimewa pada cermin lengkung beserta bayangannya" height="240"></canvas>
     <div id="mir-eq" style="margin-top:10px"></div>
   </div>
 
   <div class="card">
     <div class="card-title">Tabel Bayangan Cermin Cekung (Posisi Benda vs Sifat Bayangan)</div>
     <table>
-      <tr><th>Posisi Benda</th><th>Posisi Bayangan</th><th>Sifat Bayangan</th></tr>
-      <tr><td>dₒ &gt; 2f (di luar pusat kelengkungan)</td><td>f &lt; dᵢ &lt; 2f</td><td>Nyata, terbalik, diperkecil</td></tr>
-      <tr><td>dₒ = 2f (di pusat kelengkungan)</td><td>dᵢ = 2f</td><td>Nyata, terbalik, sama besar</td></tr>
-      <tr><td>f &lt; dₒ &lt; 2f (antara f dan 2f)</td><td>dᵢ &gt; 2f</td><td>Nyata, terbalik, diperbesar</td></tr>
-      <tr><td>dₒ = f (di titik fokus)</td><td>dᵢ = ∞</td><td>Cahaya sejajar / tidak terbentuk</td></tr>
-      <tr><td>dₒ &lt; f (di dalam fokus)</td><td>dᵢ &lt; 0 (di belakang cermin)</td><td>Maya, tegak, diperbesar</td></tr>
+      <tr><th>Posisi Benda</th><th>Posisi Bayangan</th><th>Sifat Bayangan</th><th>Ruang (benda → bayangan)</th></tr>
+      <tr><td>dₒ &gt; 2f (di luar pusat kelengkungan)</td><td>f &lt; dᵢ &lt; 2f</td><td>Nyata, terbalik, diperkecil</td><td>III → II</td></tr>
+      <tr><td>dₒ = 2f (di pusat kelengkungan)</td><td>dᵢ = 2f</td><td>Nyata, terbalik, sama besar</td><td>di C → di C</td></tr>
+      <tr><td>f &lt; dₒ &lt; 2f (antara f dan 2f)</td><td>dᵢ &gt; 2f</td><td>Nyata, terbalik, diperbesar</td><td>II → III</td></tr>
+      <tr><td>dₒ = f (di titik fokus)</td><td>dᵢ = ∞</td><td>Cahaya sejajar / tidak terbentuk</td><td>di F → ∞</td></tr>
+      <tr><td>dₒ &lt; f (di dalam fokus)</td><td>dᵢ &lt; 0 (di belakang cermin)</td><td>Maya, tegak, diperbesar</td><td>I → IV</td></tr>
     </table>
   </div>
 </div>
@@ -320,33 +321,34 @@
 ══════════════════════════════════════════════ -->
 <div class="section" id="s-lensa">
   <div class="section-title">Lensa Tipis</div>
-  <div class="section-desc">Lensa cembung (konvergen, f > 0) dan lensa cekung (divergen, f < 0). Sama dengan cermin, tapi bayangan nyata di sisi berlawanan.</div>
+  <div class="section-desc">Lensa cembung (konvergen, f > 0) dan lensa cekung (divergen, f &lt; 0). Sama dengan cermin, tapi bayangan nyata di sisi berlawanan.</div>
 
   <div class="card">
     <div class="card-title">Jenis Lensa</div>
     <div class="radio-group">
       <label><input type="radio" name="lens-type" value="cembung" checked onchange="drawLens()"> Lensa Cembung / Konvergen (f > 0)</label>
-      <label><input type="radio" name="lens-type" value="cekung" onchange="drawLens()"> Lensa Cekung / Divergen (f < 0)</label>
+      <label><input type="radio" name="lens-type" value="cekung" onchange="drawLens()"> Lensa Cekung / Divergen (f &lt; 0)</label>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Simulator Diagram Sinar Lensa</div>
     <div class="formula">1/f = 1/dₒ + 1/dᵢ &nbsp;|&nbsp; M = -dᵢ/dₒ &nbsp;|&nbsp; P = 1/f (dioptri, f dalam meter)</div>
+    <div class="info">Notasi di buku SMA: s = dₒ, s′ = dᵢ, sehingga 1/f = 1/s + 1/s′ dan M = −s′/s. Lensa cembung: ruang benda I (antara lensa dan F), II (antara F dan 2F), III (di luar 2F). Ruang bayangan di sisi lain lensa ditulis I′, II′, III′; bayangan maya (di sisi benda) berada di ruang IV′.</div>
     <div class="two-col">
       <div>
         <div class="ctrl-row">
-          <label>Panjang fokus |f| (cm)</label>
+          <label for="lens-f">Panjang fokus |f| (cm)</label>
           <input type="range" id="lens-f" min="5" max="25" value="10" oninput="drawLens()">
           <span class="ctrl-val" id="lens-f-v">10</span>
         </div>
         <div class="ctrl-row">
-          <label>Jarak benda dₒ (cm)</label>
-          <input type="range" id="lens-do" min="2" max="50" value="20" oninput="drawLens()">
-          <span class="ctrl-val" id="lens-do-v">20</span>
+          <label for="lens-do">Jarak benda dₒ (cm)</label>
+          <input type="range" id="lens-do" min="2" max="50" value="30" oninput="drawLens()">
+          <span class="ctrl-val" id="lens-do-v">30</span>
         </div>
         <div class="ctrl-row">
-          <label>Tinggi benda hₒ (cm)</label>
+          <label for="lens-h">Tinggi benda hₒ (cm)</label>
           <input type="range" id="lens-h" min="1" max="10" value="5" oninput="drawLens()">
           <span class="ctrl-val" id="lens-h-v">5</span>
         </div>
@@ -356,7 +358,7 @@
         <div id="lens-sifat" style="margin-top:8px"></div>
       </div>
     </div>
-    <canvas id="lens-c" height="240"></canvas>
+    <canvas id="lens-c" role="img" aria-label="Diagram sinar istimewa pada lensa tipis beserta bayangannya" height="240"></canvas>
     <div id="lens-eq" style="margin-top:10px"></div>
   </div>
 </div>
@@ -372,21 +374,21 @@
     <div class="card">
       <div class="card-title">Simulator Prisma</div>
       <div class="ctrl-row">
-        <label>Sudut prisma α (°)</label>
+        <label for="pr-ang">Sudut prisma α (°)</label>
         <input type="range" id="pr-ang" min="20" max="70" value="45" oninput="drawPrism()">
         <span class="ctrl-val" id="pr-ang-v">45°</span>
       </div>
       <div class="ctrl-row">
-        <label>Sudut datang θ₁ (°)</label>
+        <label for="pr-th">Sudut datang θ₁ (°)</label>
         <input type="range" id="pr-th" min="10" max="70" value="40" oninput="drawPrism()">
         <span class="ctrl-val" id="pr-th-v">40°</span>
       </div>
-      <canvas id="pr-c" height="260"></canvas>
+      <canvas id="pr-c" role="img" aria-label="Diagram dispersi cahaya putih oleh prisma" height="260"></canvas>
     </div>
     <div class="card">
       <div class="card-title">Spektrum Warna Cahaya</div>
       <div class="info">Panjang gelombang cahaya tampak (nm):</div>
-      <canvas id="spec-c" height="80"></canvas>
+      <canvas id="spec-c" role="img" aria-label="Spektrum warna cahaya tampak dari merah sampai ungu" height="80"></canvas>
       <table style="margin-top:10px">
         <tr><th>Warna</th><th>λ (nm)</th><th>n kaca crown</th></tr>
         <tr><td>🔴 Merah</td><td>700</td><td>1.514</td></tr>
@@ -433,10 +435,10 @@
   <div class="section-desc">Mata normal (emetropi) dapat melihat jelas dari 25 cm (titik dekat / PP) hingga tak terhingga (titik jauh / PR).</div>
 
   <div class="sub-tabs">
-    <div class="sub-tab active" onclick="showEyeTab('normal',this)">Mata Normal</div>
-    <div class="sub-tab" onclick="showEyeTab('miopi',this)">Miopi (rabun jauh)</div>
-    <div class="sub-tab" onclick="showEyeTab('hipermetropi',this)">Hipermetropi (rabun dekat)</div>
-    <div class="sub-tab" onclick="showEyeTab('presbiopi',this)">Presbiopi</div>
+    <button type="button" class="sub-tab active" onclick="showEyeTab('normal',this)">Mata Normal</button>
+    <button type="button" class="sub-tab" onclick="showEyeTab('miopi',this)">Miopi (rabun jauh)</button>
+    <button type="button" class="sub-tab" onclick="showEyeTab('hipermetropi',this)">Hipermetropi (rabun dekat)</button>
+    <button type="button" class="sub-tab" onclick="showEyeTab('presbiopi',this)">Presbiopi</button>
   </div>
 
   <div id="eye-content"></div>
@@ -447,19 +449,19 @@
     <div class="two-col">
       <div>
         <div class="ctrl-row">
-          <label>Jenis cacat mata</label>
+          <label for="kac-type">Jenis cacat mata</label>
           <select id="kac-type" onchange="calcKacamata()">
             <option value="miopi">Miopi</option>
             <option value="hipermetropi">Hipermetropi</option>
           </select>
         </div>
         <div class="ctrl-row" id="kac-row1">
-          <label>Titik jauh (PR) aktual (m)</label>
+          <label for="kac-pr">Titik jauh (PR) aktual (m)</label>
           <input type="range" id="kac-pr" min="0.5" max="5" value="2" step="0.5" oninput="calcKacamata()">
           <span class="ctrl-val" id="kac-pr-v">2.0 m</span>
         </div>
         <div class="ctrl-row" id="kac-row2" style="display:none">
-          <label>Titik dekat (PP) aktual (cm)</label>
+          <label for="kac-pp">Titik dekat (PP) aktual (cm)</label>
           <input type="range" id="kac-pp" min="30" max="100" value="50" step="5" oninput="calcKacamata()">
           <span class="ctrl-val" id="kac-pp-v">50 cm</span>
         </div>
@@ -477,10 +479,10 @@
   <div class="section-desc">Alat optik memanfaatkan sifat lensa dan cermin untuk memperbesar atau memfokuskan cahaya.</div>
 
   <div class="sub-tabs">
-    <div class="sub-tab active" onclick="showToolTab('lup',this)">Lup</div>
-    <div class="sub-tab" onclick="showToolTab('kamera',this)">Kamera</div>
-    <div class="sub-tab" onclick="showToolTab('mikro',this)">Mikroskop</div>
-    <div class="sub-tab" onclick="showToolTab('teleskop',this)">Teleskop</div>
+    <button type="button" class="sub-tab active" onclick="showToolTab('lup',this)">Lup</button>
+    <button type="button" class="sub-tab" onclick="showToolTab('kamera',this)">Kamera</button>
+    <button type="button" class="sub-tab" onclick="showToolTab('mikro',this)">Mikroskop</button>
+    <button type="button" class="sub-tab" onclick="showToolTab('teleskop',this)">Teleskop</button>
   </div>
 
   <div id="tool-content"></div>
@@ -556,8 +558,8 @@ function drawReflection() {
   const ang = +document.getElementById('ref-ang').value;
   document.getElementById('ref-ang-v').textContent = ang + '°';
   const cv = document.getElementById('ref-c');
-  const { W, ctx } = resizeCanvas(cv, 220);
-  ctx.clearRect(0, 0, W, 220);
+  const { W, ctx } = resizeCanvas(cv, 240);
+  ctx.clearRect(0, 0, W, 240);
   const cx = W / 2, cy = 165, r = ang * Math.PI / 180;
   const L = Math.min(130, W * 0.44);
   const dark = isDark(), tc = textCol();
@@ -600,20 +602,21 @@ function drawReflection() {
   ctx.strokeStyle = '#d04030';
   ctx.beginPath(); ctx.arc(cx, cy, arcR, -Math.PI/2, -Math.PI/2 + r); ctx.stroke();
 
-  // Angle labels
-  const midIn = -Math.PI/2 - r/2, midRef = -Math.PI/2 + r/2;
+  // Angle labels: one on each side of the normal so they never overlap
   ctx.font = 'bold 13px system-ui';
-  ctx.fillStyle = '#e8a020'; ctx.textAlign = 'center';
-  ctx.fillText('θᵢ=' + ang + '°', cx + (arcR+16)*Math.cos(midIn), cy + (arcR+16)*Math.sin(midIn));
-  ctx.fillStyle = '#d04030';
-  ctx.fillText('θᵣ=' + ang + '°', cx + (arcR+16)*Math.cos(midRef), cy + (arcR+16)*Math.sin(midRef));
-
-  // Ray labels
-  ctx.font = '12px system-ui';
+  const labY = cy - arcR * Math.cos(Math.min(r, 1.2)) - 8;
   ctx.fillStyle = '#e8a020'; ctx.textAlign = 'right';
-  ctx.fillText('Sinar datang', cx - L*Math.sin(r) - 4, cy - L*Math.cos(r) - 6);
+  ctx.fillText('θᵢ=' + ang + '°', cx - 5, labY);
   ctx.fillStyle = '#d04030'; ctx.textAlign = 'left';
-  ctx.fillText('Sinar pantul', cx + L*Math.sin(r) + 4, cy - L*Math.cos(r) - 6);
+  ctx.fillText('θᵣ=' + ang + '°', cx + 5, labY);
+
+  // Ray labels (kept inside the canvas)
+  ctx.font = '12px system-ui';
+  const tipY = cy - L*Math.cos(r) - 6;
+  ctx.fillStyle = '#e8a020'; ctx.textAlign = 'left';
+  ctx.fillText('Sinar datang', Math.max(4, cx - L*Math.sin(r) - ctx.measureText('Sinar datang').width - 4), tipY);
+  ctx.fillStyle = '#d04030'; ctx.textAlign = 'right';
+  ctx.fillText('Sinar pantul', Math.min(W - 4, cx + L*Math.sin(r) + ctx.measureText('Sinar pantul').width + 4), tipY);
 
   // Result
   ctx.fillStyle = dark ? '#4ab870' : '#1a7a4a'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
@@ -850,6 +853,22 @@ function drawTIR() {
 }
 
 /* ══════════════════ 3. CERMIN ══════════════════ */
+/* Ruang benda & ruang bayangan (dalil Esbach: nomor ruang benda + nomor ruang bayangan = 5).
+   Cermin cekung / lensa cembung: I = antara cermin/lensa dan F, II = antara F dan C (2F), III = di luar C (2F);
+   bayangan maya di ruang IV. Cermin cembung: benda selalu di ruang IV, bayangan maya di ruang I.
+   For lenses the image regions lie on the other side and are written with a prime (I′, II′, III′, IV′). */
+function ruangText(kind, fAbs, d, di, lens) {
+  const R = ['', 'I', 'II', 'III', 'IV'], pr = lens ? '′' : '';
+  const C = lens ? '2F' : 'C';
+  if (kind === 'cermin-cembung') return '<span>Benda di ruang</span> IV → <span>bayangan di ruang</span> I (IV + I = 5, <span>dalil Esbach</span>)';
+  const eps = 1e-9;
+  if (Math.abs(d - fAbs) < eps) return '<span>Benda tepat di titik fokus F: bayangan di tak hingga.</span>';
+  if (Math.abs(d - 2 * fAbs) < eps) return `<span>Benda tepat di titik</span> ${C} <span>→ bayangan juga di</span> ${C}${lens ? '′' : ''} <span>(nyata, terbalik, sama besar).</span>`;
+  const rb = d < fAbs ? 1 : d < 2 * fAbs ? 2 : 3;
+  const ri = 5 - rb;
+  return `<span>Benda di ruang</span> ${R[rb]} → <span>bayangan di ruang</span> ${R[ri]}${pr} (${R[rb]} + ${R[ri]} = 5, <span>dalil Esbach</span>)`;
+}
+
 function getMirrorType() { return document.querySelector('input[name="mir-type"]:checked').value; }
 
 function drawMirror() {
@@ -877,208 +896,201 @@ function drawMirror() {
     ['Tinggi bayangan hᵢ', hi !== null ? hi.toFixed(1) + ' cm' : '—', null],
   ]);
   document.getElementById('mir-sifat').innerHTML =
-    `<div class="callout ${isNyata ? 'callout-blue' : isMaya ? 'callout-amber' : 'callout-green'}">${sifat}</div>`;
+    `<div class="callout ${isNyata ? 'callout-blue' : isMaya ? 'callout-amber' : 'callout-green'}">${sifat}</div>` +
+    `<div class="info">${ruangText(type === 'cekung' ? 'cermin-cekung' : 'cermin-cembung', Math.abs(f), doVal, di, false)}</div>`;
+  const fTxt = f < 0 ? '(−' + fRaw + ')' : f;
   document.getElementById('mir-eq').innerHTML =
-    `<div class="formula">1/dᵢ = 1/f − 1/dₒ = 1/${f} − 1/${doVal} → dᵢ = ${fmtNum(di)} cm</div>
+    `<div class="formula">1/dᵢ = 1/f − 1/dₒ = 1/${fTxt} − 1/${doVal} → dᵢ = ${fmtNum(di)} cm</div>
      <div class="formula">M = −dᵢ/dₒ = −${fmtNum(di)}/${doVal} = ${M !== null ? M.toFixed(3) : '—'}</div>
      <div class="formula">R = 2f = ${2 * Math.abs(f)} cm</div>`;
 
   drawMirrorDiagram(type, f, doVal, ho, di, M, hi);
 }
 
+/* ══════════════════ RAY DIAGRAM HELPERS (cermin & lensa) ══════════════════
+   Paraxial ray diagrams: the mirror/lens acts at the vertical plane x = ex, the usual
+   textbook drawing. Every outgoing ray (or its backward extension) passes through the image. */
+function rdSeg(ctx, x1, y1, x2, y2, col, dashed, arrow) {
+  ctx.strokeStyle = col; ctx.lineWidth = dashed ? 1.2 : 1.7; ctx.setLineDash(dashed ? [5, 4] : []);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+  if (arrow && Math.hypot(x2 - x1, y2 - y1) > 24) {
+    const a = Math.atan2(y2 - y1, x2 - x1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, c = Math.cos(a), s = Math.sin(a);
+    ctx.fillStyle = col; ctx.beginPath();
+    ctx.moveTo(mx + 6 * c, my + 6 * s);
+    ctx.lineTo(mx - 4 * c - 4.5 * s, my - 4 * s + 4.5 * c);
+    ctx.lineTo(mx - 4 * c + 4.5 * s, my - 4 * s - 4.5 * c);
+    ctx.closePath(); ctx.fill();
+  }
+}
+// Point where a ray from (x, y) along (dx, dy) leaves the canvas.
+function rdToEdge(x, y, dx, dy, W, H) {
+  const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+  let t = 1e5;
+  if (dx > 1e-9) t = Math.min(t, (W - 2 - x) / dx); else if (dx < -1e-9) t = Math.min(t, (2 - x) / dx);
+  if (dy > 1e-9) t = Math.min(t, (H - 2 - y) / dy); else if (dy < -1e-9) t = Math.min(t, (2 - y) / dy);
+  t = Math.max(0, t);
+  return [x + dx * t, y + dy * t];
+}
+// Upright or inverted arrow standing on the axis (object or image).
+function rdArrow(ctx, x, cy, tipY, col, dashed) {
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.5; ctx.setLineDash(dashed ? [5, 4] : []);
+  ctx.beginPath(); ctx.moveTo(x, cy); ctx.lineTo(x, tipY); ctx.stroke(); ctx.setLineDash([]);
+  const dir = tipY < cy ? 1 : -1, hl = Math.min(11, Math.abs(cy - tipY) * 0.6);
+  if (hl < 2) return;
+  ctx.beginPath(); ctx.moveTo(x, tipY); ctx.lineTo(x - 5.5, tipY + hl * dir); ctx.lineTo(x + 5.5, tipY + hl * dir); ctx.closePath(); ctx.fill();
+}
+// Dot (real point) or hollow dashed circle (virtual point) on the axis with a label.
+function rdMarker(ctx, x, cy, label, col, virtual, W) {
+  if (x < 4 || x > W - 4) return;
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(x, cy, 4.5, 0, Math.PI * 2);
+  if (virtual) { ctx.setLineDash([2, 2]); ctx.stroke(); ctx.setLineDash([]); } else ctx.fill();
+  ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(label, x, cy - 9);
+}
+/* Draws the three principal rays. el = {x}: mirror/lens plane; dirOut = -1 (mirror, rays go back left)
+   or +1 (lens, rays go on to the right). rays: [{hitY, col, aimX}] where aimX is the axis point
+   (F or C) the incoming ray passes through or aims at (null for the parallel and central rays). */
+function rdRays(ctx, W, H, cy, ex, Tx, Ty, img, parDir, rays) {
+  rays.forEach(r => {
+    if (r.hitY == null || !isFinite(r.hitY) || Math.abs(r.hitY - cy) > H) return;
+    // incoming
+    rdSeg(ctx, Tx, Ty, ex, r.hitY, r.col, false, true);
+    if (r.aimX != null) {
+      // aimed at a point beyond the plane → dashed continuation; point behind the object → dashed lead-in
+      if ((r.aimX - ex) * (ex - Tx) > 0) rdSeg(ctx, ex, r.hitY, r.aimX, cy, r.col, true, false);
+      else if ((r.aimX - Tx) * (ex - Tx) < 0) rdSeg(ctx, r.aimX, cy, Tx, Ty, r.col, true, false);
+    }
+    // outgoing
+    let dx, dy;
+    if (img) {
+      if (img.real) { dx = img.x - ex; dy = img.y - r.hitY; }
+      else { dx = ex - img.x; dy = r.hitY - img.y; }
+    } else { dx = parDir[0]; dy = parDir[1]; }
+    const [x2, y2] = rdToEdge(ex, r.hitY, dx, dy, W, H);
+    rdSeg(ctx, ex, r.hitY, x2, y2, r.col, false, true);
+    if (img && !img.real) {
+      // backward extension to the virtual image (clipped by the canvas if the image is off-screen)
+      rdSeg(ctx, ex, r.hitY, img.x, img.y, r.col, true, false);
+    }
+  });
+}
+// Two-line label beside a vertical arrow: side = -1 (left of it) or +1 (right), flipped if it would leave the canvas.
+function rdLabel(ctx, x, yMid, l1, c1, l2, c2, side, W) {
+  ctx.font = '11px system-ui';
+  const w = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width);
+  if (side < 0 && x - 7 - w < 2) side = 1;
+  if (side > 0 && x + 7 + w > W - 2) side = -1;
+  ctx.textAlign = side < 0 ? 'right' : 'left';
+  const lx = x + 7 * side;
+  ctx.fillStyle = c1; ctx.fillText(l1, lx, yMid - 2);
+  ctx.fillStyle = c2; ctx.fillText(l2, lx, yMid + 11);
+}
+function rdLegend(ctx, items, tc) {
+  ctx.textAlign = 'left'; ctx.font = '11px system-ui';
+  items.forEach(([col, label], i) => {
+    ctx.fillStyle = col; ctx.fillRect(8, 9 + i * 15, 16, 3);
+    ctx.fillStyle = tc; ctx.fillText(label, 29, 14 + i * 15);
+  });
+  const y = 9 + items.length * 15;
+  ctx.strokeStyle = tc; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(8, y + 1); ctx.lineTo(24, y + 1); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = tc; ctx.fillText('perpanjangan sinar', 29, y + 5);
+}
+function rdNote(ctx, W, H, text, col, text2) {
+  ctx.font = '11px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = col;
+  ctx.fillText(text, W / 2, text2 ? H - 21 : H - 8);
+  if (text2) ctx.fillText(text2, W / 2, H - 8);
+}
+// Roman-numeral region labels (ruang) along the axis: [[xFrom, xTo, 'I'], ...]
+function rdRuang(ctx, W, cy, spans, col) {
+  ctx.font = '10px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = col;
+  spans.forEach(([a, b, t]) => {
+    const lo = Math.max(4, Math.min(a, b)), hi = Math.min(W - 4, Math.max(a, b));
+    if (hi - lo > 18) ctx.fillText(t, (lo + hi) / 2, cy + 50);
+  });
+}
+
 function drawMirrorDiagram(type, f, doVal, ho, di, M, hi) {
   const cv = document.getElementById('mir-c');
-  const { W, ctx } = resizeCanvas(cv, 280);
-  ctx.clearRect(0, 0, W, 280);
-
-  // Layout: mirror sits at right (mirX), objects/images measured leftward from it
-  const mirX = W - 30;  // mirror at right edge
-  const cy = 140;       // optical axis y
+  const H = 280;
+  const { W, ctx } = resizeCanvas(cv, H);
+  ctx.clearRect(0, 0, W, H);
+  const dark = isDark(), tc = textCol();
+  const cy = 140, ex = Math.round(W * 0.65);
   const fAbs = Math.abs(f);
+  const finite = isFinite(di) && M !== null;
+  const realImg = finite && di > 0, virtImg = finite && di < 0;
 
-  // Scale: fit doVal and image comfortably. Max usable width = mirX - 20
-  const maxDist = Math.max(doVal, isFinite(di) ? Math.abs(di) : fAbs * 3, fAbs * 2.5);
-  const scale = Math.min(7, (mirX - 30) / (maxDist + 5));
+  // Scales: front (left) holds the object, F, C and a real image; a virtual image sits behind (right).
+  const needL = Math.max(doVal, type === 'cekung' ? 2 * fAbs : 0, realImg ? di : 0) * 1.08;
+  const needR = Math.max(type === 'cembung' ? fAbs : 0, virtImg ? -di : 0);
+  const sx = Math.min(8, (ex - 14) / needL, needR > 0 ? (W - ex - 14) / Math.min(needR, needL) : Infinity);
+  const hs = Math.min(7, 100 / Math.max(ho, finite ? Math.min(Math.abs(hi), 2.5 * ho) : ho));
+  const X = d => ex - d * sx;           // d > 0: in front of the mirror, d < 0: behind it
 
-  // Clamp helper so nothing draws outside canvas
-  const clampX = x => Math.max(6, Math.min(W - 6, x));
+  // ── Axis ──
+  ctx.strokeStyle = dark ? '#3a3a38' : '#d5d3cc'; ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(4, cy); ctx.lineTo(W - 4, cy); ctx.stroke();
 
-  const dark = isDark();
-  const axisCol = dark ? '#3a3a38' : '#d5d3cc';
-  const markerCol = dark ? '#666' : '#999';
-  const tc = textCol();
-
-  // ── Principal axis ──
-  ctx.strokeStyle = axisCol; ctx.lineWidth = 1; ctx.setLineDash([]);
-  ctx.beginPath(); ctx.moveTo(6, cy); ctx.lineTo(W - 6, cy); ctx.stroke();
-
-  // ── Mirror arc ──
-  // Concave (cekung): curves toward the left (reflecting surface faces left)
-  // Convex (cembung): curves toward the right (reflecting surface faces right)
-  const mirH = 90; // half-height of mirror aperture
-  ctx.strokeStyle = type === 'cekung' ? '#d85a30' : '#5590e0';
-  ctx.lineWidth = 3.5; ctx.setLineDash([]);
-  if (type === 'cekung') {
-    // Arc bulges to the LEFT — center of curvature is to the left
-    const R = fAbs * scale * 2; // radius of curvature = 2f
-    const arcCx = mirX - R;     // center of the circle is left of mirror
-    const halfAngle = Math.asin(mirH / R);
-    ctx.beginPath();
-    ctx.arc(arcCx, cy, R, -halfAngle, halfAngle);
-    ctx.stroke();
-    // Hatching on back of mirror (right side)
-    ctx.strokeStyle = dark ? '#444' : '#bbb'; ctx.lineWidth = 1;
-    for (let yy = cy - mirH; yy <= cy + mirH; yy += 14) {
-      const dx = Math.sqrt(R * R - Math.pow(yy - cy, 2));
-      const hx = arcCx + dx;
-      if (hx < W) { ctx.beginPath(); ctx.moveTo(hx, yy); ctx.lineTo(hx + 10, yy + 10); ctx.stroke(); }
-    }
-  } else {
-    // Convex: arc bulges to the RIGHT — center of curvature is to the right
-    const R = fAbs * scale * 2;
-    const arcCx = mirX + R;
-    const halfAngle = Math.asin(mirH / R);
-    ctx.beginPath();
-    ctx.arc(arcCx, cy, R, Math.PI - halfAngle, Math.PI + halfAngle);
-    ctx.stroke();
-    ctx.strokeStyle = dark ? '#444' : '#bbb'; ctx.lineWidth = 1;
-    for (let yy = cy - mirH; yy <= cy + mirH; yy += 14) {
-      const dx = Math.sqrt(R * R - Math.pow(yy - cy, 2));
-      const hx = arcCx - dx;
-      if (hx < W) { ctx.beginPath(); ctx.moveTo(hx, yy); ctx.lineTo(hx + 10, yy + 10); ctx.stroke(); }
-    }
-  }
-
-  // ── Focus F and Centre C markers (both to the LEFT of mirror for concave; right/virtual for convex) ──
-  // For concave: F is at mirX - f*scale, C is at mirX - 2f*scale (real, in front)
-  // For convex:  F is at mirX + f*scale (virtual, behind mirror) — we show it dashed
-  const fX = clampX(mirX - fAbs * scale);
-  const cX = clampX(mirX - 2 * fAbs * scale);
-  ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
-
-  if (type === 'cekung') {
-    ctx.fillStyle = dark ? '#e8a020' : '#b07800';
-    ctx.beginPath(); ctx.arc(fX, cy, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillText('F', fX, cy + 18);
-    ctx.fillStyle = markerCol;
-    ctx.beginPath(); ctx.arc(cX, cy, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillText('C', cX, cy + 18);
-  } else {
-    // Virtual F behind mirror (right side) — draw dashed
-    const vfX = clampX(mirX + fAbs * scale);
-    ctx.strokeStyle = dark ? '#e8a020' : '#b07800'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
-    ctx.beginPath(); ctx.arc(vfX, cy, 5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = dark ? '#e8a020' : '#b07800';
-    ctx.fillText('F(v)', vfX, cy + 18);
-  }
-
-  // ── Object arrow (to the left of mirror) ──
-  const objX = clampX(mirX - doVal * scale);
-  const objPx = Math.min(80, ho * (mirH * 0.8 / 10));  // cap pixel height
-  ctx.strokeStyle = '#e05030'; ctx.lineWidth = 2.5; ctx.setLineDash([]);
-  ctx.beginPath(); ctx.moveTo(objX, cy); ctx.lineTo(objX, cy - objPx); ctx.stroke();
-  // arrowhead
-  ctx.fillStyle = '#e05030';
-  ctx.beginPath(); ctx.moveTo(objX, cy - objPx); ctx.lineTo(objX - 6, cy - objPx + 12); ctx.lineTo(objX + 6, cy - objPx + 12); ctx.closePath(); ctx.fill();
-  ctx.font = '11px system-ui'; ctx.fillStyle = dark ? '#e05030' : '#b03010'; ctx.textAlign = 'center';
-  ctx.fillText('Benda', objX, cy + 18);
-  ctx.fillStyle = tc; ctx.fillText('dₒ=' + doVal + 'cm', objX, cy + 30);
-
-  // ── Reflected rays (3 canonical rays for concave) ──
-  const tipX = objX, tipY = cy - objPx;
-
-  function arrowHead(x1, y1, x2, y2, col, dashArr=[]) {
-    ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.setLineDash(dashArr);
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    ctx.setLineDash([]);
-    // small arrowhead at end
-    const ang = Math.atan2(y2 - y1, x2 - x1);
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - 9 * Math.cos(ang - 0.35), y2 - 9 * Math.sin(ang - 0.35));
-    ctx.lineTo(x2 - 9 * Math.cos(ang + 0.35), y2 - 9 * Math.sin(ang + 0.35));
-    ctx.closePath(); ctx.fill();
-  }
-
-  if (type === 'cekung' && isFinite(di)) {
-    const imgX = clampX(mirX - di * scale);
-    const imgPx = Math.min(80, Math.abs(hi) * (mirH * 0.8 / 10));
-    const imgTop = cy - (M < 0 ? -imgPx : imgPx); // inverted if M<0
-
-    // Ray 1: Parallel to axis → reflects through F
-    arrowHead(tipX, tipY, mirX, tipY, '#3b8bd4');           // to mirror
-    arrowHead(mirX, tipY, imgX, cy - (M < 0 ? -imgPx : imgPx), '#3b8bd4');  // through F to image
-
-    // Ray 2: Through F → reflects parallel to axis
-    arrowHead(tipX, tipY, fX, cy, '#9460d0');               // through F
-    arrowHead(fX, cy, mirX, tipY + (cy - tipY) * (mirX - fX) / (fX - tipX), '#9460d0');
-
-    // Ray 3: Through C → reflects back on itself (hits mirror perpendicularly)
-    if (cX > 10 && cX < mirX - 5) {
-      const yAtMir = tipY + (cy - tipY) * (mirX - tipX) / (cX - tipX);
-      arrowHead(tipX, tipY, mirX, yAtMir, '#1d9e75');
-      arrowHead(mirX, yAtMir, imgX, cy - (M < 0 ? -imgPx : imgPx), '#1d9e75');
-    }
-
-    // ── Image arrow ──
-    const realImg = di > 0;
-    ctx.strokeStyle = realImg ? '#1d9e75' : '#888';
-    ctx.lineWidth = 2.5; ctx.setLineDash(realImg ? [] : [5, 4]);
-    ctx.beginPath(); ctx.moveTo(imgX, cy); ctx.lineTo(imgX, cy - (M < 0 ? -imgPx : imgPx)); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = realImg ? '#1d9e75' : '#888';
-    const arrowDir = M < 0 ? -1 : 1;
-    ctx.beginPath(); ctx.moveTo(imgX, cy - (M < 0 ? -imgPx : imgPx));
-    ctx.lineTo(imgX - 6, cy - (M < 0 ? -imgPx : imgPx) + 12 * arrowDir);
-    ctx.lineTo(imgX + 6, cy - (M < 0 ? -imgPx : imgPx) + 12 * arrowDir);
-    ctx.closePath(); ctx.fill();
-    ctx.font = '11px system-ui'; ctx.fillStyle = realImg ? (dark ? '#1d9e75' : '#0e6040') : '#888'; ctx.textAlign = 'center';
-    ctx.fillText(realImg ? 'Bayangan nyata' : 'Bayangan maya', imgX, cy + 18);
-    ctx.fillStyle = tc; ctx.fillText('dᵢ=' + di.toFixed(1) + 'cm', imgX, cy + 30);
-
-  } else if (type === 'cembung' && isFinite(di)) {
-    // Convex: virtual image behind mirror
-    const imgX = clampX(mirX - di * scale); // di < 0 so imgX > mirX (behind)
-    const imgPx = Math.min(60, Math.abs(hi) * (mirH * 0.8 / 10));
-
-    // Ray 1: parallel to axis → reflects as if from virtual F (behind)
-    arrowHead(tipX, tipY, mirX, tipY, '#3b8bd4');
-    // reflected ray goes leftward (diverges), extension dashed behind mirror
-    const extX = clampX(mirX + 60);
-    arrowHead(mirX, tipY, clampX(tipX - 40), tipY + 20, '#3b8bd4'); // diverging reflected
-    ctx.strokeStyle = '#3b8bd4'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
-    ctx.beginPath(); ctx.moveTo(mirX, tipY); ctx.lineTo(extX, tipY); ctx.stroke(); ctx.setLineDash([]);
-
-    // Ray 2: aimed at virtual F behind mirror → reflects parallel
-    arrowHead(tipX, tipY, mirX, cy - (tipY - cy) * 0.6, '#9460d0');
-    arrowHead(mirX, cy - (tipY - cy) * 0.6, clampX(tipX - 50), cy - (tipY - cy) * 0.6 + 15, '#9460d0');
-
-    // Virtual image (dashed arrow behind mirror)
-    ctx.strokeStyle = '#888'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
-    ctx.beginPath(); ctx.moveTo(imgX, cy); ctx.lineTo(imgX, cy - imgPx); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#888'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText('Bayangan maya', imgX, cy + 18);
-    ctx.fillStyle = tc; ctx.fillText('dᵢ=' + Math.abs(di).toFixed(1) + 'cm', imgX, cy + 30);
-  }
-
-  // ── Legend ──
-  ctx.textAlign = 'left'; ctx.font = '11px system-ui';
-  const legendItems = [
-    ['#3b8bd4', 'Sinar sejajar sumbu'],
-    ['#9460d0', 'Sinar melalui F'],
-    ['#1d9e75', 'Sinar melalui C'],
+  // ── Object & principal-ray hit points (needed first so the mirror is drawn tall enough) ──
+  const Fx = X(f), Cx = X(2 * f);
+  const Tx = X(doVal), Ty = cy - ho * hs;
+  const lineHit = px => Math.abs(Tx - px) < 0.5 ? null : Ty + (cy - Ty) * (ex - Tx) / (px - Tx);
+  const rays = [
+    { hitY: Ty, col: '#3b8bd4', aimX: null },             // sejajar sumbu → (seolah) melalui F
+    { hitY: lineHit(Fx), col: '#9460d0', aimX: Fx },      // melalui/menuju F → sejajar sumbu
+    { hitY: lineHit(Cx), col: '#1d9e75', aimX: Cx },      // melalui/menuju C → kembali ke arah semula
   ];
-  if (type === 'cekung') {
-    legendItems.forEach(([col, label], i) => {
-      ctx.fillStyle = col; ctx.fillRect(8, 8 + i * 16, 18, 3);
-      ctx.fillStyle = tc; ctx.fillText(label, 30, 14 + i * 16);
-    });
+  rays.forEach(r => { if (r.hitY != null && Math.abs(r.hitY - cy) > cy - 6) r.hitY = null; }); // misses the drawing
+  const reach = Math.max(0, ...rays.filter(r => r.hitY != null).map(r => Math.abs(r.hitY - cy)));
+
+  // ── Mirror (slightly curved; concave edges bend toward the object) ──
+  const mh = Math.min(cy - 6, Math.max(112, reach + 10)), sg = 9, bend = type === 'cekung' ? -sg : sg;
+  const mirCol = type === 'cekung' ? '#d85a30' : '#5590e0';
+  const curveX = y => { const t = (y - (cy - mh)) / (2 * mh); return ex + bend * (1 - 4 * t * (1 - t)); };
+  ctx.strokeStyle = mirCol; ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  for (let y = cy - mh; y <= cy + mh; y += 4) { y === cy - mh ? ctx.moveTo(curveX(y), y) : ctx.lineTo(curveX(y), y); }
+  ctx.stroke();
+  ctx.strokeStyle = dark ? '#444' : '#bbb'; ctx.lineWidth = 1;
+  for (let y = cy - mh + 6; y <= cy + mh - 6; y += 14) { const x = curveX(y) + 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 8, y + 8); ctx.stroke(); }
+
+  // ── F and C (virtual, behind the mirror, for a convex mirror) ──
+  const fCol = dark ? '#e8a020' : '#b07800', cCol = dark ? '#aaa' : '#777';
+  rdMarker(ctx, Fx, cy, 'F', fCol, type === 'cembung', W);
+  rdMarker(ctx, Cx, cy, 'C', cCol, type === 'cembung', W);
+  const rCol = dark ? '#666' : '#aaa';
+  if (type === 'cekung') rdRuang(ctx, W, cy, [[ex, Fx, 'I'], [Fx, Cx, 'II'], [Cx, 4, 'III'], [ex, W - 4, 'IV']], rCol);
+  else rdRuang(ctx, W, cy, [[4, ex, 'IV'], [ex, Fx, 'I'], [Fx, Cx, 'II'], [Cx, W - 4, 'III']], rCol);
+
+  // ── Object ──
+  rdArrow(ctx, Tx, cy, Ty, '#e05030', false);
+  rdLabel(ctx, Tx, (cy + Ty) / 2, 'Benda', dark ? '#e05030' : '#b03010', 'dₒ=' + doVal + 'cm', tc, -1, W);
+
+  // ── Rays ──
+  const img = finite ? { x: X(di), y: cy - hi * hs, real: realImg } : null;
+  rdRays(ctx, W, H, cy, ex, Tx, Ty, img, [Fx - ex, cy - Ty], rays);
+
+  // ── Image ──
+  if (finite) {
+    const onX = img.x >= 4 && img.x <= W - 4, onY = Math.abs(img.y - cy) < cy - 4;
+    if (onX) rdArrow(ctx, img.x, cy, onY ? img.y : (img.y < cy ? 4 : H - 4), realImg ? '#1d9e75' : '#888', !realImg);
+    if (onX) {
+      const tipY = onY ? img.y : (img.y < cy ? 4 : H - 4);
+      rdLabel(ctx, img.x, (cy + tipY) / 2, realImg ? 'Bayangan nyata' : 'Bayangan maya', realImg ? (dark ? '#1d9e75' : '#0e6040') : '#888',
+        'dᵢ=' + di.toFixed(1) + 'cm', tc, 1, W);
+    }
+    if (!onX || !onY) rdNote(ctx, W, H, 'Bayangan sebagian di luar gambar', tc, 'dᵢ = ' + di.toFixed(1) + ' cm, hᵢ = ' + hi.toFixed(1) + ' cm');
+  } else {
+    rdNote(ctx, W, H, 'Benda di F: sinar pantul sejajar, bayangan di tak hingga', tc);
   }
 
-  // Mirror label
-  ctx.fillStyle = type === 'cekung' ? '#d85a30' : '#5590e0';
-  ctx.textAlign = 'right'; ctx.font = 'bold 11px system-ui';
+  // ── Legend & label ──
+  rdLegend(ctx, type === 'cekung'
+    ? [['#3b8bd4', 'Sinar sejajar sumbu'], ['#9460d0', 'Sinar melalui F'], ['#1d9e75', 'Sinar melalui C']]
+    : [['#3b8bd4', 'Sinar sejajar sumbu'], ['#9460d0', 'Sinar menuju F'], ['#1d9e75', 'Sinar menuju C']], tc);
+  ctx.fillStyle = mirCol; ctx.textAlign = 'right'; ctx.font = 'bold 11px system-ui';
   ctx.fillText(type === 'cekung' ? 'Cermin Cekung' : 'Cermin Cembung', W - 5, 14);
   ctx.textAlign = 'left';
 }
@@ -1100,6 +1112,7 @@ function drawLens() {
   const M = isFinite(di) ? -di / doVal : null;
   const hi = M !== null ? M * ho : null;
   const P = (1 / (f / 100)).toFixed(2); // f in meters
+  const fAbsL = Math.abs(f);
 
   const isNyata = isFinite(di) && di > 0;
   const isMaya = isFinite(di) && di < 0;
@@ -1112,9 +1125,11 @@ function drawLens() {
     ['Kekuatan P', P + ' D', '#6040c0'],
   ]);
   document.getElementById('lens-sifat').innerHTML =
-    `<div class="callout ${isNyata ? 'callout-blue' : isMaya ? 'callout-amber' : 'callout-green'}">${sifat}</div>`;
+    `<div class="callout ${isNyata ? 'callout-blue' : isMaya ? 'callout-amber' : 'callout-green'}">${sifat}</div>` +
+    (type === 'cembung' ? `<div class="info">${ruangText('lensa-cembung', fAbsL, doVal, di, true)}</div>` : '');
+  const fTxt = f < 0 ? '(−' + fRaw + ')' : f;
   document.getElementById('lens-eq').innerHTML =
-    `<div class="formula">1/dᵢ = 1/f − 1/dₒ = 1/${f} − 1/${doVal} → dᵢ = ${fmtNum(di)} cm</div>
+    `<div class="formula">1/dᵢ = 1/f − 1/dₒ = 1/${fTxt} − 1/${doVal} → dᵢ = ${fmtNum(di)} cm</div>
      <div class="formula">M = −dᵢ/dₒ = ${M !== null ? M.toFixed(3) : '—'} &nbsp;|&nbsp; P = 1/f = ${P} dioptri</div>`;
 
   drawLensDiagram(type, f, doVal, ho, di, M, hi);
@@ -1122,140 +1137,95 @@ function drawLens() {
 
 function drawLensDiagram(type, f, doVal, ho, di, M, hi) {
   const cv = document.getElementById('lens-c');
-  const { W, ctx } = resizeCanvas(cv, 280);
-  ctx.clearRect(0, 0, W, 280);
-
-  // Lens sits at center-ish, object to the left, image to the right
-  const lx = Math.round(W * 0.42); // lens x position
-  const cy = 140;
+  const H = 280;
+  const { W, ctx } = resizeCanvas(cv, H);
+  ctx.clearRect(0, 0, W, H);
+  const dark = isDark(), tc = textCol();
+  const cy = 140, lx = Math.round(W * 0.5);
   const fAbs = Math.abs(f);
-  const dark = isDark();
-  const tc = textCol();
+  const finite = isFinite(di) && M !== null;
+  const realImg = finite && di > 0, virtImg = finite && di < 0;
 
-  // Scale: fit both object and image
-  const maxDist = Math.max(doVal + 5, isFinite(di) ? Math.abs(di) + 5 : fAbs * 3, fAbs * 2.5);
-  const halfW = Math.min(lx - 15, W - lx - 15);
-  const scale = Math.min(6, halfW / maxDist);
-  const clamp = x => Math.max(6, Math.min(W - 6, x));
+  // Scales: object side (left) and image side (right); far-away images may leave the drawing.
+  const base = Math.max(doVal, 2 * fAbs);
+  const needL = Math.max(base, virtImg ? Math.min(-di, 1.5 * base) : 0) * 1.06;
+  const needR = Math.max(2 * fAbs, realImg ? Math.min(di, 1.5 * base) : 0) * 1.06;
+  const sx = Math.min(7, (lx - 14) / needL, (W - lx - 14) / needR);
+  const hs = Math.min(7, 95 / Math.max(ho, finite ? Math.min(Math.abs(hi), 2.5 * ho) : ho));
+  const X = d => lx - d * sx;           // object-side distances are positive to the left
 
-  // ── Optical axis ──
+  // ── Axis ──
   ctx.strokeStyle = dark ? '#3a3a38' : '#d0cec8'; ctx.lineWidth = 1; ctx.setLineDash([]);
-  ctx.beginPath(); ctx.moveTo(6, cy); ctx.lineTo(W - 6, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(4, cy); ctx.lineTo(W - 4, cy); ctx.stroke();
 
-  // ── Lens body (vertical double-ended arrow shape) ──
-  const lensH = 85;
-  ctx.strokeStyle = type === 'cembung' ? '#d85a30' : '#5590e0'; ctx.lineWidth = 2.5; ctx.setLineDash([]);
+  // ── Object & principal-ray hit points ──
+  // Convex: the third ray passes through F (object side). Concave: it aims at F' (far side).
+  const Tx = X(doVal), Ty = cy - ho * hs, Faim = X(f);
+  const hit3 = Math.abs(Tx - Faim) < 0.5 ? null : Ty + (cy - Ty) * (lx - Tx) / (Faim - Tx);
+  const rays = [
+    { hitY: Ty, col: '#3b8bd4', aimX: null },        // sejajar sumbu → melalui F' (atau seolah dari F)
+    { hitY: cy, col: '#9460d0', aimX: null },        // melalui pusat optik → lurus
+    { hitY: hit3, col: '#1d9e75', aimX: Faim },      // melalui F / menuju F' → sejajar sumbu
+  ];
+  rays.forEach(r => { if (r.hitY != null && Math.abs(r.hitY - cy) > cy - 6) r.hitY = null; });
+  const reach = Math.max(0, ...rays.filter(r => r.hitY != null).map(r => Math.abs(r.hitY - cy)));
 
+  // ── Lens body ──
+  const lensH = Math.min(cy - 6, Math.max(100, reach + 10)), lensCol = type === 'cembung' ? '#d85a30' : '#5590e0';
+  ctx.strokeStyle = lensCol; ctx.fillStyle = lensCol; ctx.lineWidth = 2.5;
+  const R = lensH * 2.2, half = Math.asin(lensH / R), sag = R * (1 - Math.cos(half));
   if (type === 'cembung') {
-    // Convex lens: biconvex shape using two arcs
-    const R = lensH * 1.2;
-    ctx.beginPath(); ctx.arc(lx - R + 18, cy, R, -Math.asin(lensH / R), Math.asin(lensH / R)); ctx.stroke();
-    ctx.beginPath(); ctx.arc(lx + R - 18, cy, R, Math.PI - Math.asin(lensH / R), Math.PI + Math.asin(lensH / R)); ctx.stroke();
-    // Arrow tips on the vertical line
-    ctx.fillStyle = type === 'cembung' ? '#d85a30' : '#5590e0';
-    // top arrow
-    ctx.beginPath(); ctx.moveTo(lx, cy - lensH); ctx.lineTo(lx - 7, cy - lensH + 13); ctx.lineTo(lx + 7, cy - lensH + 13); ctx.closePath(); ctx.fill();
-    // bottom arrow
-    ctx.beginPath(); ctx.moveTo(lx, cy + lensH); ctx.lineTo(lx - 7, cy + lensH - 13); ctx.lineTo(lx + 7, cy + lensH - 13); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(lx, cy - lensH + 13); ctx.lineTo(lx, cy + lensH - 13); ctx.stroke();
+    // biconvex: the two surfaces meet at the rim, thickest on the axis
+    ctx.beginPath(); ctx.arc(lx - R + sag, cy, R, -half, half); ctx.stroke();
+    ctx.beginPath(); ctx.arc(lx + R - sag, cy, R, Math.PI - half, Math.PI + half); ctx.stroke();
   } else {
-    // Concave lens: biconcave shape
-    const R = lensH * 1.2;
-    ctx.beginPath(); ctx.arc(lx + R - 18, cy, R, Math.PI - Math.asin(lensH / R), Math.PI + Math.asin(lensH / R)); ctx.stroke();
-    ctx.beginPath(); ctx.arc(lx - R + 18, cy, R, -Math.asin(lensH / R), Math.asin(lensH / R)); ctx.stroke();
-    ctx.fillStyle = '#5590e0';
-    // top arrow pointing inward
-    ctx.beginPath(); ctx.moveTo(lx, cy - lensH); ctx.lineTo(lx - 7, cy - lensH + 13); ctx.lineTo(lx + 7, cy - lensH + 13); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(lx, cy + lensH); ctx.lineTo(lx - 7, cy + lensH - 13); ctx.lineTo(lx + 7, cy + lensH - 13); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(lx, cy - lensH + 13); ctx.lineTo(lx, cy + lensH - 13); ctx.stroke();
+    // biconcave: thin on the axis, thick at the rim
+    ctx.beginPath(); ctx.arc(lx + R + 4, cy, R, Math.PI - half, Math.PI + half); ctx.stroke();
+    ctx.beginPath(); ctx.arc(lx - R - 4, cy, R, -half, half); ctx.stroke();
+    [-1, 1].forEach(sy => { ctx.beginPath(); ctx.moveTo(lx - 4 - sag, cy + sy * lensH); ctx.lineTo(lx + 4 + sag, cy + sy * lensH); ctx.stroke(); });
+  }
+  ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+  ctx.beginPath(); ctx.moveTo(lx, cy - lensH); ctx.lineTo(lx, cy + lensH); ctx.stroke(); ctx.setLineDash([]);
+
+  // ── F, 2F on both sides ──
+  const fCol = dark ? '#e8a020' : '#b07800', f2Col = dark ? '#aaa' : '#777';
+  rdMarker(ctx, lx - fAbs * sx, cy, 'F', fCol, false, W);
+  rdMarker(ctx, lx + fAbs * sx, cy, "F'", fCol, false, W);
+  rdMarker(ctx, lx - 2 * fAbs * sx, cy, '2F', f2Col, false, W);
+  rdMarker(ctx, lx + 2 * fAbs * sx, cy, "2F'", f2Col, false, W);
+  if (type === 'cembung') {
+    const rCol = dark ? '#666' : '#aaa';
+    rdRuang(ctx, W, cy, [[lx, lx - fAbs * sx, 'I'], [lx - fAbs * sx, lx - 2 * fAbs * sx, 'II'], [lx - 2 * fAbs * sx, 4, 'III'],
+      [lx, lx + fAbs * sx, "I'"], [lx + fAbs * sx, lx + 2 * fAbs * sx, "II'"], [lx + 2 * fAbs * sx, W - 4, "III'"]], rCol);
   }
 
-  // ── Focus points F and F' ──
-  const fLeft  = clamp(lx - fAbs * scale);  // F  (same side as object, for convex real focus)
-  const fRight = clamp(lx + fAbs * scale);  // F' (image side)
-  ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
-  const fCol = dark ? '#e8a020' : '#b07800';
-  ctx.fillStyle = fCol;
-  ctx.beginPath(); ctx.arc(fLeft, cy, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillText(type === 'cembung' ? 'F' : 'F(v)', fLeft, cy + 18);
-  ctx.beginPath(); ctx.arc(fRight, cy, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillText(type === 'cembung' ? "F'" : "F'(v)", fRight, cy + 18);
+  // ── Object ──
+  rdArrow(ctx, Tx, cy, Ty, '#e05030', false);
+  rdLabel(ctx, Tx, (cy + Ty) / 2, 'Benda', dark ? '#e05030' : '#b03010', 'dₒ=' + doVal + 'cm', tc, -1, W);
 
-  // ── Object arrow ──
-  const objX = clamp(lx - doVal * scale);
-  const objPx = Math.min(70, ho * 7);
-  ctx.strokeStyle = '#e05030'; ctx.lineWidth = 2.5; ctx.setLineDash([]);
-  ctx.beginPath(); ctx.moveTo(objX, cy); ctx.lineTo(objX, cy - objPx); ctx.stroke();
-  ctx.fillStyle = '#e05030';
-  ctx.beginPath(); ctx.moveTo(objX, cy - objPx); ctx.lineTo(objX - 6, cy - objPx + 12); ctx.lineTo(objX + 6, cy - objPx + 12); ctx.closePath(); ctx.fill();
-  ctx.font = '11px system-ui'; ctx.fillStyle = tc; ctx.textAlign = 'center';
-  ctx.fillText('dₒ=' + doVal + 'cm', objX, cy + 30);
+  // ── Rays ──
+  const img = finite ? { x: X(-di), y: cy - hi * hs, real: realImg } : null;
+  rdRays(ctx, W, H, cy, lx, Tx, Ty, img, [lx - Tx, cy - Ty], rays);
 
-  const tipX = objX, tipY = cy - objPx;
-
-  // ── Ray helper ──
-  function ray(x1, y1, x2, y2, col, dash=[]) {
-    ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.setLineDash(dash);
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
-    const ang = Math.atan2(y2 - y1, x2 - x1);
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - 9 * Math.cos(ang - 0.35), y2 - 9 * Math.sin(ang - 0.35));
-    ctx.lineTo(x2 - 9 * Math.cos(ang + 0.35), y2 - 9 * Math.sin(ang + 0.35));
-    ctx.closePath(); ctx.fill();
-  }
-
-  if (isFinite(di) && M !== null) {
-    const imgX = clamp(lx + di * scale);
-    const imgPx = Math.min(70, Math.abs(hi) * 7);
-    const imgTopY = cy - (M > 0 ? imgPx : -imgPx); // M<0 means inverted
-
-    if (type === 'cembung') {
-      // Ray 1: parallel to axis → refracts through F'
-      ray(tipX, tipY, lx, tipY, '#3b8bd4');
-      ray(lx, tipY, imgX, imgTopY, '#3b8bd4');
-      // Ray 2: through optical center → straight
-      ray(tipX, tipY, imgX, imgTopY, '#9460d0');
-      // Ray 3: through F → refracts parallel
-      if (Math.abs(fLeft - tipX) > 5) {
-        const slope = (tipY - cy) / (tipX - fLeft);
-        const yAtLens = cy + slope * (lx - fLeft);
-        ray(tipX, tipY, lx, yAtLens, '#1d9e75');
-        ray(lx, yAtLens, imgX, imgTopY, '#1d9e75');
-      }
-    } else {
-      // Diverging lens
-      ray(tipX, tipY, lx, tipY, '#3b8bd4');
-      // diverges as if from virtual F (left side)
-      const vfX = fLeft; // virtual focus on same side as object
-      // extension dashed to virtual focus
-      const slope1 = (imgTopY - tipY) / (imgX - tipX);
-      ray(tipX, tipY, lx, tipY, '#3b8bd4');
-      ray(lx, tipY, clamp(lx + 80), tipY + 80 * (tipY - cy) / (lx - vfX + 1), '#3b8bd4');
-      // Ray 2: center
-      ray(tipX, tipY, imgX, imgTopY, '#9460d0');
+  // ── Image ──
+  if (finite) {
+    const onX = img.x >= 4 && img.x <= W - 4, onY = Math.abs(img.y - cy) < cy - 4;
+    if (onX) rdArrow(ctx, img.x, cy, onY ? img.y : (img.y < cy ? 4 : H - 4), realImg ? '#1d9e75' : '#888', !realImg);
+    if (onX) {
+      const tipY = onY ? img.y : (img.y < cy ? 4 : H - 4);
+      rdLabel(ctx, img.x, (cy + tipY) / 2, realImg ? 'Bayangan nyata' : 'Bayangan maya', realImg ? (dark ? '#1d9e75' : '#0e6040') : '#888',
+        'dᵢ=' + di.toFixed(1) + 'cm', tc, 1, W);
     }
-
-    // ── Image ──
-    const realImg = di > 0;
-    ctx.strokeStyle = realImg ? '#1d9e75' : '#888'; ctx.lineWidth = 2.5; ctx.setLineDash(realImg ? [] : [5, 4]);
-    ctx.beginPath(); ctx.moveTo(imgX, cy); ctx.lineTo(imgX, imgTopY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = realImg ? '#1d9e75' : '#888';
-    const dir = M > 0 ? 1 : -1;
-    ctx.beginPath(); ctx.moveTo(imgX, imgTopY); ctx.lineTo(imgX - 6, imgTopY + 12 * dir); ctx.lineTo(imgX + 6, imgTopY + 12 * dir); ctx.closePath(); ctx.fill();
-    ctx.font = '11px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = tc;
-    ctx.fillText(realImg ? 'Bayangan nyata' : 'Bayangan maya', imgX, cy + 18);
-    ctx.fillText('dᵢ=' + di.toFixed(1) + 'cm', imgX, cy + 30);
+    if (!onX || !onY) rdNote(ctx, W, H, 'Bayangan sebagian di luar gambar', tc, 'dᵢ = ' + di.toFixed(1) + ' cm, hᵢ = ' + hi.toFixed(1) + ' cm');
+  } else {
+    rdNote(ctx, W, H, 'Benda di F: sinar bias sejajar, bayangan di tak hingga', tc);
   }
 
-  // ── Legend ──
-  ctx.textAlign = 'left'; ctx.font = '11px system-ui';
-  [['#3b8bd4','Sejajar sumbu'],['#9460d0','Melalui pusat optik'],['#1d9e75','Melalui F']].forEach(([c,l],i)=>{
-    ctx.fillStyle = c; ctx.fillRect(8, 8 + i * 16, 18, 3);
-    ctx.fillStyle = tc; ctx.fillText(l, 30, 14 + i * 16);
-  });
-  ctx.fillStyle = type === 'cembung' ? '#d85a30' : '#5590e0';
-  ctx.textAlign = 'right'; ctx.font = 'bold 11px system-ui';
+  // ── Legend & label ──
+  rdLegend(ctx, type === 'cembung'
+    ? [['#3b8bd4', 'Sejajar sumbu'], ['#9460d0', 'Melalui pusat optik'], ['#1d9e75', 'Melalui F']]
+    : [['#3b8bd4', 'Sejajar sumbu'], ['#9460d0', 'Melalui pusat optik'], ['#1d9e75', "Menuju F'"]], tc);
+  ctx.fillStyle = lensCol; ctx.textAlign = 'right'; ctx.font = 'bold 11px system-ui';
   ctx.fillText(type === 'cembung' ? 'Lensa Cembung' : 'Lensa Cekung', W - 5, 14);
   ctx.textAlign = 'left';
 }
@@ -1352,8 +1322,10 @@ function drawPrism() {
   ctx.moveTo(ex0 - inDx * inLen, ey0 - inDy * inLen);
   ctx.lineTo(ex0, ey0);
   ctx.stroke();
-  ctx.fillStyle = dark ? '#aaa' : '#444'; ctx.font = '11px system-ui'; ctx.textAlign = 'right';
-  ctx.fillText('Cahaya putih  θ₁=' + th1 + '°', ex0 - inDx * inLen - 4, ey0 - inDy * inLen);
+  ctx.fillStyle = dark ? '#aaa' : '#444'; ctx.font = '11px system-ui';
+  const inLab = 'Cahaya putih  θ₁=' + th1 + '°', inX = ex0 - inDx * inLen - 4, inY = ey0 - inDy * inLen;
+  if (inX - ctx.measureText(inLab).width >= 2) { ctx.textAlign = 'right'; ctx.fillText(inLab, inX, inY); }
+  else { ctx.textAlign = 'left'; ctx.fillText(inLab, 4, Math.max(12, inY - 14)); }
 
   // ── Right face ──
   const rx = p3[0]-p1[0], ry = p3[1]-p1[1];
@@ -1364,7 +1336,8 @@ function drawPrism() {
   const rnxF = rnx > 0 ? rnx : -rnx;
   const rnyF = rnx > 0 ? rny : -rny;
 
-  const rayOutLen = Math.min(W - cx - halfBase - 6, 80);
+  // exit rays run to near the right edge so the (small, real) spread between colours is visible
+  let tirCount = 0; const dev = [];
 
   colorData.forEach(({ col, n, label }, i) => {
     // === Refraction at left face ===
@@ -1373,10 +1346,10 @@ function drawPrism() {
     if (sinTh2 > 1) return;
     const th2r = Math.asin(sinTh2);
 
-    // Refracted ray inside prism: rotate inward normal by +th2
-    // (same transverse direction as incoming ray)
-    const refDx = inNx * Math.cos(th2r) - inNy * Math.sin(th2r);
-    const refDy = inNx * Math.sin(th2r) + inNy * Math.cos(th2r);
+    // Refracted ray inside prism: the inward normal rotated the SAME way as the incoming ray
+    // (the component along the face keeps its sign), by the smaller angle θ₂
+    const refDx = inNx * Math.cos(-th2r) - inNy * Math.sin(-th2r);
+    const refDy = inNx * Math.sin(-th2r) + inNy * Math.cos(-th2r);
 
     // === Find intersection with right face (p1 → p3) ===
     // entry + s*refD = p1 + u*(p3-p1)
@@ -1386,26 +1359,26 @@ function drawPrism() {
     if (s <= 0) return;
     const xx = ex0 + s * refDx;
     const yy = ey0 + s * refDy;
+    if (yy < apexY || yy > baseY) return; // the ray would reach the base, not the second face
 
     // === Refraction at right face ===
-    // Angle of incidence on right face = angle between refD and inward normal of right face
-    const inNRx = -rnxF, inNRy = -rnyF;   // inward normal of right face
-    const cosInc = refDx * inNRx + refDy * inNRy;
-    const thIncR = Math.acos(Math.max(0, Math.min(1, cosInc)));
+    // Angle of incidence on the right face = angle between the internal ray and the face's outward normal
+    const cosInc = refDx * rnxF + refDy * rnyF;
+    if (cosInc <= 0) return;
+    const thIncR = Math.acos(Math.min(1, cosInc));
 
     // n * sin(thInc) = n_air * sin(thExit)
     const sinThExit = n * Math.sin(thIncR);
-    if (sinThExit > 1) return; // TIR
+    if (sinThExit > 1) { tirCount++; return; } // pemantulan total di sisi kedua
     const thExitR = Math.asin(sinThExit);
 
-    // Exit ray direction: rotate outward normal of right face by thExit
-    // (same transverse direction as the internal ray relative to right face normal)
-    // Transverse component: cross product refD × inNR (z component)
-    const cross = refDx * inNRy - refDy * inNRx;
-    const sign = cross >= 0 ? 1 : -1;
-    // Rotate outward normal (rnxF, rnyF) by thExit in the sign direction
-    const outDx = rnxF * Math.cos(thExitR) + sign * rnyF * Math.sin(thExitR);
-    const outDy = rnyF * Math.cos(thExitR) - sign * rnxF * Math.sin(thExitR);
+    // Exit ray: outward normal rotated the same way as the internal ray, by θ_exit
+    const cross = rnxF * refDy - rnyF * refDx;
+    const phi = (cross >= 0 ? 1 : -1) * thExitR;
+    const outDx = rnxF * Math.cos(phi) - rnyF * Math.sin(phi);
+    const outDy = rnxF * Math.sin(phi) + rnyF * Math.cos(phi);
+    // deviation δ = angle between the incoming and the outgoing ray (= θ₁ + θ₄ − α)
+    dev[i] = Math.acos(Math.max(-1, Math.min(1, inDx * outDx + inDy * outDy))) * 180 / Math.PI;
 
     // Draw internal ray (single dashed line for first colour only)
     if (i === 0) {
@@ -1416,6 +1389,7 @@ function drawPrism() {
     }
 
     // Exit ray
+    const rayOutLen = Math.max(40, (W - 62 - xx) / Math.max(0.2, outDx));
     const endX = xx + outDx * rayOutLen;
     const endY = yy + outDy * rayOutLen;
     ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.setLineDash([]);
@@ -1424,12 +1398,22 @@ function drawPrism() {
     // Labels for red and violet only
     if (i === 0 || i === colorData.length - 1) {
       ctx.fillStyle = col; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'left';
-      if (endX + 4 < W - 2) ctx.fillText(label, endX + 3, endY + 3);
+      if (endX + 4 < W - 2) ctx.fillText(label, endX + 3, endY + (i === 0 ? -2 : 9));
     }
   });
 
+  // ── Deviation readout / TIR note ──
+  ctx.textAlign = 'center'; ctx.font = 'bold ' + (W < 420 ? 11 : 12) + 'px system-ui';
+  if (tirCount === colorData.length) {
+    ctx.fillStyle = '#d04030';
+    ctx.fillText('Pemantulan total di sisi kedua: tidak ada cahaya keluar', W/2, H - 24);
+  } else if (dev[0] != null && dev[colorData.length - 1] != null) {
+    ctx.fillStyle = tc;
+    const dU = dev[colorData.length - 1], dM = dev[0];
+    ctx.fillText('δ merah = ' + dM.toFixed(1) + '° · δ ungu = ' + dU.toFixed(1) + '° · φ = ' + (dU - dM).toFixed(2) + '°', W/2, H - 24);
+  }
   // ── Bottom note ──
-  ctx.fillStyle = dark ? '#666' : '#999'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = dark ? '#666' : '#999'; ctx.font = (W < 420 ? '10px' : '11px') + ' system-ui';
   ctx.fillText('n ungu (1.532) > n merah (1.514) → ungu lebih dibelokkan', W/2, H - 6);
 }
 
@@ -1550,7 +1534,7 @@ function showToolTab(id, el) {
       <div class="card-title">Lup / Kaca Pembesar</div>
       <div class="formula">M = 25/f + 1 &nbsp;(berakomodasi maksimum, PP = 25cm)</div>
       <div class="formula">M = 25/f &nbsp;(tak berakomodasi / mata rileks, f dalam cm)</div>
-      <div class="ctrl-row"><label>Panjang fokus f (cm)</label><input type="range" id="lup-f" min="2" max="20" value="5" oninput="calcLup()"><span class="ctrl-val" id="lup-f-v">5</span></div>
+      <div class="ctrl-row"><label for="lup-f">Panjang fokus f (cm)</label><input type="range" id="lup-f" min="2" max="20" value="5" oninput="calcLup()"><span class="ctrl-val" id="lup-f-v">5</span></div>
       <div id="lup-res" style="margin-top:12px"></div>
       <div class="info" style="margin-top:10px">Lup menggunakan lensa cembung tunggal. Benda diletakkan di antara F dan lensa (dₒ &lt; f) agar bayangan maya tegak diperbesar.</div>
     </div>`;
@@ -1562,8 +1546,8 @@ function showToolTab(id, el) {
       <div class="formula">1/f = 1/dₒ + 1/dᵢ &nbsp;|&nbsp; M = dᵢ/dₒ &nbsp;(bayangan nyata terbalik di film/sensor)</div>
       <div class="two-col">
         <div>
-          <div class="ctrl-row"><label>Jarak benda dₒ (m)</label><input type="range" id="cam-do" min="0.5" max="20" value="5" step="0.5" oninput="calcCamera()"><span class="ctrl-val" id="cam-do-v">5</span></div>
-          <div class="ctrl-row"><label>Panjang fokus f (mm)</label><input type="range" id="cam-f" min="14" max="200" value="50" oninput="calcCamera()"><span class="ctrl-val" id="cam-f-v">50</span></div>
+          <div class="ctrl-row"><label for="cam-do">Jarak benda dₒ (m)</label><input type="range" id="cam-do" min="0.5" max="20" value="5" step="0.5" oninput="calcCamera()"><span class="ctrl-val" id="cam-do-v">5</span></div>
+          <div class="ctrl-row"><label for="cam-f">Panjang fokus f (mm)</label><input type="range" id="cam-f" min="14" max="200" value="50" oninput="calcCamera()"><span class="ctrl-val" id="cam-f-v">50</span></div>
         </div>
         <div id="cam-res"></div>
       </div>
@@ -1581,9 +1565,9 @@ function showToolTab(id, el) {
       <div class="formula">M = (L/fₒb) × (25/fₒk) &nbsp;|&nbsp; L = panjang tabung (jarak antara lensa)</div>
       <div class="two-col">
         <div>
-          <div class="ctrl-row"><label>Fokus objektif fₒb (mm)</label><input type="range" id="mk-fob" min="1" max="20" value="4" oninput="calcMikro()"><span class="ctrl-val" id="mk-fob-v">4</span></div>
-          <div class="ctrl-row"><label>Fokus okuler fₒk (cm)</label><input type="range" id="mk-fok" min="1" max="10" value="2.5" step="0.5" oninput="calcMikro()"><span class="ctrl-val" id="mk-fok-v">2.5</span></div>
-          <div class="ctrl-row"><label>Panjang tabung L (cm)</label><input type="range" id="mk-L" min="10" max="30" value="16" oninput="calcMikro()"><span class="ctrl-val" id="mk-L-v">16</span></div>
+          <div class="ctrl-row"><label for="mk-fob">Fokus objektif fₒb (mm)</label><input type="range" id="mk-fob" min="1" max="20" value="4" oninput="calcMikro()"><span class="ctrl-val" id="mk-fob-v">4</span></div>
+          <div class="ctrl-row"><label for="mk-fok">Fokus okuler fₒk (cm)</label><input type="range" id="mk-fok" min="1" max="10" value="2.5" step="0.5" oninput="calcMikro()"><span class="ctrl-val" id="mk-fok-v">2.5</span></div>
+          <div class="ctrl-row"><label for="mk-L">Panjang tabung L (cm)</label><input type="range" id="mk-L" min="10" max="30" value="16" oninput="calcMikro()"><span class="ctrl-val" id="mk-L-v">16</span></div>
         </div>
         <div id="mk-res"></div>
       </div>
@@ -1598,8 +1582,8 @@ function showToolTab(id, el) {
       <div class="formula">d = fₒb + fₒk &nbsp;(panjang teleskop saat tak berakomodasi)</div>
       <div class="two-col">
         <div>
-          <div class="ctrl-row"><label>Fokus objektif fₒb (cm)</label><input type="range" id="tel-fob" min="20" max="200" value="100" step="5" oninput="calcTeleskop()"><span class="ctrl-val" id="tel-fob-v">100</span></div>
-          <div class="ctrl-row"><label>Fokus okuler fₒk (cm)</label><input type="range" id="tel-fok" min="2" max="30" value="10" oninput="calcTeleskop()"><span class="ctrl-val" id="tel-fok-v">10</span></div>
+          <div class="ctrl-row"><label for="tel-fob">Fokus objektif fₒb (cm)</label><input type="range" id="tel-fob" min="20" max="200" value="100" step="5" oninput="calcTeleskop()"><span class="ctrl-val" id="tel-fob-v">100</span></div>
+          <div class="ctrl-row"><label for="tel-fok">Fokus okuler fₒk (cm)</label><input type="range" id="tel-fok" min="2" max="30" value="10" oninput="calcTeleskop()"><span class="ctrl-val" id="tel-fok-v">10</span></div>
         </div>
         <div id="tel-res"></div>
       </div>
@@ -1690,8 +1674,8 @@ window.addEventListener('load', () => {
 });
 window.addEventListener('resize', () => { redrawAll(); });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('cahaya-optik','quiz-container');}</script>
 </body>

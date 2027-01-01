@@ -9,7 +9,7 @@
 - **14 simulation units** tagged by curriculum phase:
   - **Fase E (kelas 10):** Pengukuran & Besaran, Energi Terbarukan, Pemanasan Global
   - **Fase F (kelas 11–12):** Vektor, Gerak Lurus, Gerak Parabola, Hukum Newton, Dinamika Rotasi, Usaha & Energi, Momentum & Impuls, Getaran Harmonis, Gelombang Mekanik, Cahaya & Optik, Listrik Statis
-- **Practice quizzes** for every unit (337 questions in each language) with instant feedback and answer review
+- **Practice quizzes** for every unit (350 questions in each language) with instant feedback and answer review
 - **Kuis Kustom:** mix questions from several units and print a worksheet with an answer key
 - **Teacher guides** (`/panduan`) with learning objectives, step-by-step activities, discussion questions and common misconceptions
 - **Projector mode**, dark mode, and a one-click ID/EN switch

@@ -3,7 +3,7 @@
    - Built app files (/assets/*, hashed names): cache first.
    - Shared scripts, quiz banks, fonts, Chart.js: serve the saved copy, refresh it in the background.
    Bump VERSION whenever the list below changes. */
-const VERSION = 'rf-v3';
+const VERSION = 'rf-v4';
 const PAGES = [
   '/', '/panduan', '/kuis-kustom.html', '/tentang.html', '/kelas.html',
   '/panduan/pengukuran', '/panduan/vektor', '/panduan/gerak-lurus', '/panduan/gerak-parabola', '/panduan/hukum-newton',
@@ -15,7 +15,7 @@ const PAGES = [
   '/unit13-energi-terbarukan.html', '/unit14-pemanasan-global.html',
 ];
 const FILES = [
-  '/rf-i18n.js?v=4', '/rf-shared.js?v=3', '/rf-shared.css?v=3', '/quiz.js?v=5', '/quiz-bank.js?v=4', '/quiz-bank-en.js?v=4',
+  '/rf-i18n.js?v=5', '/rf-shared.js?v=3', '/rf-shared.css?v=3', '/quiz.js?v=5', '/quiz-bank.js?v=5', '/quiz-bank-en.js?v=5',
   '/icon.svg', '/manifest.webmanifest',
 ];
 const CROSS = ['https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js'];

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 9: Getaran Harmonis — Ruang Fisika</title>
 <style>
@@ -81,11 +81,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 <header id="rf-header" class="rf-header"></header>
 <script>RF.renderHeader()</script>
 <nav class="rf-tabs">
-  <div class="nt active" onclick="showSec('pegas',this)">Pegas–Massa</div>
-  <div class="nt" onclick="showSec('bandul',this)">Bandul</div>
-  <div class="nt" onclick="showSec('grafik',this)">Grafik x(t)</div>
-  <div class="nt" onclick="showSec('referensi',this)">📖 Referensi</div>
-  <div class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</div>
+  <button type="button" class="nt active" aria-current="true" onclick="showSec('pegas',this)">Pegas–Massa</button>
+  <button type="button" class="nt" onclick="showSec('bandul',this)">Bandul</button>
+  <button type="button" class="nt" onclick="showSec('grafik',this)">Grafik x(t)</button>
+  <button type="button" class="nt" onclick="showSec('referensi',this)">📖 Referensi</button>
+  <button type="button" class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</button>
 </nav>
 <main>
 
@@ -95,13 +95,13 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Massa yang terhubung ke pegas bergetar bolak-balik. Periode hanya bergantung pada massa dan konstanta pegas.</div>
   <div class="card">
     <div class="card-title">Parameter</div>
-    <div class="cr"><label>Konstanta pegas k (N/m)</label><input type="range" id="p-k" min="5" max="200" value="40" oninput="pUpdate()"><span class="cv" id="p-kv">40</span></div>
-    <div class="cr"><label>Massa m (kg)</label><input type="range" id="p-m" min="0.1" max="10" value="1" step="0.1" oninput="pUpdate()"><span class="cv" id="p-mv">1.0</span></div>
-    <div class="cr"><label>Amplitudo A (m)</label><input type="range" id="p-a" min="0.1" max="2" value="0.8" step="0.05" oninput="pUpdate()"><span class="cv" id="p-av">0.80</span></div>
+    <div class="cr"><label for="p-k">Konstanta pegas k (N/m)</label><input type="range" id="p-k" min="5" max="200" value="40" oninput="pUpdate()"><span class="cv" id="p-kv">40</span></div>
+    <div class="cr"><label for="p-m">Massa m (kg)</label><input type="range" id="p-m" min="0.1" max="10" value="1" step="0.1" oninput="pUpdate()"><span class="cv" id="p-mv">1.0</span></div>
+    <div class="cr"><label for="p-a">Amplitudo A (m)</label><input type="range" id="p-a" min="0.1" max="2" value="0.8" step="0.05" oninput="pUpdate()"><span class="cv" id="p-av">0.80</span></div>
   </div>
   <div class="card">
     <div class="card-title">Animasi</div>
-    <canvas id="p-canvas" height="200"></canvas>
+    <canvas id="p-canvas" height="200" role="img" aria-label="Animasi balok pada pegas yang bergetar di sekitar titik setimbang"></canvas>
     <div class="btns">
       <button class="btn btn-primary" id="p-playbtn" onclick="pToggle()">▶ Mulai</button>
       <button class="btn btn-outline" onclick="pReset()">↺ Reset</button>
@@ -119,13 +119,13 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Bandul berayun bolak-balik. Periode hanya bergantung pada panjang tali dan gravitasi (sudut kecil).</div>
   <div class="card">
     <div class="card-title">Parameter</div>
-    <div class="cr"><label>Panjang tali L (m)</label><input type="range" id="b-l" min="0.1" max="5" value="1" step="0.05" oninput="bUpdate()"><span class="cv" id="b-lv">1.00</span></div>
-    <div class="cr"><label>Sudut awal θ₀ (°)</label><input type="range" id="b-theta" min="2" max="30" value="15" oninput="bUpdate()"><span class="cv" id="b-thetav">15</span></div>
-    <div class="cr"><label>Gravitasi g (m/s²)</label><input type="range" id="b-g" min="1" max="25" value="9.8" step="0.1" oninput="bUpdate()"><span class="cv" id="b-gv">9.8</span></div>
+    <div class="cr"><label for="b-l">Panjang tali L (m)</label><input type="range" id="b-l" min="0.1" max="5" value="1" step="0.05" oninput="bUpdate()"><span class="cv" id="b-lv">1.00</span></div>
+    <div class="cr"><label for="b-theta">Sudut awal θ₀ (°)</label><input type="range" id="b-theta" min="2" max="30" value="15" oninput="bUpdate()"><span class="cv" id="b-thetav">15</span></div>
+    <div class="cr"><label for="b-g">Gravitasi g (m/s²)</label><input type="range" id="b-g" min="1" max="25" value="9.8" step="0.1" oninput="bUpdate()"><span class="cv" id="b-gv">9.8</span></div>
   </div>
   <div class="card">
     <div class="card-title">Animasi</div>
-    <canvas id="b-canvas" height="260"></canvas>
+    <canvas id="b-canvas" height="260" role="img" aria-label="Animasi bandul sederhana yang berayun"></canvas>
     <div class="btns">
       <button class="btn btn-primary" id="b-playbtn" onclick="bToggle()">▶ Mulai</button>
       <button class="btn btn-outline" onclick="bReset()">↺ Reset</button>
@@ -134,6 +134,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="card">
     <div class="card-title">Besaran Getaran</div>
     <div id="b-pills" class="pills"></div>
+    <div id="b-note"></div>
   </div>
 </div>
 
@@ -143,21 +144,21 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-desc">Posisi, kecepatan, dan percepatan benda yang bergetar harmonis sebagai fungsi waktu.</div>
   <div class="card">
     <div class="card-title">Parameter</div>
-    <div class="cr"><label>Amplitudo A (m)</label><input type="range" id="g-a" min="0.1" max="3" value="1" step="0.1" oninput="gDraw()"><span class="cv" id="g-av">1.0</span></div>
-    <div class="cr"><label>Frekuensi f (Hz)</label><input type="range" id="g-f" min="0.1" max="4" value="1" step="0.1" oninput="gDraw()"><span class="cv" id="g-fv">1.0</span></div>
-    <div class="cr"><label>Fase awal φ (°)</label><input type="range" id="g-phi" min="0" max="360" value="0" step="5" oninput="gDraw()"><span class="cv" id="g-phiv">0</span></div>
+    <div class="cr"><label for="g-a">Amplitudo A (m)</label><input type="range" id="g-a" min="0.1" max="3" value="1" step="0.1" oninput="gDraw()"><span class="cv" id="g-av">1.0</span></div>
+    <div class="cr"><label for="g-f">Frekuensi f (Hz)</label><input type="range" id="g-f" min="0.1" max="4" value="1" step="0.1" oninput="gDraw()"><span class="cv" id="g-fv">1.0</span></div>
+    <div class="cr"><label for="g-phi">Fase awal φ (°)</label><input type="range" id="g-phi" min="0" max="360" value="0" step="5" oninput="gDraw()"><span class="cv" id="g-phiv">0</span></div>
   </div>
   <div class="card">
     <div class="card-title">x(t) — Posisi</div>
-    <canvas id="g-x" height="120"></canvas>
+    <canvas id="g-x" height="120" role="img" aria-label="Grafik posisi x terhadap waktu"></canvas>
   </div>
   <div class="card">
     <div class="card-title">v(t) — Kecepatan</div>
-    <canvas id="g-v" height="120"></canvas>
+    <canvas id="g-v" height="120" role="img" aria-label="Grafik kecepatan v terhadap waktu"></canvas>
   </div>
   <div class="card">
     <div class="card-title">a(t) — Percepatan</div>
-    <canvas id="g-acc" height="120"></canvas>
+    <canvas id="g-acc" height="120" role="img" aria-label="Grafik percepatan a terhadap waktu"></canvas>
   </div>
 </div>
 
@@ -222,9 +223,23 @@ const oc=()=>dark()?'#e08040':'#d06020';
 const gc_=()=>dark()?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.04)';
 const grc=()=>dark()?'#4ab870':'#1a7a4a';
 
+// Width of the parent's content box (the old "offsetWidth − 32" was wider than the card's
+// content, so max-width:100% squashed the drawing; it also went negative for a hidden card).
+function innerW(el){
+  if(!el) return 0;
+  const cs=getComputedStyle(el);
+  return Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0));
+}
+const TR=s=>(window.RF&&RF.lang==='en')?RF.tr(s):s; // translate a word that is joined to numbers on a canvas
+function niceStep(raw){
+  const p=Math.pow(10,Math.floor(Math.log10(raw)));
+  const n=raw/p;
+  return(n<1.5?1:n<3.5?2:n<7.5?5:10)*p;
+}
 function getCanvas(id,h){
   const cv=document.getElementById(id);
-  const W=cv.parentElement.offsetWidth-32||500;
+  const inner=innerW(cv.parentElement);
+  const W=inner>0?inner:500;
   const dpr=window.devicePixelRatio||1;
   cv.width=Math.round(W*dpr);cv.height=Math.round(h*dpr);
   cv.style.width=W+'px';cv.style.height=h+'px';
@@ -244,9 +259,10 @@ function drawAxes(ctx,ml,mr,mt,mb,W,H,maxT,maxY,labelY){
   ctx.fillStyle=tc3();ctx.font='9px system-ui';
   ctx.textAlign='right';ctx.fillText(labelY,ml-3,mt+8);
   ctx.textAlign='center';ctx.fillText('t (s)',ml+pw/2,H-4);
-  const step=maxT<=4?1:2;
-  for(let t=0;t<=maxT;t+=step){
-    ctx.textAlign='center';ctx.fillText(t.toFixed(0),ml+t/maxT*pw,mt+ph+12);
+  const step=niceStep(maxT/5), dec=step<1?1:0;
+  for(let i=0;i*step<=maxT+1e-9;i++){
+    const t=i*step;
+    ctx.textAlign='center';ctx.fillText(t.toFixed(dec),ml+t/maxT*pw,mt+ph+12);
   }
   return{pw,ph,toX:t=>ml+t/maxT*pw,toY:y=>mt+ph/2-(y/maxY)*ph/2};
 }
@@ -275,8 +291,9 @@ function pUpdate(){
     ['Frekuensi f (Hz)',f.toFixed(3)],
     ['v_maks (m/s)',(A*om).toFixed(3)],
     ['a_maks (m/s²)',(A*om**2).toFixed(3)],
+    ['Energi total (J)',(0.5*k*A*A).toFixed(3)],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v}</div></div>`).join('');
-  if(!pRunning) pDrawFrame(0,k,m,A);
+  if(!pRunning) pDrawFrame(pT,k,m,A);
 }
 
 function pDrawFrame(t,k,m,A){
@@ -298,15 +315,16 @@ function pDrawFrame(t,k,m,A){
   ctx.setLineDash([]);
   ctx.fillStyle=tc3();ctx.font='9px system-ui';ctx.textAlign='center';
   ctx.fillText('setimbang',eq,16);
-  // Block position
-  const maxRight=W-50, maxLeft=wx+10;
-  const scale=Math.min((eq-maxLeft)/A,(maxRight-eq)/A);
-  const blockX=eq+x*scale;
+  // Block position: pixels per metre fixed by the largest amplitude on the slider
   const blockW=44,blockH=44;
+  const Amax=+document.getElementById('p-a').max||2;
+  const maxRight=W-blockW/2-6, maxLeft=wx+blockW/2+24;
+  const scale=Math.max(0,Math.min((eq-maxLeft)/Amax,(maxRight-eq)/Amax));
+  const blockX=eq+x*scale;
   const by=H/2-blockH/2;
-  // Spring (zigzag)
-  const springEnd=blockX;
-  const sh=Math.round(H*0.17),coils=Math.max(5,Math.round((springEnd-wx)/(sh*2.8)));
+  // Spring (zigzag) from the wall to the block's left face
+  const springEnd=blockX-blockW/2;
+  const sh=Math.round(H*0.12),coils=Math.max(5,Math.round((springEnd-wx)/(sh*2.8)));
   ctx.strokeStyle=ac();ctx.lineWidth=2;ctx.setLineDash([]);
   ctx.beginPath();ctx.moveTo(wx,H/2);
   const sw=springEnd-wx;
@@ -368,7 +386,12 @@ function bUpdate(){
     ['θ_maks',th+'°'],
     ['s_maks (m)',(L*th*Math.PI/180).toFixed(3)],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v}</div></div>`).join('');
-  if(!bRunning) bDrawFrame(0,L,th,g);
+  // Beyond small angles the true period is a little longer: T ≈ T₀(1 + θ₀²/16), θ₀ in rad
+  const th0=th*Math.PI/180, Tbig=T*(1+th0*th0/16);
+  document.getElementById('b-note').innerHTML=th>15
+    ?`<div class="co co-amber" style="margin-top:10px">θ₀ = ${th}° sudah bukan sudut kecil. Periode sebenarnya sedikit lebih panjang: T ≈ T₀(1 + θ₀²/16) = ${Tbig.toFixed(3)} s (${((Tbig/T-1)*100).toFixed(1)}% lebih lama). Animasi tetap memakai model sudut kecil.</div>`
+    :'';
+  if(!bRunning) bDrawFrame(bT,L,th,g);
 }
 
 function bDrawFrame(t,L,th0Deg,g){
@@ -404,8 +427,9 @@ function bDrawFrame(t,L,th0Deg,g){
   if(Math.abs(theta)>0.01){
     ctx.strokeStyle=oc();ctx.lineWidth=1.5;
     ctx.beginPath();ctx.arc(pivot.x,pivot.y,40,Math.PI/2-0.01,Math.PI/2-theta,theta>0);ctx.stroke();
-    ctx.fillStyle=oc();ctx.font='10px system-ui';ctx.textAlign='center';
-    ctx.fillText((theta*180/Math.PI).toFixed(1)+'°',pivot.x+(theta>0?-30:30),pivot.y+50);
+    // Label just outside the arc, on the bob's side
+    ctx.fillStyle=oc();ctx.font='10px system-ui';ctx.textAlign=theta>0?'left':'right';
+    ctx.fillText(Math.abs(theta*180/Math.PI).toFixed(1)+'°',pivot.x+44*Math.sin(theta)+(theta>0?6:-6),pivot.y+44*Math.cos(theta)+4);
   }
   // Displacement label
   ctx.fillStyle=tc2();ctx.font='11px system-ui';ctx.textAlign='left';
@@ -442,19 +466,20 @@ function gDraw(){
   document.getElementById('g-fv').textContent=f.toFixed(1);
   document.getElementById('g-phiv').textContent=document.getElementById('g-phi').value;
   const om=2*Math.PI*f;
-  const maxT=10;
-  const N=600;
+  // Time window long enough for at least 3 periods but not so long that the curve becomes a blur
+  const maxT=[1,2,5,10,20,40].find(w=>w>=3/f)||40;
+  const N=800;
   const pts=Array.from({length:N},(_,i)=>{const t=i/N*maxT;return[t,A*Math.cos(om*t+phi)];});
   const vpts=Array.from({length:N},(_,i)=>{const t=i/N*maxT;return[t,-A*om*Math.sin(om*t+phi)];});
   const apts=Array.from({length:N},(_,i)=>{const t=i/N*maxT;return[t,-A*om**2*Math.cos(om*t+phi)];});
 
   const Amax=+document.getElementById('g-a').max;
-  const maxYx=Amax;
+  const maxYx=Amax*1.1;
   // Scale v(t) and a(t) to the current amplitudes (A·ω and A·ω²) so the curves do not look flat
   const maxYv=(A*om*1.2)||1;
   const maxYa=(A*om**2*1.2)||1;
 
-  function drawPanel(id,h,data,color,label,maxY){
+  function drawPanel(id,h,data,color,label,maxY,peak,unit){
     const{W,H,ctx}=getCanvas(id,h);
     ctx.clearRect(0,0,W,H);
     ctx.fillStyle=dark()?'#1e2030':'#f0f2f8';ctx.fillRect(0,0,W,H);
@@ -464,18 +489,21 @@ function gDraw(){
     ctx.strokeStyle=dark()?'rgba(180,185,210,0.3)':'rgba(60,65,100,0.15)';ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(ml,toY(0));ctx.lineTo(ml+pw,toY(0));ctx.stroke();
     wavePlot(ctx,toX,toY,data,color);
+    // Peak value, so the size of each curve can be read even though the panels use different scales
+    ctx.fillStyle=color;ctx.font='bold 10px system-ui';ctx.textAlign='right';
+    ctx.fillText(TR('maks')+' ±'+peak.toFixed(2)+' '+unit,ml+pw-2,mt+9);
   }
 
-  drawPanel('g-x',120,pts,ac(),'x (m)',maxYx);
-  drawPanel('g-v',120,vpts,oc(),'v (m/s)',maxYv);
-  drawPanel('g-acc',120,apts,grc(),'a (m/s²)',maxYa);
+  drawPanel('g-x',120,pts,ac(),'x (m)',maxYx,A,'m');
+  drawPanel('g-v',120,vpts,oc(),'v (m/s)',maxYv,A*om,'m/s');
+  drawPanel('g-acc',120,apts,grc(),'a (m/s²)',maxYa,A*om*om,'m/s²');
 }
 
 function showSec(id,el){
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>{t.classList.remove('active');t.removeAttribute('aria-current');});
   document.getElementById('s-'+id).classList.add('active');
-  el.classList.add('active');
+  el.classList.add('active');el.setAttribute('aria-current','true');
   // Stop running animations when switching away
   if(pRunning&&id!=='pegas'){pRunning=false;cancelAnimationFrame(pAnim);document.getElementById('p-playbtn').textContent='▶ Mulai';}
   if(bRunning&&id!=='bandul'){bRunning=false;cancelAnimationFrame(bAnim);document.getElementById('b-playbtn').textContent='▶ Mulai';}
@@ -494,8 +522,8 @@ window.addEventListener('resize',()=>{
   if(id==='s-grafik') gDraw();
 });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('getaran-harmonis','quiz-container');}</script>
 </body>

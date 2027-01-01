@@ -88,7 +88,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
     activities: [
       { tab: b("Simulator", "Simulator"), task: b("Lempar dengan θ = 30° dan 60° pada v₀ sama. Bandingkan jangkauan dan tinggi maksimumnya.", "Launch at θ = 30° and 60° with the same v₀. Compare their range and maximum height.") },
-      { tab: b("Grafik", "Graphs"), task: b("Amati bahwa vₓ tetap sementara vᵧ berkurang linier — diskusikan alasannya.", "Notice vₓ stays constant while vᵧ falls linearly — discuss why.") },
+      { tab: b("Grafik", "Graphs"), task: b("Amati bahwa vₓ tetap sementara vy berkurang linier — diskusikan alasannya.", "Notice vₓ stays constant while vy falls linearly — discuss why.") },
       { tab: b("Jangkauan vs Sudut", "Range vs Angle"), task: b("Minta siswa memprediksi sudut jangkauan maksimum sebelum melihat grafik.", "Have students predict the maximum-range angle before showing the graph.") },
     ],
     questions: [
@@ -98,7 +98,7 @@ export const GUIDES: Record<string, Guide> = {
       b("Bagaimana hambatan udara mengubah bentuk lintasan sebenarnya?", "How would air resistance change the real trajectory?"),
     ],
     misconceptions: [
-      { m: b("Di titik tertinggi, kecepatan dan percepatan benda nol.", "At the highest point, velocity and acceleration are both zero."), c: b("Hanya vᵧ yang nol; vₓ tetap, dan percepatan tetap g ke bawah.", "Only vᵧ is zero; vₓ remains and the acceleration is still g downward.") },
+      { m: b("Di titik tertinggi, kecepatan dan percepatan benda nol.", "At the highest point, velocity and acceleration are both zero."), c: b("Hanya vy yang nol; vₓ tetap, dan percepatan tetap g ke bawah.", "Only vy is zero; vₓ remains and the acceleration is still g downward.") },
       { m: b("Benda yang dilempar lebih cepat secara horizontal jatuh lebih lambat.", "A faster horizontal throw falls more slowly."), c: b("Waktu jatuh hanya bergantung pada gerak vertikal — kecepatan horizontal tidak memengaruhinya.", "Fall time depends only on vertical motion — horizontal speed does not affect it.") },
     ],
   },
@@ -110,9 +110,9 @@ export const GUIDES: Record<string, Guide> = {
       b("Menggambar diagram gaya bebas.", "Draw free-body diagrams."),
     ],
     activities: [
-      { tab: b("Hukum I", "First Law"), task: b("Seimbangkan keempat gaya hingga resultan nol, lalu ubah satu gaya dan amati statusnya.", "Balance all four forces to zero net force, then change one force and watch the status.") },
-      { tab: b("Hukum II", "Second Law"), task: b("Gandakan gaya lalu gandakan massa. Bandingkan percepatan dalam kedua kasus.", "Double the force, then double the mass. Compare the accelerations.") },
-      { tab: b("Hukum III", "Third Law"), task: b("Buat massa A jauh lebih besar dari B. Mengapa gayanya sama tetapi percepatannya berbeda?", "Make mass A much larger than B. Why are the forces equal but the accelerations different?") },
+      { tab: b("I Kelembaman", "I Inertia"), task: b("Seimbangkan keempat gaya hingga resultan nol, lalu ubah satu gaya dan amati statusnya.", "Balance all four forces to zero net force, then change one force and watch the status.") },
+      { tab: b("II F = ma", "II F = ma"), task: b("Dengan μ = 0, gandakan gaya lalu gandakan massa. Bandingkan percepatan dalam kedua kasus. Lalu naikkan μ dan cari gaya terkecil yang membuat benda bergerak (F > μmg).", "With μ = 0, double the force, then double the mass. Compare the accelerations. Then raise μ and find the smallest force that makes the block move (F > μmg).") },
+      { tab: b("III Aksi–Reaksi", "III Action–Reaction"), task: b("Buat massa A jauh lebih besar dari B. Mengapa gayanya sama tetapi percepatannya berbeda?", "Make mass A much larger than B. Why are the forces equal but the accelerations different?") },
     ],
     questions: [
       b("Mengapa penumpang terdorong ke depan saat bus mengerem mendadak?", "Why are passengers thrown forward when a bus brakes suddenly?"),
@@ -144,20 +144,20 @@ export const GUIDES: Record<string, Guide> = {
       b("Mengapa bola pejal menggelinding lebih cepat daripada cincin di bidang miring?", "Why does a solid ball roll down a slope faster than a ring?"),
     ],
     misconceptions: [
-      { m: b("Torsi hanya bergantung pada besar gaya.", "Torque depends only on the size of the force."), c: b("Torsi juga bergantung pada lengan dan sudut gaya.", "Torque also depends on the lever arm and the angle of the force.") },
+      { m: b("Torsi hanya bergantung pada besar gaya.", "Torque depends only on the size of the force."), c: b("Torsi juga bergantung pada jarak titik kerja gaya ke poros dan sudut gaya (lengan momen r sin θ).", "Torque also depends on how far from the pivot the force acts and on its angle (moment arm r sin θ).") },
       { m: b("Benda bermassa sama selalu memiliki momen inersia sama.", "Objects with the same mass have the same moment of inertia."), c: b("Distribusi massa terhadap sumbu yang menentukan — lihat tabel perbandingan.", "How the mass is distributed about the axis matters — see the comparison table.") },
     ],
   },
   "usaha-energi": {
     objectives: [
-      b("Menghitung usaha W = F·s·cos θ.", "Calculate work W = F·s·cos θ."),
+      b("Menghitung usaha W = F·Δx·cos θ.", "Calculate work W = F·Δx·cos θ."),
       b("Menjelaskan perubahan energi kinetik dan potensial.", "Explain changes between kinetic and potential energy."),
       b("Menerapkan hukum kekekalan energi mekanik.", "Apply conservation of mechanical energy."),
       b("Menganalisis energi yang hilang akibat gesekan dan efisiensi.", "Analyse energy lost to friction and efficiency."),
     ],
     activities: [
-      { tab: b("Roller Coaster", "Roller Coaster"), task: b("Jalankan tanpa gesekan lalu dengan gesekan. Bandingkan grafik energi totalnya.", "Run it without and then with friction. Compare the total-energy graphs.") },
-      { tab: b("Bandul", "Pendulum"), task: b("Hentikan animasi di titik terendah dan tertinggi; minta siswa menyebut bentuk energi dominan.", "Pause at the lowest and highest points; ask students which energy dominates.") },
+      { tab: b("Roller Coaster", "Roller Coaster"), task: b("Jalankan tanpa gesekan lalu dengan gesekan. Bandingkan pita energi di bawah lintasan: bagian mana yang muncul saat gesekan aktif?", "Run it without and then with friction. Compare the energy strip under the track: which part appears when friction is on?") },
+      { tab: b("Bandul", "Pendulum"), task: b("Tekan ⏸ Jeda saat bandul di titik terendah dan di titik tertinggi; minta siswa menyebut bentuk energi yang dominan.", "Press ⏸ Pause when the pendulum is at its lowest and at its highest point; ask students which form of energy dominates.") },
       { tab: b("Gesekan & Energi", "Friction & Energy"), task: b("Cari koefisien gesek yang membuat benda hampir tidak bergerak di akhir lintasan.", "Find the friction coefficient that almost stops the object by the end of the path.") },
     ],
     questions: [
@@ -175,7 +175,7 @@ export const GUIDES: Record<string, Guide> = {
     objectives: [
       b("Menghitung momentum dan impuls.", "Calculate momentum and impulse."),
       b("Menerapkan hukum kekekalan momentum pada tumbukan.", "Apply conservation of momentum to collisions."),
-      b("Membedakan tumbukan elastis, tidak elastis, dan tidak elastis sempurna.", "Distinguish elastic, inelastic and perfectly inelastic collisions."),
+      b("Membedakan tumbukan lenting sempurna, lenting sebagian, dan tidak lenting sama sekali.", "Distinguish perfectly elastic, partially elastic and perfectly inelastic collisions."),
       b("Menjelaskan fungsi airbag dan helm dengan konsep impuls.", "Explain airbags and helmets using impulse."),
     ],
     activities: [
@@ -190,7 +190,7 @@ export const GUIDES: Record<string, Guide> = {
       b("Apa yang terjadi ketika dua bola biliar identik bertumbukan lurus?", "What happens when two identical billiard balls collide head-on?"),
     ],
     misconceptions: [
-      { m: b("Pada semua tumbukan, energi kinetik kekal.", "Kinetic energy is conserved in every collision."), c: b("Hanya pada tumbukan elastis; momentum selalu kekal pada sistem terisolasi.", "Only in elastic collisions; momentum is always conserved in an isolated system.") },
+      { m: b("Pada semua tumbukan, energi kinetik kekal.", "Kinetic energy is conserved in every collision."), c: b("Hanya pada tumbukan lenting sempurna; momentum selalu kekal pada sistem terisolasi.", "Only in perfectly elastic collisions; momentum is always conserved in an isolated system.") },
       { m: b("Benda berat selalu memiliki momentum lebih besar.", "Heavier objects always have more momentum."), c: b("Momentum bergantung pada massa DAN kecepatan.", "Momentum depends on mass AND velocity.") },
     ],
   },
@@ -249,7 +249,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
     activities: [
       { tab: b("Pembiasan & TIR", "Refraction & TIR"), task: b("Naikkan sudut datang hingga terjadi pemantulan total; catat sudut kritisnya.", "Increase the angle of incidence until TIR occurs; record the critical angle.") },
-      { tab: b("Cermin / Lensa", "Mirrors / Lenses"), task: b("Geser benda melewati F dan 2F. Isi tabel sifat bayangan bersama siswa.", "Move the object past F and 2F. Fill in the image-nature table together.") },
+      { tab: b("Cermin / Lensa", "Mirrors / Lenses"), task: b("Geser benda melewati F dan 2F. Isi tabel sifat bayangan bersama siswa, termasuk ruang benda dan ruang bayangan (dalil Esbach).", "Move the object past F and 2F. Fill in the image-nature table together, including the object and image regions (Esbach's rule).") },
       { tab: b("Mata & Cacat", "The Eye & Defects"), task: b("Hitung kekuatan lensa untuk titik jauh 2 m, lalu cek dengan kalkulator.", "Calculate the lens power for a 2 m far point, then check with the calculator.") },
     ],
     questions: [
@@ -294,7 +294,7 @@ export const GUIDES: Record<string, Guide> = {
       b("Mengevaluasi potensi dan tantangan energi terbarukan di Indonesia.", "Evaluate the potential and challenges of renewables in Indonesia."),
     ],
     activities: [
-      { tab: b("Rantai Konversi", "Conversion Chain"), task: b("Pilih tiap sumber dan bandingkan efisiensi totalnya.", "Select each source and compare its overall efficiency.") },
+      { tab: b("Rantai Konversi", "Conversion Chain"), task: b("Pilih tiap sumber untuk melihat tahap konversinya, lalu atur η₁, η₂, η₃ dan hitung efisiensi totalnya.", "Select each source to see its conversion stages, then set η₁, η₂, η₃ and work out the overall efficiency.") },
       { tab: b("Angin", "Wind"), task: b("Gandakan kecepatan angin dan tunjukkan daya naik 8 kali (P ∝ v³).", "Double the wind speed and show the power rises 8× (P ∝ v³).") },
       { tab: b("Analisis Biaya", "Cost Analysis"), task: b("Diskusikan berapa tahun panel surya atap balik modal di daerah siswa.", "Discuss how many years rooftop solar takes to pay back in the students' area.") },
     ],
@@ -312,13 +312,13 @@ export const GUIDES: Record<string, Guide> = {
   "pemanasan-global": {
     objectives: [
       b("Menjelaskan efek rumah kaca sebagai penyerapan dan pemancaran ulang radiasi inframerah.", "Explain the greenhouse effect as the absorption and re-emission of infrared radiation."),
-      b("Menghitung suhu efektif Bumi dari neraca energi dan hukum Stefan–Boltzmann.", "Calculate Earth's effective temperature from the energy balance and the Stefan–Boltzmann law."),
+      b("Pengayaan: menghitung suhu efektif Bumi dari neraca energi dan hukum Stefan–Boltzmann.", "Enrichment: calculate Earth's effective temperature from the energy balance and the Stefan–Boltzmann law."),
       b("Menghubungkan kenaikan CO₂ dengan gaya radiatif dan perubahan suhu.", "Relate rising CO₂ to radiative forcing and temperature change."),
       b("Membedakan upaya mitigasi dan adaptasi, dengan contoh di Indonesia.", "Tell mitigation from adaptation, with examples from Indonesia."),
     ],
     activities: [
       { tab: b("Efek Rumah Kaca", "Greenhouse Effect"), task: b("Bandingkan tombol Pra-industri, Saat ini, dan 2× pra-industri. Minta siswa mencatat suhu dan ΔF untuk tiap keadaan.", "Compare the Pre-industrial, Today and 2× buttons. Have students record the temperature and ΔF for each.") },
-      { tab: b("Neraca Energi", "Energy Balance"), task: b("Mulai dari ε = 0, lalu naikkan. Diskusikan: di model ini ε menyatakan seberapa banyak inframerah dari permukaan yang diserap atmosfer, jadi makin besar ε, makin hangat Tₛ.", "Start at ε = 0 and raise it. Discuss: in this model ε represents how much of the surface's infrared the atmosphere absorbs, so the larger ε, the warmer Tₛ.") },
+      { tab: b("Neraca Energi (Pengayaan)", "Energy Balance (Enrichment)"), task: b("Opsional, di luar capaian Fase E. Mulai dari ε = 0, lalu naikkan. Diskusikan: di model ini ε menyatakan seberapa banyak inframerah dari permukaan yang diserap atmosfer, jadi makin besar ε, makin hangat Tₛ.", "Optional, beyond Phase E. Start at ε = 0 and raise it. Discuss: in this model ε represents how much of the surface's infrared the atmosphere absorbs, so the larger ε, the warmer Tₛ.") },
       { tab: b("CO₂ & Suhu", "CO₂ & Temperature"), task: b("Tunjukkan bahwa setiap penggandaan CO₂ menambah pemanasan yang hampir sama (hubungan logaritmik).", "Show that each doubling of CO₂ adds almost the same warming (a logarithmic relationship).") },
       { tab: b("Dampak & Solusi", "Impacts & Solutions"), task: b("Diskusi kelompok: pilih satu dampak di daerah kalian dan usulkan satu mitigasi serta satu adaptasi.", "Group discussion: pick one local impact and propose one mitigation and one adaptation step.") },
     ],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 2: Vektor — Ruang Fisika</title>
 <style>
@@ -83,11 +83,11 @@ input[type=number]{padding:6px 10px;border:1px solid var(--border2);border-radiu
 <header id="rf-header" class="rf-header"></header>
 <script>RF.renderHeader()</script>
 <nav class="rf-tabs">
-  <div class="nt active" onclick="showSec('penjumlahan',this)">➕ Penjumlahan</div>
-  <div class="nt" onclick="showSec('penguraian',this)">↗ Penguraian</div>
-  <div class="nt" onclick="showSec('perkalian',this)">× Perkalian</div>
-  <div class="nt" onclick="showSec('referensi',this)">📖 Referensi</div>
-  <div class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</div>
+  <button type="button" class="nt active" aria-current="true" onclick="showSec('penjumlahan',this)">➕ Penjumlahan</button>
+  <button type="button" class="nt" onclick="showSec('penguraian',this)">↗ Penguraian</button>
+  <button type="button" class="nt" onclick="showSec('perkalian',this)">× Perkalian</button>
+  <button type="button" class="nt" onclick="showSec('referensi',this)">📖 Referensi</button>
+  <button type="button" class="nt" onclick="showSec('quiz',this);_initQuiz()">📝 Kuis</button>
 </nav>
 <main>
 
@@ -100,19 +100,19 @@ input[type=number]{padding:6px 10px;border:1px solid var(--border2);border-radiu
     <div class="two">
       <div>
         <p style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px">Vektor A</p>
-        <div class="cr"><label>Besar |A|</label><input type="range" id="pA-mag" min="1" max="10" value="5" step="0.1" oninput="pDraw()"><span class="cv" id="pA-magv">5.0</span></div>
-        <div class="cr"><label>Sudut θ<sub>A</sub></label><input type="range" id="pA-ang" min="0" max="359" value="40" oninput="pDraw()"><span class="cv" id="pA-angv">40°</span></div>
+        <div class="cr"><label for="pA-mag">Besar |A|</label><input type="range" id="pA-mag" min="1" max="10" value="5" step="0.1" oninput="pDraw()"><span class="cv" id="pA-magv">5.0</span></div>
+        <div class="cr"><label for="pA-ang">Sudut θ<sub>A</sub></label><input type="range" id="pA-ang" min="0" max="359" value="40" oninput="pDraw()"><span class="cv" id="pA-angv">40°</span></div>
       </div>
       <div>
         <p style="font-size:12px;font-weight:600;color:var(--orange);margin-bottom:6px">Vektor B</p>
-        <div class="cr"><label>Besar |B|</label><input type="range" id="pB-mag" min="1" max="10" value="4" step="0.1" oninput="pDraw()"><span class="cv" id="pB-magv">4.0</span></div>
-        <div class="cr"><label>Sudut θ<sub>B</sub></label><input type="range" id="pB-ang" min="0" max="359" value="130" oninput="pDraw()"><span class="cv" id="pB-angv">130°</span></div>
+        <div class="cr"><label for="pB-mag">Besar |B|</label><input type="range" id="pB-mag" min="1" max="10" value="4" step="0.1" oninput="pDraw()"><span class="cv" id="pB-magv">4.0</span></div>
+        <div class="cr"><label for="pB-ang">Sudut θ<sub>B</sub></label><input type="range" id="pB-ang" min="0" max="359" value="130" oninput="pDraw()"><span class="cv" id="pB-angv">130°</span></div>
       </div>
     </div>
   </div>
   <div class="card">
     <div class="card-title">Diagram Vektor</div>
-    <canvas id="p-canvas" height="300"></canvas>
+    <canvas id="p-canvas" height="300" role="img" aria-label="Diagram penjumlahan vektor A dan B dengan resultan R"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Hasil</div>
@@ -127,12 +127,12 @@ input[type=number]{padding:6px 10px;border:1px solid var(--border2);border-radiu
   <div class="sec-desc">Uraikan sebuah vektor menjadi komponen-komponen tegak lurus (x dan y).</div>
   <div class="card">
     <div class="card-title">Kontrol</div>
-    <div class="cr"><label>Besar vektor |V|</label><input type="range" id="dV-mag" min="1" max="10" value="7" step="0.1" oninput="dDraw()"><span class="cv" id="dV-magv">7.0</span></div>
-    <div class="cr"><label>Sudut θ (dari sumbu +x)</label><input type="range" id="dV-ang" min="0" max="359" value="35" oninput="dDraw()"><span class="cv" id="dV-angv">35°</span></div>
+    <div class="cr"><label for="dV-mag">Besar vektor |V|</label><input type="range" id="dV-mag" min="1" max="10" value="7" step="0.1" oninput="dDraw()"><span class="cv" id="dV-magv">7.0</span></div>
+    <div class="cr"><label for="dV-ang">Sudut θ (dari sumbu +x)</label><input type="range" id="dV-ang" min="0" max="359" value="35" oninput="dDraw()"><span class="cv" id="dV-angv">35°</span></div>
   </div>
   <div class="card">
     <div class="card-title">Diagram Komponen</div>
-    <canvas id="d-canvas" height="300"></canvas>
+    <canvas id="d-canvas" height="300" role="img" aria-label="Diagram vektor V dengan komponen x dan y"></canvas>
   </div>
   <div class="card">
     <div class="card-title">Komponen</div>
@@ -148,15 +148,15 @@ input[type=number]{padding:6px 10px;border:1px solid var(--border2);border-radiu
   <div class="two">
     <div class="card">
       <div class="card-title">Vektor A</div>
-      <div class="cr"><label>Aₓ</label><input type="number" id="ax" value="3" step="0.1" oninput="calcProd()"></div>
-      <div class="cr"><label>Aᵧ</label><input type="number" id="ay" value="4" step="0.1" oninput="calcProd()"></div>
-      <div class="cr"><label>A_z</label><input type="number" id="az" value="0" step="0.1" oninput="calcProd()"></div>
+      <div class="cr"><label for="ax">Aₓ</label><input type="number" id="ax" value="3" step="0.1" oninput="calcProd()"></div>
+      <div class="cr"><label for="ay">Aᵧ</label><input type="number" id="ay" value="4" step="0.1" oninput="calcProd()"></div>
+      <div class="cr"><label for="az">A_z</label><input type="number" id="az" value="0" step="0.1" oninput="calcProd()"></div>
     </div>
     <div class="card">
       <div class="card-title">Vektor B</div>
-      <div class="cr"><label>Bₓ</label><input type="number" id="bx" value="2" step="0.1" oninput="calcProd()"></div>
-      <div class="cr"><label>Bᵧ</label><input type="number" id="by" value="-1" step="0.1" oninput="calcProd()"></div>
-      <div class="cr"><label>B_z</label><input type="number" id="bz" value="0" step="0.1" oninput="calcProd()"></div>
+      <div class="cr"><label for="bx">Bₓ</label><input type="number" id="bx" value="2" step="0.1" oninput="calcProd()"></div>
+      <div class="cr"><label for="by">Bᵧ</label><input type="number" id="by" value="-1" step="0.1" oninput="calcProd()"></div>
+      <div class="cr"><label for="bz">B_z</label><input type="number" id="bz" value="0" step="0.1" oninput="calcProd()"></div>
     </div>
   </div>
   <div class="card">
@@ -165,7 +165,7 @@ input[type=number]{padding:6px 10px;border:1px solid var(--border2);border-radiu
   </div>
   <div class="card">
     <div class="card-title">Visualisasi 2D</div>
-    <canvas id="prod-canvas" height="260"></canvas>
+    <canvas id="prod-canvas" height="260" role="img" aria-label="Vektor A dan B pada bidang xy beserta sudut di antaranya"></canvas>
   </div>
 </div>
 
@@ -175,7 +175,7 @@ input[type=number]{padding:6px 10px;border:1px solid var(--border2);border-radiu
   <div class="sec-desc">Rumus-rumus penting operasi vektor dalam fisika.</div>
   <div class="card">
     <div class="card-title">Notasi & Representasi</div>
-    <div class="co co-blue">Vektor ditulis dengan huruf tebal (<b>A</b>) atau dengan tanda panah di atas (Ā). Vektor memiliki besar (magnitude) dan arah.</div>
+    <div class="co co-blue">Vektor ditulis dengan huruf tebal (<b>A</b>) atau dengan tanda panah di atas (A&#x20D7;). Vektor memiliki besar (magnitude) dan arah.</div>
     <div class="fm">A = Aₓ î + Aᵧ ĵ + A_z k̂</div>
     <div class="fm">|A| = √(Aₓ² + Aᵧ² + A_z²)</div>
     <div class="fm">θ = arctan(Aᵧ / Aₓ)   [perhatikan kuadran]</div>
@@ -226,9 +226,20 @@ const gc=()=>dark()?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.04)';
 const bg2=()=>dark()?'#242535':'#ffffff';
 const bg3=()=>dark()?'#2a2c3e':'#edf0f8';
 
+// Width of the parent's content box (offsetWidth includes padding and border, which made the
+// canvas wider than the card so max-width:100% squashed the drawing horizontally).
+function innerW(el){
+  if(!el) return 0;
+  const cs=getComputedStyle(el);
+  return Math.floor(el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0));
+}
+const f2=v=>(Math.abs(v)<0.005?0:v).toFixed(2);   // no "-0.00"
+const f3=v=>(Math.abs(v)<0.0005?0:v).toFixed(3);
+const par=s=>String(s).startsWith('-')?'('+s+')':s; // wrap negatives in a sum: 3 + (−2)
 function getCanvas(id,h){
   const cv=document.getElementById(id);
-  const W=cv.parentElement.offsetWidth||500;
+  const inner=innerW(cv.parentElement);
+  const W=inner>0?inner:500;
   const dpr=window.devicePixelRatio||1;
   cv.width=Math.round(W*dpr); cv.height=Math.round(h*dpr);
   cv.style.width=W+'px'; cv.style.height=h+'px';
@@ -269,9 +280,10 @@ function drawGrid(ctx,W,H,cx,cy,scale){
   ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
   ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
   // Axis labels
-  ctx.fillStyle=tc3(); ctx.font='10px system-ui'; ctx.textAlign='left';
-  ctx.fillText('+x',cx+4,12); ctx.textAlign='right';
-  ctx.fillText('+y',cx-4,14);
+  ctx.fillStyle=tc3(); ctx.font='10px system-ui'; ctx.textAlign='right';
+  ctx.fillText('+x',W-4,cy-5);
+  ctx.textAlign='left';
+  ctx.fillText('+y',cx+5,12);
 }
 
 /* ══ PENJUMLAHAN ══ */
@@ -321,17 +333,21 @@ function pDraw(){
   const rmag=Math.hypot(rx,ry)/scale;
   const rang=Math.atan2(-ry,rx)*180/Math.PI;
   const rang360=((rang%360)+360)%360;
+  let dAng=Math.abs(bang-aang)%360; if(dAng>180) dAng=360-dAng; // angle between A and B (0–180°)
+  const rCos=Math.sqrt(Math.max(0,amag*amag+bmag*bmag+2*amag*bmag*Math.cos(dAng*Math.PI/180)));
   document.getElementById('p-pills').innerHTML=[
     ['|R|',rmag.toFixed(2),''],
-    ['θ_R',rang360.toFixed(1)+'°',''],
-    ['Rₓ',(rx/scale).toFixed(2),''],
-    ['Rᵧ',(-ry/scale).toFixed(2),''],
+    ['θ_R',rmag<0.005?'—':rang360.toFixed(1)+'°',''],
+    ['Rₓ',f2(rx/scale),''],
+    ['Rᵧ',f2(-ry/scale),''],
+    ['Sudut antara A dan B',dAng+'°',''],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv">${v}</div></div>`).join('');
   document.getElementById('p-formula').innerHTML=
     `R = A + B<br>`+
-    `Rₓ = ${(arx/scale).toFixed(2)} + ${(brx/scale).toFixed(2)} = ${(rx/scale).toFixed(2)}<br>`+
-    `Rᵧ = ${(-ary/scale).toFixed(2)} + ${(-bry/scale).toFixed(2)} = ${(-ry/scale).toFixed(2)}<br>`+
-    `|R| = √(Rₓ² + Rᵧ²) = ${rmag.toFixed(3)}`;
+    `Rₓ = ${f2(arx/scale)} + ${par(f2(brx/scale))} = ${f2(rx/scale)}<br>`+
+    `Rᵧ = ${f2(-ary/scale)} + ${par(f2(-bry/scale))} = ${f2(-ry/scale)}<br>`+
+    `|R| = √(Rₓ² + Rᵧ²) = ${rmag.toFixed(3)}<br>`+
+    `|R| = √(|A|² + |B|² + 2|A||B| cos ${dAng}°) = ${rCos.toFixed(3)}`;
 }
 
 /* ══ PENGURAIAN ══ */
@@ -373,8 +389,9 @@ function dDraw(){
   const arcMid=(ang/2)*Math.PI/180;
   ctx.fillText('θ',cx+32*Math.cos(arcMid),cy-32*Math.sin(arcMid));
 
-  const vxval=mag*Math.cos(ang*Math.PI/180);
-  const vyval=mag*Math.sin(ang*Math.PI/180);
+  const clean=v=>Math.abs(v)<1e-9?0:v; // cos 90° etc. give 6e-17, not 0
+  const vxval=clean(mag*Math.cos(ang*Math.PI/180));
+  const vyval=clean(mag*Math.sin(ang*Math.PI/180));
   document.getElementById('d-pills').innerHTML=[
     ['Vₓ',vxval.toFixed(3)+''],
     ['Vᵧ',vyval.toFixed(3)+''],
@@ -397,6 +414,7 @@ function calcProd(){
   const bz=+document.getElementById('bz').value||0;
 
   const dot=ax*bx+ay*by+az*bz;
+  const zeroVec=!(Math.hypot(ax,ay,az)>0&&Math.hypot(bx,by,bz)>0);
   const magA=Math.hypot(ax,ay,az), magB=Math.hypot(bx,by,bz);
   const theta=(magA&&magB)?Math.acos(Math.max(-1,Math.min(1,dot/(magA*magB))))*180/Math.PI:0;
   const cx=ay*bz-az*by, cy_=az*bx-ax*bz, cz=ax*by-ay*bx;
@@ -406,18 +424,18 @@ function calcProd(){
     <div style="display:flex;flex-wrap:wrap;gap:14px">
       <div>
         <div class="card-title" style="margin-bottom:8px">Perkalian Titik (A · B)</div>
-        <div class="fm">A · B = ${ax}×${bx} + ${ay}×${by} + ${az}×${bz} = <b>${dot.toFixed(3)}</b></div>
-        <div class="fm">θ antara A dan B = ${theta.toFixed(2)}°</div>
-        <div class="co co-${Math.abs(dot)<0.001?'green':'blue'}" style="margin-top:6px">
-          ${Math.abs(dot)<0.001?'A ⊥ B (vektor tegak lurus)':dot>0?'Sudut lancip (< 90°)':'Sudut tumpul (> 90°)'}
+        <div class="fm">A · B = ${par(ax)}×${par(bx)} + ${par(ay)}×${par(by)} + ${par(az)}×${par(bz)} = <b>${f3(dot)}</b></div>
+        <div class="fm">θ antara A dan B = ${zeroVec?'—':theta.toFixed(2)+'°'}</div>
+        <div class="co co-${zeroVec?'amber':Math.abs(dot)<0.001?'green':'blue'}" style="margin-top:6px">
+          ${zeroVec?'Salah satu vektor adalah vektor nol, jadi sudutnya tidak terdefinisi.':Math.abs(dot)<0.001?'A ⊥ B (vektor tegak lurus)':dot>0?'Sudut lancip (&lt; 90°)':'Sudut tumpul (&gt; 90°)'}
         </div>
       </div>
       <div>
         <div class="card-title" style="margin-bottom:8px">Perkalian Silang (A × B)</div>
-        <div class="fm">A × B = (${cx.toFixed(2)})î + (${cy_.toFixed(2)})ĵ + (${cz.toFixed(2)})k̂</div>
+        <div class="fm">A × B = (${f2(cx)})î + (${f2(cy_)})ĵ + (${f2(cz)})k̂</div>
         <div class="fm">|A × B| = ${magCross.toFixed(3)}</div>
-        <div class="co co-${magCross<0.001?'green':'amber'}" style="margin-top:6px">
-          ${magCross<0.001?'A ∥ B (vektor sejajar)':'Luas jajargenjang yang dibentuk A dan B = '+magCross.toFixed(3)}
+        <div class="co co-${zeroVec?'amber':magCross<0.001?'green':'amber'}" style="margin-top:6px">
+          ${zeroVec?'Salah satu vektor adalah vektor nol, jadi A × B = 0.':magCross<0.001?'A ∥ B (vektor sejajar)':'Luas jajargenjang yang dibentuk A dan B = '+magCross.toFixed(3)}
         </div>
       </div>
     </div>`;
@@ -426,13 +444,18 @@ function calcProd(){
   const{W,H,ctx}=getCanvas('prod-canvas',260);
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle=dark()?'#1e2030':'#f0f2f8'; ctx.fillRect(0,0,W,H);
-  const sc=Math.min(W,H)*0.09;
+  const sc=Math.min(Math.min(W,H)*0.09,(Math.min(W,H)/2-16)/Math.max(Math.abs(ax),Math.abs(ay),Math.abs(bx),Math.abs(by),1));
   const ocx=W/2, ocy=H/2;
   drawGrid(ctx,W,H,ocx,ocy,sc);
+  const has3D=az!==0||bz!==0;
   if(magA>0) drawArrow(ctx,ocx,ocy,ocx+ax*sc,ocy-ay*sc,dark()?'#7898d2':'#3a68d0',2.5,'A');
   if(magB>0) drawArrow(ctx,ocx,ocy,ocx+bx*sc,ocy-by*sc,dark()?'#e08040':'#d06020',2.5,'B');
   // Angle arc
-  if(magA>0&&magB>0&&theta>0.5){
+  if(has3D){
+    ctx.fillStyle=tc2(); ctx.font='10px system-ui'; ctx.textAlign='left';
+    ctx.fillText('Proyeksi pada bidang xy (komponen z tidak tampak)',6,H-8);
+  }
+  if(!has3D&&magA>0&&magB>0&&theta>0.5){
     const a1=Math.atan2(-ay,ax), a2=Math.atan2(-by,bx);
     // Normalise the difference into (−π, π] so the smaller angle between A and B is drawn
     let da=a2-a1;
@@ -448,9 +471,9 @@ function calcProd(){
 
 function showSec(id,el){
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>{t.classList.remove('active');t.removeAttribute('aria-current');});
   document.getElementById('s-'+id).classList.add('active');
-  el.classList.add('active');
+  el.classList.add('active');el.setAttribute('aria-current','true');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(id==='penjumlahan') pDraw();
     if(id==='penguraian') dDraw();
@@ -466,8 +489,8 @@ window.addEventListener('resize',()=>{
   if(id==='s-perkalian') calcProd();
 });
 </script>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('vektor','quiz-container');}</script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=4"></script>
+<script src="rf-i18n.js?v=5"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 13: Energi Terbarukan — Ruang Fisika</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -108,18 +108,18 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
 <script>RF.renderHeader()</script>
 
 <div class="tab-bar rf-tabs">
-  <button class="tab active" onclick="showTab('chain')">Rantai Konversi</button>
-  <button class="tab" onclick="showTab('solar')">Surya PV</button>
-  <button class="tab" onclick="showTab('thermal')">Surya Termal</button>
-  <button class="tab" onclick="showTab('wind')">Angin</button>
-  <button class="tab" onclick="showTab('hydro')">Air</button>
-  <button class="tab" onclick="showTab('geo')">Panas Bumi</button>
-  <button class="tab" onclick="showTab('bio')">Biomassa</button>
-  <button class="tab" onclick="showTab('storage')">Penyimpanan</button>
-  <button class="tab" onclick="showTab('costbenefit')">Analisis Biaya</button>
-  <button class="tab" onclick="showTab('compare')">Perbandingan</button>
-  <button class="tab" onclick="showTab('indonesia')">Indonesia</button>
-  <button class="tab" onclick="showTab('quiz');_initQuiz()">📝 Kuis</button>
+  <button type="button" class="tab active" onclick="showTab('chain',this)">Rantai Konversi</button>
+  <button type="button" class="tab" onclick="showTab('solar',this)">Surya PV</button>
+  <button type="button" class="tab" onclick="showTab('thermal',this)">Surya Termal</button>
+  <button type="button" class="tab" onclick="showTab('wind',this)">Angin</button>
+  <button type="button" class="tab" onclick="showTab('hydro',this)">Air</button>
+  <button type="button" class="tab" onclick="showTab('geo',this)">Panas Bumi</button>
+  <button type="button" class="tab" onclick="showTab('bio',this)">Biomassa</button>
+  <button type="button" class="tab" onclick="showTab('storage',this)">Penyimpanan</button>
+  <button type="button" class="tab" onclick="showTab('costbenefit',this)">Analisis Biaya</button>
+  <button type="button" class="tab" onclick="showTab('compare',this)">Perbandingan</button>
+  <button type="button" class="tab" onclick="showTab('indonesia',this)">Indonesia</button>
+  <button type="button" class="tab" onclick="showTab('quiz',this);_initQuiz()">📝 Kuis</button>
 </div>
 
 <!-- ===== RANTAI KONVERSI ===== -->
@@ -130,14 +130,14 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="sim-card">
     <div class="sim-card-title">Pilih Sumber Energi</div>
     <div class="pill-row">
-      <button class="pill" id="chain-btn-solar" onclick="setChain('solar')" style="cursor:pointer">Surya PV</button>
-      <button class="pill" id="chain-btn-thermal" onclick="setChain('thermal')" style="cursor:pointer">Surya Termal</button>
-      <button class="pill" id="chain-btn-wind" onclick="setChain('wind')" style="cursor:pointer">Angin</button>
-      <button class="pill" id="chain-btn-hydro" onclick="setChain('hydro')" style="cursor:pointer">Air (PLTA)</button>
-      <button class="pill" id="chain-btn-geo" onclick="setChain('geo')" style="cursor:pointer">Panas Bumi</button>
-      <button class="pill" id="chain-btn-bio" onclick="setChain('bio')" style="cursor:pointer">Biomassa</button>
+      <button type="button" class="pill" id="chain-btn-solar" onclick="setChain('solar')" style="cursor:pointer">Surya PV</button>
+      <button type="button" class="pill" id="chain-btn-thermal" onclick="setChain('thermal')" style="cursor:pointer">Surya Termal</button>
+      <button type="button" class="pill" id="chain-btn-wind" onclick="setChain('wind')" style="cursor:pointer">Angin</button>
+      <button type="button" class="pill" id="chain-btn-hydro" onclick="setChain('hydro')" style="cursor:pointer">Air (PLTA)</button>
+      <button type="button" class="pill" id="chain-btn-geo" onclick="setChain('geo')" style="cursor:pointer">Panas Bumi</button>
+      <button type="button" class="pill" id="chain-btn-bio" onclick="setChain('bio')" style="cursor:pointer">Biomassa</button>
     </div>
-    <canvas id="chain-canvas" class="sim-canvas" height="190"></canvas>
+    <canvas id="chain-canvas" role="img" aria-label="Diagram rantai konversi energi dari sumber sampai listrik" class="sim-canvas" height="190"></canvas>
     <div id="chain-desc" style="font-size:13px;color:var(--muted);margin-top:1rem;line-height:1.8"></div>
   </div>
 
@@ -145,19 +145,19 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
     <div class="sim-card-title">Persamaan Efisiensi Total</div>
     <div class="controls-grid">
       <div class="ctrl">
-        <div class="ctrl-label">η₁ Konversi tahap 1 (%) <span id="chain-e1-val">85</span></div>
+        <label class="ctrl-label" for="chain-e1">η₁ Konversi tahap 1 (%) <span id="chain-e1-val">85</span></label>
         <input type="range" id="chain-e1" min="10" max="100" step="1" value="85">
       </div>
       <div class="ctrl">
-        <div class="ctrl-label">η₂ Konversi tahap 2 (%) <span id="chain-e2-val">90</span></div>
+        <label class="ctrl-label" for="chain-e2">η₂ Konversi tahap 2 (%) <span id="chain-e2-val">90</span></label>
         <input type="range" id="chain-e2" min="10" max="100" step="1" value="90">
       </div>
       <div class="ctrl">
-        <div class="ctrl-label">η₃ Konversi tahap 3 (%) <span id="chain-e3-val">95</span></div>
+        <label class="ctrl-label" for="chain-e3">η₃ Konversi tahap 3 (%) <span id="chain-e3-val">95</span></label>
         <input type="range" id="chain-e3" min="10" max="100" step="1" value="95">
       </div>
       <div class="ctrl">
-        <div class="ctrl-label">Energi input (kJ) <span id="chain-ein-val">1000</span></div>
+        <label class="ctrl-label" for="chain-ein">Energi input (kJ) <span id="chain-ein-val">1000</span></label>
         <input type="range" id="chain-ein" min="100" max="5000" step="100" value="1000">
       </div>
     </div>
@@ -179,16 +179,16 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="page-title" style="color:var(--solar)">Panel Surya Fotovoltaik (PV)</div>
   <div class="page-desc">Panel surya PV mengubah energi foton cahaya matahari langsung menjadi energi listrik melalui efek fotovoltaik pada sel semikonduktor (silikon). Efisiensinya dipengaruhi sudut panel, intensitas cahaya, dan suhu.</div>
   <div class="pill-row">
-    <span class="pill">Efek Fotovoltaik</span><span class="pill">Sel Semikonduktor</span><span class="pill">Irradiance</span><span class="pill">Koefisien Suhu</span>
+    <span class="pill">Efek Fotovoltaik</span><span class="pill">Sel Semikonduktor</span><span class="pill">Iradiansi</span><span class="pill">Koefisien Suhu</span>
   </div>
   <div class="sim-card">
     <div class="sim-card-title">Simulator Panel Surya PV</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Luas panel (m²) <span id="solar-area-val">2.0</span></div><input type="range" class="solar" id="solar-area" min="0.5" max="20" step="0.5" value="2"></div>
-      <div class="ctrl"><div class="ctrl-label">Intensitas cahaya (W/m²) <span id="solar-irr-val">800</span></div><input type="range" class="solar" id="solar-irr" min="100" max="1200" step="50" value="800"></div>
-      <div class="ctrl"><div class="ctrl-label">Sudut panel (°) <span id="solar-angle-val">35</span></div><input type="range" class="solar" id="solar-angle" min="0" max="90" step="1" value="35"></div>
-      <div class="ctrl"><div class="ctrl-label">Suhu panel (°C) <span id="solar-temp-val">25</span></div><input type="range" class="solar" id="solar-temp" min="10" max="80" step="1" value="25"></div>
-      <div class="ctrl"><div class="ctrl-label">Efisiensi dasar (%) <span id="solar-eff-val">20</span></div><input type="range" class="solar" id="solar-eff" min="5" max="30" step="1" value="20"></div>
+      <div class="ctrl"><label class="ctrl-label" for="solar-area">Luas panel (m²) <span id="solar-area-val">2.0</span></label><input type="range" class="solar" id="solar-area" min="0.5" max="20" step="0.5" value="2"></div>
+      <div class="ctrl"><label class="ctrl-label" for="solar-irr">Intensitas cahaya (W/m²) <span id="solar-irr-val">800</span></label><input type="range" class="solar" id="solar-irr" min="100" max="1200" step="50" value="800"></div>
+      <div class="ctrl"><label class="ctrl-label" for="solar-angle">Sudut datang cahaya θ (°) <span id="solar-angle-val">35</span></label><input type="range" class="solar" id="solar-angle" min="0" max="90" step="1" value="35"></div>
+      <div class="ctrl"><label class="ctrl-label" for="solar-temp">Suhu panel (°C) <span id="solar-temp-val">25</span></label><input type="range" class="solar" id="solar-temp" min="10" max="80" step="1" value="25"></div>
+      <div class="ctrl"><label class="ctrl-label" for="solar-eff">Efisiensi dasar (%) <span id="solar-eff-val">20</span></label><input type="range" class="solar" id="solar-eff" min="5" max="30" step="1" value="20"></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val solar-c" id="solar-power">—</div><div class="stat-label">Daya keluar (W)</div></div>
@@ -200,16 +200,16 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
       <div class="energy-bar-label"><span>Efisiensi konversi</span><span id="solar-bar-pct">—</span></div>
       <div class="energy-bar-bg"><div class="energy-bar-fill" id="solar-bar" style="background:var(--solar);width:0%"></div></div>
     </div>
-    <canvas class="sim-canvas" id="solar-canvas" height="190"></canvas>
+    <canvas class="sim-canvas" id="solar-canvas" role="img" aria-label="Gambar panel surya, sinar matahari, garis normal, dan sudut datang" height="190"></canvas>
     <div class="formula">
       <strong>P_keluar = A × I × cos(θ) × η_aktual</strong><br>
       η_aktual = η_dasar × [1 − 0.005 × (T − 25)] &nbsp;(koefisien suhu: −0,5%/°C)<br>
-      I = intensitas cahaya · θ = sudut panel · T = suhu panel (°C)
+      I = intensitas cahaya · θ = sudut antara sinar matahari dan garis normal panel (θ = 0° saat panel menghadap tegak lurus ke Matahari) · T = suhu panel (°C)
     </div>
   </div>
   <div class="sim-card">
-    <div class="sim-card-title">Grafik Daya vs Sudut Panel</div>
-    <div style="position:relative;height:160px"><canvas id="solar-angle-chart"></canvas></div>
+    <div class="sim-card-title">Grafik Daya vs Sudut Datang (A = 2 m², I = 800 W/m², η = 20%)</div>
+    <div style="position:relative;height:160px"><canvas id="solar-angle-chart" role="img" aria-label="Grafik daya panel surya terhadap sudut datang cahaya"></canvas></div>
   </div>
 </div>
 
@@ -223,12 +223,12 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="sim-card">
     <div class="sim-card-title">Simulator Pemanas Air Surya (Kolektor Pelat Datar)</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Luas kolektor (m²) <span id="th-area-val">3.0</span></div><input type="range" class="thermal" id="th-area" min="0.5" max="20" step="0.5" value="3"></div>
-      <div class="ctrl"><div class="ctrl-label">Intensitas surya (W/m²) <span id="th-irr-val">700</span></div><input type="range" class="thermal" id="th-irr" min="100" max="1200" step="50" value="700"></div>
-      <div class="ctrl"><div class="ctrl-label">Efisiensi kolektor (%) <span id="th-eff-val">65</span></div><input type="range" class="thermal" id="th-eff" min="20" max="90" step="1" value="65"></div>
-      <div class="ctrl"><div class="ctrl-label">Suhu air masuk (°C) <span id="th-tin-val">25</span></div><input type="range" class="thermal" id="th-tin" min="10" max="60" step="1" value="25"></div>
-      <div class="ctrl"><div class="ctrl-label">Volume air (liter) <span id="th-vol-val">100</span></div><input type="range" class="thermal" id="th-vol" min="10" max="500" step="10" value="100"></div>
-      <div class="ctrl"><div class="ctrl-label">Durasi pemanasan (jam) <span id="th-dur-val">4</span></div><input type="range" class="thermal" id="th-dur" min="1" max="10" step="0.5" value="4"></div>
+      <div class="ctrl"><label class="ctrl-label" for="th-area">Luas kolektor (m²) <span id="th-area-val">3.0</span></label><input type="range" class="thermal" id="th-area" min="0.5" max="20" step="0.5" value="3"></div>
+      <div class="ctrl"><label class="ctrl-label" for="th-irr">Intensitas surya (W/m²) <span id="th-irr-val">700</span></label><input type="range" class="thermal" id="th-irr" min="100" max="1200" step="50" value="700"></div>
+      <div class="ctrl"><label class="ctrl-label" for="th-eff">Efisiensi kolektor (%) <span id="th-eff-val">65</span></label><input type="range" class="thermal" id="th-eff" min="20" max="90" step="1" value="65"></div>
+      <div class="ctrl"><label class="ctrl-label" for="th-tin">Suhu air masuk (°C) <span id="th-tin-val">25</span></label><input type="range" class="thermal" id="th-tin" min="10" max="60" step="1" value="25"></div>
+      <div class="ctrl"><label class="ctrl-label" for="th-vol">Volume air (liter) <span id="th-vol-val">100</span></label><input type="range" class="thermal" id="th-vol" min="10" max="500" step="10" value="100"></div>
+      <div class="ctrl"><label class="ctrl-label" for="th-dur">Durasi pemanasan (jam) <span id="th-dur-val">4</span></label><input type="range" class="thermal" id="th-dur" min="1" max="10" step="0.5" value="4"></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val thermal-c" id="th-power">—</div><div class="stat-label">Daya serap (W)</div></div>
@@ -236,7 +236,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
       <div class="stat"><div class="stat-val thermal-c" id="th-tout">—</div><div class="stat-label">Suhu akhir air (°C)</div></div>
       <div class="stat"><div class="stat-val thermal-c" id="th-saving">—</div><div class="stat-label">Penghematan (kWh)</div></div>
     </div>
-    <canvas class="sim-canvas" id="thermal-canvas" height="150"></canvas>
+    <canvas class="sim-canvas" id="thermal-canvas" role="img" aria-label="Gambar kolektor surya termal dan tangki air panas" height="150"></canvas>
     <div class="formula">
       <strong>Q = P_serap × t</strong> &nbsp;·&nbsp; <strong>P_serap = A × I × η</strong><br>
       <strong>ΔT = Q / (m × c_air)</strong> &nbsp;·&nbsp; c_air = 4.186 kJ/kg·°C · m = massa air (kg)<br>
@@ -245,7 +245,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   </div>
   <div class="sim-card">
     <div class="sim-card-title">Perbandingan PV vs Termal</div>
-    <table class="compare-table">
+    <div style="overflow-x:auto"><table class="compare-table">
       <thead><tr><th>Aspek</th><th style="color:var(--solar)">Surya PV</th><th style="color:var(--thermal)">Surya Termal</th></tr></thead>
       <tbody>
         <tr><td>Output</td><td>Listrik langsung</td><td>Panas (kalor)</td></tr>
@@ -255,7 +255,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
         <tr><td>Penyimpanan</td><td>Baterai (mahal)</td><td>Tangki air panas (murah)</td></tr>
         <tr><td>Cocok untuk Indonesia</td><td>Sangat cocok</td><td>Sangat cocok (pemanas air)</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 </div>
 
@@ -269,10 +269,10 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="sim-card">
     <div class="sim-card-title">Kalkulator Daya Turbin Angin</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Kecepatan angin (m/s) <span id="wind-speed-val">8</span></div><input type="range" class="wind" id="wind-speed" min="1" max="25" step="0.5" value="8"></div>
-      <div class="ctrl"><div class="ctrl-label">Panjang bilah (m) <span id="wind-blade-val">40</span></div><input type="range" class="wind" id="wind-blade" min="5" max="100" step="5" value="40"></div>
-      <div class="ctrl"><div class="ctrl-label">Koefisien daya Cp <span id="wind-cp-val">0.40</span></div><input type="range" class="wind" id="wind-cp" min="0.10" max="0.59" step="0.01" value="0.40"></div>
-      <div class="ctrl"><div class="ctrl-label">Densitas udara (kg/m³) <span id="wind-rho-val">1.225</span></div><input type="range" class="wind" id="wind-rho" min="0.9" max="1.3" step="0.005" value="1.225"></div>
+      <div class="ctrl"><label class="ctrl-label" for="wind-speed">Kecepatan angin (m/s) <span id="wind-speed-val">8</span></label><input type="range" class="wind" id="wind-speed" min="1" max="25" step="0.5" value="8"></div>
+      <div class="ctrl"><label class="ctrl-label" for="wind-blade">Panjang bilah (m) <span id="wind-blade-val">40</span></label><input type="range" class="wind" id="wind-blade" min="5" max="100" step="5" value="40"></div>
+      <div class="ctrl"><label class="ctrl-label" for="wind-cp">Koefisien daya Cp <span id="wind-cp-val">0.40</span></label><input type="range" class="wind" id="wind-cp" min="0.10" max="0.59" step="0.01" value="0.40"></div>
+      <div class="ctrl"><label class="ctrl-label" for="wind-rho">Densitas udara (kg/m³) <span id="wind-rho-val">1.225</span></label><input type="range" class="wind" id="wind-rho" min="0.9" max="1.3" step="0.005" value="1.225"></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val wind-c" id="wind-power">—</div><div class="stat-label">Daya keluar (kW)</div></div>
@@ -280,7 +280,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
       <div class="stat"><div class="stat-val wind-c" id="wind-eff">—</div><div class="stat-label">Efisiensi Cp (%)</div></div>
       <div class="stat"><div class="stat-val wind-c" id="wind-daily">—</div><div class="stat-label">Energi/hari (MWh)</div></div>
     </div>
-    <canvas class="sim-canvas" id="wind-canvas" height="150"></canvas>
+    <canvas class="sim-canvas" id="wind-canvas" role="img" aria-label="Animasi turbin angin" height="150"></canvas>
     <div class="formula">
       <strong>P_angin = ½ × ρ × A × v³</strong> &nbsp;·&nbsp; A = π × r²<br>
       <strong>P_turbin = Cp × P_angin</strong><br>
@@ -289,7 +289,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   </div>
   <div class="sim-card">
     <div class="sim-card-title">Grafik Daya vs Kecepatan Angin</div>
-    <canvas id="wind-chart" height="160"></canvas>
+    <canvas id="wind-chart" role="img" aria-label="Grafik daya turbin terhadap kecepatan angin" height="160"></canvas>
   </div>
 </div>
 
@@ -303,17 +303,17 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="sim-card">
     <div class="sim-card-title">Simulator PLTA</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Ketinggian efektif H (m) <span id="hydro-h-val">80</span></div><input type="range" class="hydro" id="hydro-h" min="5" max="500" step="5" value="80"></div>
-      <div class="ctrl"><div class="ctrl-label">Debit air Q (m³/s) <span id="hydro-q-val">15</span></div><input type="range" class="hydro" id="hydro-q" min="1" max="200" step="1" value="15"></div>
-      <div class="ctrl"><div class="ctrl-label">Efisiensi turbin η (%) <span id="hydro-eff-val">88</span></div><input type="range" class="hydro" id="hydro-eff" min="50" max="95" step="1" value="88"></div>
+      <div class="ctrl"><label class="ctrl-label" for="hydro-h">Ketinggian efektif H (m) <span id="hydro-h-val">80</span></label><input type="range" class="hydro" id="hydro-h" min="5" max="500" step="5" value="80"></div>
+      <div class="ctrl"><label class="ctrl-label" for="hydro-q">Debit air Q (m³/s) <span id="hydro-q-val">15</span></label><input type="range" class="hydro" id="hydro-q" min="1" max="200" step="1" value="15"></div>
+      <div class="ctrl"><label class="ctrl-label" for="hydro-eff">Efisiensi turbin η (%) <span id="hydro-eff-val">88</span></label><input type="range" class="hydro" id="hydro-eff" min="50" max="95" step="1" value="88"></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val hydro-c" id="hydro-power">—</div><div class="stat-label">Daya keluar (MW)</div></div>
       <div class="stat"><div class="stat-val hydro-c" id="hydro-pmax">—</div><div class="stat-label">Daya teoritis (MW)</div></div>
       <div class="stat"><div class="stat-val hydro-c" id="hydro-daily">—</div><div class="stat-label">Energi harian (GWh)</div></div>
-      <div class="stat"><div class="stat-val hydro-c" id="hydro-homes">—</div><div class="stat-label">Rumah terlayani</div></div>
+      <div class="stat"><div class="stat-val hydro-c" id="hydro-homes">—</div><div class="stat-label">Rumah terlayani (≈900 W/rumah)</div></div>
     </div>
-    <canvas class="sim-canvas" id="hydro-canvas" height="160"></canvas>
+    <canvas class="sim-canvas" id="hydro-canvas" role="img" aria-label="Gambar bendungan, pipa pesat, dan turbin PLTA" height="160"></canvas>
     <div class="formula">
       <strong>P_teoritis = ρ × g × Q × H</strong> &nbsp;(ρ_air = 1000 kg/m³, g = 9,8 m/s²)<br>
       <strong>P_keluar = η × P_teoritis</strong>
@@ -331,10 +331,10 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="sim-card">
     <div class="sim-card-title">Kalkulator Pembangkit Geothermal</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Suhu reservoir (°C) <span id="geo-temp-val">250</span></div><input type="range" class="geo" id="geo-temp" min="100" max="400" step="10" value="250"></div>
-      <div class="ctrl"><div class="ctrl-label">Laju alir fluida (kg/s) <span id="geo-flow-val">100</span></div><input type="range" class="geo" id="geo-flow" min="10" max="500" step="10" value="100"></div>
-      <div class="ctrl"><div class="ctrl-label">Suhu buang (°C) <span id="geo-tout-val">45</span></div><input type="range" class="geo" id="geo-tout" min="20" max="120" step="5" value="45"></div>
-      <div class="ctrl"><div class="ctrl-label">Efisiensi sistem (%) <span id="geo-eff-val">15</span></div><input type="range" class="geo" id="geo-eff" min="5" max="30" step="1" value="15"></div>
+      <div class="ctrl"><label class="ctrl-label" for="geo-temp">Suhu reservoir (°C) <span id="geo-temp-val">250</span></label><input type="range" class="geo" id="geo-temp" min="100" max="400" step="10" value="250"></div>
+      <div class="ctrl"><label class="ctrl-label" for="geo-flow">Laju alir fluida (kg/s) <span id="geo-flow-val">100</span></label><input type="range" class="geo" id="geo-flow" min="10" max="500" step="10" value="100"></div>
+      <div class="ctrl"><label class="ctrl-label" for="geo-tout">Suhu buang (°C) <span id="geo-tout-val">45</span></label><input type="range" class="geo" id="geo-tout" min="20" max="120" step="5" value="45"></div>
+      <div class="ctrl"><label class="ctrl-label" for="geo-eff">Efisiensi sistem (%) <span id="geo-eff-val">15</span></label><input type="range" class="geo" id="geo-eff" min="5" max="30" step="1" value="15"></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val geo-c" id="geo-power">—</div><div class="stat-label">Daya listrik (MW)</div></div>
@@ -342,6 +342,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
       <div class="stat"><div class="stat-val geo-c" id="geo-annual">—</div><div class="stat-label">Energi tahunan (GWh)</div></div>
       <div class="stat"><div class="stat-val geo-c" id="geo-co2">—</div><div class="stat-label">CO₂ dicegah (ton/thn)</div></div>
     </div>
+    <div class="formula" id="geo-warn" style="display:none;border-left-color:var(--geo);color:var(--geo)"></div>
     <div class="formula">
       <strong>η_Carnot = 1 − T_buang/T_reservoir</strong> (suhu dalam Kelvin)<br>
       <strong>Q_tersedia = ṁ × c_p × ΔT</strong> &nbsp;(c_p air ≈ 4,18 kJ/kg·K)<br>
@@ -360,9 +361,9 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="sim-card">
     <div class="sim-card-title">Kalkulator Energi Biomassa</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Massa biomassa (ton/hari) <span id="bio-mass-val">50</span></div><input type="range" class="bio" id="bio-mass" min="1" max="500" step="1" value="50"></div>
-      <div class="ctrl"><div class="ctrl-label">Nilai kalor (MJ/kg) <span id="bio-hv-val">15.0</span></div><input type="range" class="bio" id="bio-hv" min="5" max="30" step="0.5" value="15"></div>
-      <div class="ctrl"><div class="ctrl-label">Efisiensi konversi (%) <span id="bio-eff-val">30</span></div><input type="range" class="bio" id="bio-eff" min="10" max="60" step="1" value="30"></div>
+      <div class="ctrl"><label class="ctrl-label" for="bio-mass">Massa biomassa (ton/hari) <span id="bio-mass-val">50</span></label><input type="range" class="bio" id="bio-mass" min="1" max="500" step="1" value="50"></div>
+      <div class="ctrl"><label class="ctrl-label" for="bio-hv">Nilai kalor (MJ/kg) <span id="bio-hv-val">15.0</span></label><input type="range" class="bio" id="bio-hv" min="5" max="30" step="0.5" value="15"></div>
+      <div class="ctrl"><label class="ctrl-label" for="bio-eff">Efisiensi konversi (%) <span id="bio-eff-val">30</span></label><input type="range" class="bio" id="bio-eff" min="10" max="60" step="1" value="30"></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val bio-c" id="bio-energy">—</div><div class="stat-label">Energi input (GJ/hari)</div></div>
@@ -385,12 +386,12 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="sim-card">
     <div class="sim-card-title">Simulator Intermittency — Produksi vs Konsumsi (24 Jam)</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Kapasitas panel surya (kW) <span id="st-solar-val">50</span></div><input type="range" id="st-solar" min="0" max="200" step="5" value="50"></div>
-      <div class="ctrl"><div class="ctrl-label">Kapasitas turbin angin (kW) <span id="st-wind-val">30</span></div><input type="range" id="st-wind" min="0" max="200" step="5" value="30"></div>
-      <div class="ctrl"><div class="ctrl-label">Konsumsi rata-rata (kW) <span id="st-load-val">40</span></div><input type="range" id="st-load" min="10" max="200" step="5" value="40"></div>
-      <div class="ctrl"><div class="ctrl-label">Kapasitas baterai (kWh) <span id="st-bat-val">100</span></div><input type="range" id="st-bat" min="0" max="500" step="10" value="100"></div>
+      <div class="ctrl"><label class="ctrl-label" for="st-solar">Kapasitas panel surya (kW) <span id="st-solar-val">50</span></label><input type="range" id="st-solar" min="0" max="200" step="5" value="50"></div>
+      <div class="ctrl"><label class="ctrl-label" for="st-wind">Kapasitas turbin angin (kW) <span id="st-wind-val">30</span></label><input type="range" id="st-wind" min="0" max="200" step="5" value="30"></div>
+      <div class="ctrl"><label class="ctrl-label" for="st-load">Konsumsi rata-rata (kW) <span id="st-load-val">40</span></label><input type="range" id="st-load" min="10" max="200" step="5" value="40"></div>
+      <div class="ctrl"><label class="ctrl-label" for="st-bat">Kapasitas baterai (kWh) <span id="st-bat-val">100</span></label><input type="range" id="st-bat" min="0" max="500" step="10" value="100"></div>
     </div>
-    <div style="position:relative;height:180px;margin-top:1rem"><canvas id="storage-chart"></canvas></div>
+    <div style="position:relative;height:180px;margin-top:1rem"><canvas id="storage-chart" role="img" aria-label="Grafik produksi, konsumsi, dan isi baterai selama 24 jam"></canvas></div>
     <div class="stats-row" style="margin-top:1rem">
       <div class="stat"><div class="stat-val accent-c" id="st-surplus">—</div><div class="stat-label">Surplus total (kWh)</div></div>
       <div class="stat"><div class="stat-val" style="color:var(--geo)" id="st-deficit">—</div><div class="stat-label">Defisit total (kWh)</div></div>
@@ -406,16 +407,16 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
 
   <div class="sim-card">
     <div class="sim-card-title">Perbandingan Teknologi Penyimpanan Energi</div>
-    <table class="compare-table">
+    <div style="overflow-x:auto"><table class="compare-table">
       <thead><tr><th>Teknologi</th><th>Kapasitas</th><th>Efisiensi</th><th>Durasi</th><th>Biaya</th><th>Contoh</th></tr></thead>
       <tbody>
         <tr><td style="color:#60a5fa;font-weight:600">Baterai Lithium-ion</td><td>kWh–MWh</td><td>90–95%</td><td>Jam</td><td>Mahal</td><td>Tesla Powerwall</td></tr>
         <tr><td style="color:#34d399;font-weight:600">PLTA Pompa (Pumped Hydro)</td><td>GWh</td><td>70–85%</td><td>Jam–Hari</td><td>Sedang</td><td>PLTA Upper Cisokan (dalam pembangunan)</td></tr>
         <tr><td style="color:#f59e0b;font-weight:600">Tangki Air Panas (Termal)</td><td>kWh–MWh</td><td>80–90%</td><td>Jam</td><td>Murah</td><td>Pemanas air surya</td></tr>
-        <tr><td style="color:#a78bfa;font-weight:600">Hidrogen (Fuel Cell)</td><td>MWh–TWh</td><td>40–60%</td><td>Hari–Musiman</td><td>Sangat mahal</td><td>Masih berkembang</td></tr>
-        <tr><td style="color:#fb923c;font-weight:600">Compressed Air (CAES)</td><td>GWh</td><td>60–70%</td><td>Jam–Hari</td><td>Sedang</td><td>McIntosh, Alabama</td></tr>
+        <tr><td style="color:#a78bfa;font-weight:600">Hidrogen (Fuel Cell)</td><td>MWh–TWh</td><td>30–45%</td><td>Hari–Musiman</td><td>Sangat mahal</td><td>Masih berkembang</td></tr>
+        <tr><td style="color:#fb923c;font-weight:600">Udara Tekan (CAES)</td><td>GWh</td><td>40–70%</td><td>Jam–Hari</td><td>Sedang</td><td>McIntosh, Alabama</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 </div>
 
@@ -429,45 +430,46 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
     <div class="cb-section">
       <h4>Parameter Sistem</h4>
       <div class="controls-grid">
-        <div class="ctrl"><div class="ctrl-label">Kapasitas sistem (kW) <span id="cb-cap-val">10</span></div><input type="range" id="cb-cap" min="1" max="100" step="1" value="10"></div>
-        <div class="ctrl"><div class="ctrl-label">Produksi harian (kWh/kW) <span id="cb-gen-val">4.5</span></div><input type="range" id="cb-gen" min="2" max="7" step="0.1" value="4.5"></div>
-        <div class="ctrl"><div class="ctrl-label">Umur sistem (tahun) <span id="cb-life-val">25</span></div><input type="range" id="cb-life" min="5" max="30" step="1" value="25"></div>
+        <div class="ctrl"><label class="ctrl-label" for="cb-cap">Kapasitas sistem (kW) <span id="cb-cap-val">10</span></label><input type="range" id="cb-cap" min="1" max="100" step="1" value="10"></div>
+        <div class="ctrl"><label class="ctrl-label" for="cb-gen">Produksi harian (kWh/kW) <span id="cb-gen-val">4.5</span></label><input type="range" id="cb-gen" min="2" max="7" step="0.1" value="4.5"></div>
+        <div class="ctrl"><label class="ctrl-label" for="cb-life">Umur sistem (tahun) <span id="cb-life-val">25</span></label><input type="range" id="cb-life" min="5" max="30" step="1" value="25"></div>
       </div>
     </div>
     <div class="cb-section">
       <h4>Biaya Energi Terbarukan</h4>
       <div class="controls-grid">
-        <div class="ctrl"><div class="ctrl-label">Biaya instalasi (Rp juta/kW) <span id="cb-capex-val">15</span></div><input type="range" id="cb-capex" min="5" max="40" step="1" value="15"></div>
-        <div class="ctrl"><div class="ctrl-label">Biaya O&M tahunan (Rp juta) <span id="cb-om-val">2</span></div><input type="range" id="cb-om" min="0" max="20" step="0.5" value="2"></div>
+        <div class="ctrl"><label class="ctrl-label" for="cb-capex">Biaya instalasi (Rp juta/kW) <span id="cb-capex-val">15</span></label><input type="range" id="cb-capex" min="5" max="40" step="1" value="15"></div>
+        <div class="ctrl"><label class="ctrl-label" for="cb-om">Biaya O&M tahunan (Rp juta) <span id="cb-om-val">2</span></label><input type="range" id="cb-om" min="0" max="20" step="0.5" value="2"></div>
       </div>
     </div>
     <div class="cb-section">
       <h4>Biaya Konvensional (Pembanding)</h4>
       <div class="controls-grid">
-        <div class="ctrl"><div class="ctrl-label">Tarif listrik (Rp/kWh) <span id="cb-tariff-val">1500</span></div><input type="range" id="cb-tariff" min="500" max="5000" step="100" value="1500"></div>
-        <div class="ctrl"><div class="ctrl-label">Kenaikan tarif per tahun (%) <span id="cb-escalate-val">5</span></div><input type="range" id="cb-escalate" min="0" max="15" step="0.5" value="5"></div>
+        <div class="ctrl"><label class="ctrl-label" for="cb-tariff">Tarif listrik (Rp/kWh) <span id="cb-tariff-val">1500</span></label><input type="range" id="cb-tariff" min="500" max="5000" step="100" value="1500"></div>
+        <div class="ctrl"><label class="ctrl-label" for="cb-escalate">Kenaikan tarif per tahun (%) <span id="cb-escalate-val">5</span></label><input type="range" id="cb-escalate" min="0" max="15" step="0.5" value="5"></div>
       </div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val solar-c" id="cb-investasi">—</div><div class="stat-label">Total investasi (Rp juta)</div></div>
       <div class="stat"><div class="stat-val accent-c" id="cb-penghematan">—</div><div class="stat-label">Penghematan total (Rp juta)</div></div>
-      <div class="stat"><div class="stat-val accent-c" id="cb-roi">—</div><div class="stat-label">ROI bersih (Rp juta)</div></div>
+      <div class="stat"><div class="stat-val accent-c" id="cb-roi">—</div><div class="stat-label">Manfaat bersih (Rp juta)</div></div>
       <div class="stat"><div class="stat-val accent-c" id="cb-payback">—</div><div class="stat-label">Payback period (tahun)</div></div>
       <div class="stat"><div class="stat-val accent-c" id="cb-lcoe">—</div><div class="stat-label">LCOE (Rp/kWh)</div></div>
       <div class="stat"><div class="stat-val" style="color:var(--hydro)" id="cb-co2total">—</div><div class="stat-label">CO₂ dicegah (ton)</div></div>
     </div>
-    <div style="position:relative;height:180px;margin-top:1rem"><canvas id="cb-chart"></canvas></div>
+    <div style="position:relative;height:180px;margin-top:1rem"><canvas id="cb-chart" role="img" aria-label="Grafik kumulatif penghematan dan biaya per tahun"></canvas></div>
     <div class="formula">
       <strong>LCOE = (Investasi + Total O&M) / Total Energi Diproduksi</strong><br>
       <strong>Penghematan = Σ (Energi × Tarif_tahun_ke-t)</strong> dengan eskalasi tarif tiap tahun<br>
-      <strong>Payback = Investasi / Penghematan rata-rata per tahun</strong><br>
-      LCOE = Levelized Cost of Energy (biaya rata-rata per kWh selama umur sistem)
+      <strong>Payback = tahun pertama saat kumulatif penghematan ≥ kumulatif biaya (investasi + O&M)</strong><br>
+      <strong>Manfaat bersih = Penghematan total − Investasi − Total O&M</strong><br>
+      LCOE = Levelized Cost of Energy (biaya rata-rata per kWh selama umur sistem; versi sederhana tanpa diskonto)
     </div>
   </div>
 
   <div class="sim-card">
     <div class="sim-card-title">Tantangan Pengembangan Energi Terbarukan</div>
-    <table class="compare-table">
+    <div style="overflow-x:auto"><table class="compare-table">
       <thead><tr><th>Tantangan</th><th>Penjelasan</th><th>Solusi yang Dikembangkan</th></tr></thead>
       <tbody>
         <tr><td style="color:var(--geo);font-weight:600">Biaya Awal Tinggi</td><td>Investasi instalasi besar meski O&M rendah</td><td>Subsidi, green bond, skema ESCO</td></tr>
@@ -476,7 +478,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
         <tr><td style="color:var(--bio);font-weight:600">Infrastruktur Grid</td><td>Jaringan listrik belum siap untuk EBT skala besar</td><td>Smart grid, interkoneksi antarpulau</td></tr>
         <tr><td style="color:var(--thermal);font-weight:600">Keterbatasan Lahan</td><td>Panel surya & turbin angin butuh lahan luas</td><td>PLTS atap, floating solar, offshore wind</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 </div>
 
@@ -486,30 +488,31 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
   <div class="page-desc">Bandingkan karakteristik efisiensi, keandalan, biaya, dan dampak lingkungan dari semua jenis energi terbarukan.</div>
   <div class="sim-card">
     <div class="sim-card-title">Grafik Perbandingan Efisiensi & Kapasitas Faktor</div>
-    <div style="position:relative;height:180px"><canvas id="compare-chart"></canvas></div>
+    <div style="position:relative;height:180px"><canvas id="compare-chart" role="img" aria-label="Grafik perbandingan efisiensi dan faktor kapasitas"></canvas></div>
   </div>
   <div class="sim-card">
     <div class="sim-card-title">Tabel Karakteristik Lengkap</div>
-    <table class="compare-table">
+    <div style="overflow-x:auto"><table class="compare-table">
       <thead><tr><th>Sumber</th><th>Efisiensi</th><th>Kapasitas Faktor</th><th>Keandalan</th><th>Emisi CO₂</th><th>Potensi Indonesia</th></tr></thead>
       <tbody>
-        <tr><td style="color:var(--solar);font-weight:600">Surya PV</td><td>15–22%</td><td>18–25%</td><td>Tergantung cuaca</td><td>~20 gCO₂/kWh</td><td>2.900 TWh/thn</td></tr>
-        <tr><td style="color:var(--thermal);font-weight:600">Surya Termal</td><td>50–70%</td><td>25–40%</td><td>Tergantung cuaca</td><td>~15 gCO₂/kWh</td><td>Sangat besar</td></tr>
-        <tr><td style="color:var(--wind);font-weight:600">Angin</td><td>35–45%</td><td>25–40%</td><td>Tergantung cuaca</td><td>~7 gCO₂/kWh</td><td>~60 GW</td></tr>
-        <tr><td style="color:var(--hydro);font-weight:600">Air (PLTA)</td><td>85–95%</td><td>40–60%</td><td>Sangat andal</td><td>~4 gCO₂/kWh</td><td>75 GW</td></tr>
+        <tr><td style="color:var(--solar);font-weight:600">Surya PV</td><td>15–22%</td><td>18–25%</td><td>Tergantung cuaca</td><td>~41–48 gCO₂/kWh</td><td>~208 GW (RUEN 2017)</td></tr>
+        <tr><td style="color:var(--thermal);font-weight:600">Surya Termal</td><td>50–70%</td><td>25–40%</td><td>Tergantung cuaca</td><td>~27 gCO₂/kWh (CSP)</td><td>Sangat besar</td></tr>
+        <tr><td style="color:var(--wind);font-weight:600">Angin</td><td>35–45%</td><td>25–40%</td><td>Tergantung cuaca</td><td>~11 gCO₂/kWh</td><td>~60 GW</td></tr>
+        <tr><td style="color:var(--hydro);font-weight:600">Air (PLTA)</td><td>85–95%</td><td>40–60%</td><td>Sangat andal</td><td>~24 gCO₂/kWh</td><td>75 GW</td></tr>
         <tr><td style="color:var(--geo);font-weight:600">Panas Bumi</td><td>10–23%</td><td>80–95%</td><td>Baseload andal</td><td>~38 gCO₂/kWh</td><td>~29 GW (#1 dunia)</td></tr>
         <tr><td style="color:var(--bio);font-weight:600">Biomassa</td><td>20–35%</td><td>70–90%</td><td>Andal (tersimpan)</td><td>~0 neto</td><td>32 GW</td></tr>
       </tbody>
-    </table>
+    </table></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">Emisi: median siklus hidup (pembuatan, pemasangan, operasi) menurut IPCC (2014). Biomassa mendekati nol neto hanya jika tanaman ditanam ulang. Potensi: RUEN 2017; kajian yang lebih baru menaksir potensi surya Indonesia jauh lebih besar.</div>
   </div>
   <div class="sim-card">
     <div class="sim-card-title">Kalkulator Bauran Energi</div>
     <div class="controls-grid">
-      <div class="ctrl"><div class="ctrl-label">Surya PV (%) <span id="mix-solar-val">20</span></div><input type="range" class="solar" id="mix-solar" min="0" max="100" step="5" value="20"></div>
-      <div class="ctrl"><div class="ctrl-label">Angin (%) <span id="mix-wind-val">15</span></div><input type="range" class="wind" id="mix-wind" min="0" max="100" step="5" value="15"></div>
-      <div class="ctrl"><div class="ctrl-label">Air PLTA (%) <span id="mix-hydro-val">30</span></div><input type="range" class="hydro" id="mix-hydro" min="0" max="100" step="5" value="30"></div>
-      <div class="ctrl"><div class="ctrl-label">Panas Bumi (%) <span id="mix-geo-val">20</span></div><input type="range" class="geo" id="mix-geo" min="0" max="100" step="5" value="20"></div>
-      <div class="ctrl"><div class="ctrl-label">Biomassa (%) <span id="mix-bio-val">15</span></div><input type="range" class="bio" id="mix-bio" min="0" max="100" step="5" value="15"></div>
+      <div class="ctrl"><label class="ctrl-label" for="mix-solar">Surya PV (%) <span id="mix-solar-val">20</span></label><input type="range" class="solar" id="mix-solar" min="0" max="100" step="5" value="20"></div>
+      <div class="ctrl"><label class="ctrl-label" for="mix-wind">Angin (%) <span id="mix-wind-val">15</span></label><input type="range" class="wind" id="mix-wind" min="0" max="100" step="5" value="15"></div>
+      <div class="ctrl"><label class="ctrl-label" for="mix-hydro">Air PLTA (%) <span id="mix-hydro-val">30</span></label><input type="range" class="hydro" id="mix-hydro" min="0" max="100" step="5" value="30"></div>
+      <div class="ctrl"><label class="ctrl-label" for="mix-geo">Panas Bumi (%) <span id="mix-geo-val">20</span></label><input type="range" class="geo" id="mix-geo" min="0" max="100" step="5" value="20"></div>
+      <div class="ctrl"><label class="ctrl-label" for="mix-bio">Biomassa (%) <span id="mix-bio-val">15</span></label><input type="range" class="bio" id="mix-bio" min="0" max="100" step="5" value="15"></div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val accent-c" id="mix-total">100%</div><div class="stat-label">Total bauran</div></div>
@@ -517,28 +520,28 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
       <div class="stat"><div class="stat-val accent-c" id="mix-co2">—</div><div class="stat-label">Emisi rata-rata (gCO₂/kWh)</div></div>
       <div class="stat"><div class="stat-val accent-c" id="mix-status">—</div><div class="stat-label">Status</div></div>
     </div>
-    <div style="position:relative;height:160px;margin-top:1rem"><canvas id="mix-chart"></canvas></div>
+    <div style="position:relative;height:160px;margin-top:1rem"><canvas id="mix-chart" role="img" aria-label="Diagram lingkaran bauran energi"></canvas></div>
   </div>
 </div>
 
 <!-- ===== INDONESIA ===== -->
 <div class="page" id="page-indonesia">
   <div class="page-title">Potensi Energi Terbarukan Indonesia</div>
-  <div class="page-desc">Indonesia memiliki potensi energi terbarukan terbesar di Asia Tenggara — ~442 GW total potensi teknis. Target bauran EBT untuk 2025 adalah 23%, tetapi pada 2024 porsinya baru sekitar 14–15%.</div>
+  <div class="page-desc">Indonesia memiliki potensi energi terbarukan terbesar di Asia Tenggara — ~442 GW total potensi teknis (RUEN 2017). Target bauran EBT untuk 2025 adalah 23%, tetapi pada 2024 porsinya baru sekitar 14–15%.</div>
   <div class="sim-card">
     <div class="sim-card-title">Potensi Per Wilayah</div>
     <div class="region-grid">
       <div class="region-card"><div class="region-name">Sumatera</div><div class="region-tags"><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(167,139,250,0.15);color:var(--bio)">Biomassa</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Sarulla & Bukit Daun (geothermal). Biomassa kelapa sawit & karet terbesar.</p></div>
       <div class="region-card"><div class="region-name">Jawa</div><div class="region-tags"><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(167,139,250,0.15);color:var(--bio)">Biomassa</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Kamojang & Darajat (geothermal). Biogas dari limbah gula & singkong.</p></div>
-      <div class="region-card"><div class="region-name">Kalimantan</div><div class="region-tags"><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span><span class="rtag" style="background:rgba(167,139,250,0.15);color:var(--bio)">Biomassa</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Sungai Mahakam & Kapuas → PLTA besar. Hutan tropis = potensi biomassa.</p></div>
-      <div class="region-card"><div class="region-name">Sulawesi</div><div class="region-tags"><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Lahendong (geothermal). PLTA Poso & Bakaru dari Sungai Larona. PLTB Sidrap 75 MW & Jeneponto di Sulawesi Selatan.</p></div>
+      <div class="region-card"><div class="region-name">Kalimantan</div><div class="region-tags"><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span><span class="rtag" style="background:rgba(167,139,250,0.15);color:var(--bio)">Biomassa</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Sungai Kayan & Mentarang (Kalimantan Utara) → proyek PLTA besar. Hutan tropis = potensi biomassa.</p></div>
+      <div class="region-card"><div class="region-name">Sulawesi</div><div class="region-tags"><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Lahendong (geothermal). PLTA Poso (Sungai Poso), PLTA Bakaru (Sungai Mamasa), dan PLTA Larona (Sungai Larona). PLTB Sidrap 75 MW & Jeneponto di Sulawesi Selatan.</p></div>
       <div class="region-card"><div class="region-name">NTT & NTB</div><div class="region-tags"><span class="rtag" style="background:rgba(56,189,248,0.15);color:var(--wind)">Angin</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Potensi angin dan surya tinggi.</p></div>
       <div class="region-card"><div class="region-name">Papua</div><div class="region-tags"><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Potensi PLTA terbesar — Sungai Mamberamo ≈ 24 GW teoritis.</p></div>
     </div>
   </div>
   <div class="sim-card">
-    <div class="sim-card-title">Potensi vs Kapasitas Terpasang (GW) — Skala Logaritmik</div>
-    <div style="position:relative;height:180px"><canvas id="indonesia-chart"></canvas></div>
+    <div class="sim-card-title">Potensi (RUEN 2017) vs Kapasitas Terpasang (GW) — Skala Logaritmik</div>
+    <div style="position:relative;height:180px"><canvas id="indonesia-chart" role="img" aria-label="Grafik potensi dan kapasitas terpasang energi terbarukan Indonesia"></canvas></div>
   </div>
   <div class="sim-card">
     <div class="sim-card-title">Fakta Kunci Indonesia</div>
@@ -556,12 +559,22 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
 function g(id){return parseFloat(document.getElementById(id).value)}
 function s(id,v){const el=document.getElementById(id);if(el)el.textContent=v}
 
-function showTab(name){
+function showTab(name,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
-  event.target.classList.add('active');
+  (el||(window.event&&window.event.target)).classList.add('active');
   if(name==='compare'&&!mixChartInstance) buildMixChart();
+  // canvases drawn while their tab was hidden had no width yet: redraw them now
+  requestAnimationFrame(redrawVisible);
+}
+function pageActive(name){const p=document.getElementById('page-'+name);return !!p&&p.classList.contains('active');}
+function redrawVisible(){
+  if(pageActive('chain'))drawChain(chainType,chainShown);
+  if(pageActive('solar'))solarCalc();
+  if(pageActive('thermal'))thermalCalc();
+  if(pageActive('hydro'))hydroCalc();
+  if(pageActive('wind')&&!windRAF)windAnimLoop();
 }
 
 // ===== CHAIN =====
@@ -574,28 +587,35 @@ const CHAINS={
   bio:{color:'#a78bfa',steps:[{icon:'🌿',label:'Biomassa\n(Bahan organik)',sub:'Sumber'},{icon:'🔥',label:'Pembakaran\n(Kalor)',sub:'Konversi 1'},{icon:'💨',label:'Uap Panas\n(Steam boiler)',sub:'Medium'},{icon:'⚙️',label:'Turbin Uap\n(Rotasi)',sub:'Konversi 2'},{icon:'⚡',label:'Generator\n(→ Listrik)',sub:'Output akhir'}],desc:'Biomassa dibakar untuk menghasilkan panas yang mengubah air menjadi uap. Uap bertekanan memutar turbin dan generator. Dianggap karbon-netral karena CO₂ yang dilepas saat pembakaran akan diserap kembali oleh tanaman baru.'},
 };
 
-let chainAnimFrame=null, chainStep=0;
+let chainTimer=null, chainType='solar', chainShown=0;
 function setChain(type){
   const ch=CHAINS[type];
-  document.querySelectorAll('[id^=chain-btn-]').forEach(b=>b.style.borderColor='');
-  document.getElementById('chain-btn-'+type).style.borderColor=ch.color;
+  document.querySelectorAll('[id^=chain-btn-]').forEach(b=>{b.style.borderColor='';b.setAttribute('aria-pressed','false');});
+  const btn=document.getElementById('chain-btn-'+type);
+  btn.style.borderColor=ch.color;btn.setAttribute('aria-pressed','true');
   document.getElementById('chain-desc').textContent=ch.desc;
-  cancelAnimationFrame(chainAnimFrame);
-  chainStep=0;
+  clearTimeout(chainTimer); // stop the previous chain's animation
+  chainType=type;chainShown=0;
   drawChain(type,0);
   let step=0;
   function animate(){
     step++;
-    if(step<=ch.steps.length){drawChain(type,step);chainAnimFrame=setTimeout(()=>requestAnimationFrame(animate),600);}
+    if(step<=ch.steps.length){chainShown=step;drawChain(type,step);chainTimer=setTimeout(animate,600);}
   }
-  setTimeout(()=>requestAnimationFrame(animate),300);
+  chainTimer=setTimeout(animate,300);
 }
 
 function drawChain(type,activeUpTo){
   const cv=document.getElementById('chain-canvas');
   const dpr=window.devicePixelRatio||1;
   const displayW=cv.offsetWidth||800;
-  const displayH=220;
+  const ch=CHAINS[type];
+  const n=ch.steps.length;
+  // Phones: one row per stage, top to bottom (side-by-side boxes would be too narrow to read)
+  const vertical=displayW<520;
+  const rowH=46,rowGap=14,pad=12;
+  const displayH=vertical?pad*2+n*rowH+(n-1)*rowGap:220;
+  cv.style.maxHeight=vertical?'none':'';
   cv.width=displayW*dpr; cv.height=displayH*dpr;
   cv.style.height=displayH+'px';
   const ctx=cv.getContext('2d');
@@ -603,9 +623,8 @@ function drawChain(type,activeUpTo){
   const W=displayW, H=displayH;
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle='#111827'; ctx.fillRect(0,0,W,H);
+  if(vertical){drawChainVertical(ctx,W,ch,activeUpTo,rowH,rowGap,pad);return;}
 
-  const ch=CHAINS[type];
-  const n=ch.steps.length;
   const gap=32;
   const nodeW=Math.min(130, Math.floor((W - gap*(n-1) - 32) / n));
   const nodeH=150;
@@ -671,6 +690,35 @@ function drawChain(type,activeUpTo){
   });
 }
 
+function drawChainVertical(ctx,W,ch,activeUpTo,rowH,rowGap,pad){
+  const x=14,w=W-28,r=9;
+  ch.steps.forEach((step,i)=>{
+    const y=pad+i*(rowH+rowGap), isActive=i<activeUpTo;
+    if(i<ch.steps.length-1){
+      const ax=W/2,ay1=y+rowH,ay2=y+rowH+rowGap;
+      ctx.strokeStyle=isActive?ch.color:'rgba(255,255,255,0.15)';ctx.lineWidth=isActive?2.5:1;ctx.setLineDash(isActive?[]:[4,3]);
+      ctx.beginPath();ctx.moveTo(ax,ay1);ctx.lineTo(ax,ay2);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=isActive?ch.color:'rgba(255,255,255,0.15)';
+      ctx.beginPath();ctx.moveTo(ax,ay2);ctx.lineTo(ax-5,ay2-7);ctx.lineTo(ax+5,ay2-7);ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle=isActive?`${ch.color}20`:'rgba(26,34,53,0.9)';
+    ctx.strokeStyle=isActive?ch.color:'rgba(255,255,255,0.1)';ctx.lineWidth=isActive?2:1;
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+rowH-r);ctx.arcTo(x+w,y+rowH,x+w-r,y+rowH,r);
+    ctx.lineTo(x+r,y+rowH);ctx.arcTo(x,y+rowH,x,y+rowH-r,r);ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(step.icon,x+22,y+rowH/2);
+    ctx.textBaseline='alphabetic';ctx.textAlign='left';
+    const lines=step.label.split('\n');
+    ctx.fillStyle=isActive?'#e8edf5':'#94a3b8';ctx.font='600 12px Inter,system-ui,sans-serif';
+    ctx.fillText(lines[0],x+44,y+20);
+    if(lines[1]){ctx.fillStyle=isActive?'#cbd5e1':'#7a8ba0';ctx.font='11px Inter,system-ui,sans-serif';ctx.fillText(lines[1],x+44,y+35);}
+    ctx.textAlign='right';ctx.fillStyle=isActive?ch.color:'#475569';ctx.font='600 10px Inter,system-ui,sans-serif';
+    ctx.fillText(step.sub,x+w-10,y+14);
+  });
+  ctx.textAlign='left';
+}
+
 // chain efficiency calc
 function chainEffCalc(){
   const e1=g('chain-e1')/100,e2=g('chain-e2')/100,e3=g('chain-e3')/100,ein=g('chain-ein');
@@ -705,14 +753,25 @@ function solarDraw(P,A,irr,ang,effPct){
   const sunX=W*.12,sunY=45;
   for(let i=0;i<8;i++){const a=i/8*Math.PI*2;ctx.strokeStyle='rgba(245,158,11,0.3)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sunX+Math.cos(a)*22,sunY+Math.sin(a)*22);ctx.lineTo(sunX+Math.cos(a)*36,sunY+Math.sin(a)*36);ctx.stroke();}
   ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(sunX,sunY,18,0,Math.PI*2);ctx.fill();
-  const px=W*.48,py=100,pw=110,ph=55,rad=(ang-90)*Math.PI/180;
-  ctx.save();ctx.translate(px,py);ctx.rotate(rad);
-  ctx.fillStyle='#1e3a5f';ctx.fillRect(-pw/2,-ph/2,pw,ph);
+  // Panel drawn so that its normal makes the angle θ with the direction to the Sun
+  const px=W*.44,py=108,pw=Math.min(110,W*.28),th=ang*Math.PI/180;
+  const toSun=Math.atan2(sunY-py,sunX-px);          // direction panel → Sun
+  const nAng=toSun+th;                                // panel normal
+  const nx=Math.cos(nAng),ny=Math.sin(nAng);
+  ctx.save();ctx.translate(px,py);ctx.rotate(nAng+Math.PI/2);
+  ctx.fillStyle='#1e3a5f';ctx.fillRect(-pw/2,-5,pw,10);
   ctx.strokeStyle='#38bdf8';ctx.lineWidth=1;
-  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(-pw/2+i*pw/4,-ph/2);ctx.lineTo(-pw/2+i*pw/4,ph/2);ctx.stroke();}
-  ctx.strokeStyle='#60a5fa';ctx.lineWidth=2;ctx.strokeRect(-pw/2,-ph/2,pw,ph);ctx.restore();
-  ctx.strokeStyle='rgba(245,158,11,0.4)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
-  ctx.beginPath();ctx.moveTo(sunX+18,sunY);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([]);
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(-pw/2+i*pw/4,-5);ctx.lineTo(-pw/2+i*pw/4,5);ctx.stroke();}
+  ctx.strokeStyle='#60a5fa';ctx.lineWidth=2;ctx.strokeRect(-pw/2,-5,pw,10);ctx.restore();
+  // sunlight ray and the panel normal
+  ctx.strokeStyle='rgba(245,158,11,0.6)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(sunX+18*Math.cos(toSun+Math.PI),sunY+18*Math.sin(toSun+Math.PI));ctx.lineTo(px,py);ctx.stroke();
+  ctx.strokeStyle='rgba(232,237,245,0.55)';ctx.setLineDash([3,3]);
+  ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+nx*62,py+ny*62);ctx.stroke();ctx.setLineDash([]);
+  if(ang>0){ctx.strokeStyle='#f59e0b';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(px,py,30,Math.min(toSun,nAng),Math.max(toSun,nAng));ctx.stroke();}
+  ctx.fillStyle='#e8edf5';ctx.font='11px monospace';ctx.textAlign='left';
+  ctx.fillText('normal',px+nx*66,py+ny*66+4);
+  ctx.fillStyle='#f59e0b';ctx.fillText('θ',px+38*Math.cos((toSun+nAng)/2)-3,py+38*Math.sin((toSun+nAng)/2)+4);
   ctx.fillStyle='#7a8ba0';ctx.font='11px monospace';
   ctx.fillText('P = '+P.toFixed(1)+' W',W*.68,55);ctx.fillText('I = '+irr+' W/m²',W*.68,72);ctx.fillText('θ = '+ang+'°',W*.68,89);ctx.fillText('η = '+(isFinite(effPct)?effPct.toFixed(2):'—')+'%',W*.68,106);
   ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,165);ctx.lineTo(W,165);ctx.stroke();
@@ -768,7 +827,7 @@ function thermalDraw(P,Tin,Tout,dur){
 ['th-area','th-irr','th-eff','th-tin','th-vol','th-dur'].forEach(id=>document.getElementById(id).addEventListener('input',thermalCalc));
 
 // ===== WIND =====
-let windAnimRunning=false;
+let windRAF=null;
 function windCalc(){
   const v=g('wind-speed'),r=g('wind-blade'),Cp=g('wind-cp'),rho=g('wind-rho');
   s('wind-speed-val',v.toFixed(1));s('wind-blade-val',r);s('wind-cp-val',Cp.toFixed(2));s('wind-rho-val',rho.toFixed(3));
@@ -776,6 +835,7 @@ function windCalc(){
   s('wind-power',(P/1000).toFixed(1));s('wind-pmax',(Pmax/1000).toFixed(1));s('wind-eff',(Cp*100).toFixed(1));s('wind-daily',(P*24/1e6).toFixed(3));
 }
 function windAnimLoop(){
+  if(!pageActive('wind')){windRAF=null;return;} // paused while the tab is hidden
   const v=g('wind-speed'),r=g('wind-blade'),Cp=g('wind-cp');
   const rho=g('wind-rho'),A=Math.PI*r*r,Pmax=.5*rho*A*Math.pow(v,3),P=Cp*Pmax;
   const cv=document.getElementById('wind-canvas');
@@ -793,7 +853,7 @@ function windAnimLoop(){
   for(let i=0;i<4;i++){const wy=48+i*33,wx=25+(v/25)*55;ctx.strokeStyle='rgba(56,189,248,0.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(28,wy);ctx.lineTo(28+wx,wy);ctx.stroke();ctx.fillStyle='rgba(56,189,248,0.35)';ctx.beginPath();ctx.moveTo(28+wx,wy);ctx.lineTo(28+wx-7,wy-3);ctx.lineTo(28+wx-7,wy+3);ctx.closePath();ctx.fill();}
   ctx.fillStyle='#7a8ba0';ctx.font='11px monospace';
   ctx.fillText('v = '+v.toFixed(1)+' m/s',W*.62,68);ctx.fillText('P = '+(P/1000).toFixed(1)+' kW',W*.62,85);ctx.fillText('r = '+r+' m',W*.62,102);ctx.fillText('Cp = '+Cp.toFixed(2),W*.62,119);
-  requestAnimationFrame(windAnimLoop);
+  windRAF=requestAnimationFrame(windAnimLoop);
 }
 ['wind-speed','wind-blade','wind-cp','wind-rho'].forEach(id=>document.getElementById(id).addEventListener('input',windCalc));
 
@@ -830,7 +890,15 @@ function geoCalc(){
   const Tres=g('geo-temp'),flow=g('geo-flow'),Tout=g('geo-tout'),eff=g('geo-eff')/100;
   s('geo-temp-val',Tres);s('geo-flow-val',flow);s('geo-tout-val',Tout);s('geo-eff-val',g('geo-eff'));
   const TresK=Tres+273,ToutK=Tout+273;
+  const warn=document.getElementById('geo-warn');
+  if(Tout>=Tres){ // no temperature difference → no heat engine can run
+    s('geo-power','0.00');s('geo-carnot','0.0');s('geo-annual','0.0');s('geo-co2','0');
+    warn.textContent='Suhu buang harus lebih rendah daripada suhu reservoir.';warn.style.display='';
+    return;
+  }
   const carnot=(1-ToutK/TresK)*100;
+  if(eff*100>carnot){warn.textContent='Efisiensi sistem melebihi batas Carnot: tidak mungkin secara fisika. Turunkan efisiensi atau naikkan suhu reservoir.';warn.style.display='';}
+  else{warn.textContent='';warn.style.display='none';}
   const Qavail=flow*4.18*(Tres-Tout);
   const P=eff*Qavail;
   s('geo-power',(P/1000).toFixed(2));s('geo-carnot',carnot.toFixed(1));s('geo-annual',(P*8760/1e6).toFixed(1));s('geo-co2',(P*8760/1000*0.7).toFixed(0));
@@ -860,20 +928,18 @@ function storageCalc(){
   const loadProfile=[0.6,0.55,0.5,0.5,0.55,0.65,0.8,0.9,0.85,0.8,0.8,0.85,0.9,0.85,0.8,0.85,1,1,0.95,0.85,0.8,0.75,0.7,0.65];
 
   const labels=[],prodData=[],loadData=[],batData=[],surplusData=[],deficitData=[];
-  let bat=batCap*0.5,surplus=0,deficit=0,metHours=0;
+  let bat=batCap*0.5,surplus=0,deficit=0,metHours=0; // baterai mulai setengah penuh
 
   for(let h=0;h<24;h++){
     const prod=(sCap*solarProfile[h])+(wCap*windProfile[h]);
     const cons=load*loadProfile[h];
     const net=prod-cons;
-    if(net>0){bat=Math.min(batCap,bat+net);surplus+=net;}
-    else{const need=-net;if(bat>=need){bat-=need;metHours++;}else{deficit+=(need-bat);bat=0;if(bat>=0)metHours+=bat/need;}}
-    if(net>=0)metHours=metHours;
+    if(net>=0){bat=Math.min(batCap,bat+net);surplus+=net;metHours++;}
+    else{const need=-net;if(bat>=need){bat-=need;metHours++;}else{deficit+=(need-bat);bat=0;}}
     labels.push(h+':00');prodData.push(prod.toFixed(1));loadData.push(cons.toFixed(1));batData.push(bat.toFixed(1));
   }
   s('st-surplus',surplus.toFixed(1));s('st-deficit',deficit.toFixed(1));
-  const metH=Math.round((24-Math.ceil(deficit/(load||1)))); 
-  s('st-reliability',Math.min(24,metH).toString());
+  s('st-reliability',String(metHours));
   s('st-batfinal',bat.toFixed(1));
 
   if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
@@ -911,13 +977,13 @@ function cbCalc(){
     yearLabels.push('Th '+y);
     savingCumul.push(cumSaving.toFixed(1));
     costCumul.push(cumCost.toFixed(1));
-    if(!payback&&cumSaving>=invest)payback=y;
+    if(!payback&&cumSaving>=cumCost)payback=y; // kumulatif penghematan ≥ investasi + O&M sejauh ini
   }
   const roi=totalSaving-invest-totalOM;
   const totalEnergy=annualKwh*life;
   const lcoe=(invest+totalOM)*1e6/totalEnergy;
   s('cb-investasi',invest.toFixed(0));s('cb-penghematan',totalSaving.toFixed(1));s('cb-roi',roi.toFixed(1));
-  s('cb-payback',payback?payback.toFixed(0)+'thn':'> '+life+' thn');
+  s('cb-payback',payback?String(payback):'> '+life);
   s('cb-lcoe',lcoe.toFixed(0));s('cb-co2total',(annualKwh*life*0.82/1000).toFixed(0));
   if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   if(cbChartInstance)cbChartInstance.destroy();
@@ -954,7 +1020,7 @@ function buildMixChart(){
   s('mix-total',total+'%');
   if(total>0){
     const cf=(solar*.22+wind*.32+hydro*.5+geo*.87+bio*.8)/total;
-    const co2=(solar*20+wind*7+hydro*4+geo*38+bio*10)/total;
+    const co2=(solar*45+wind*11+hydro*24+geo*38+bio*10)/total; // gCO₂/kWh, median siklus hidup (IPCC 2014)
     s('mix-cf',(cf*100).toFixed(1)+'%');s('mix-co2',co2.toFixed(1));
   }
   s('mix-status',total===100?'✓ Valid':total<100?'Kurang '+(100-total)+'%':'Lebih '+(total-100)+'%');
@@ -976,7 +1042,7 @@ function buildIndonesiaChart(){
     type:'bar',
     data:{labels:['Surya','Angin','PLTA','Geothermal','Biomassa'],
     datasets:[
-      {label:'Potensi teknis (GW)',data:[2900,60,75,29,32],backgroundColor:'rgba(34,197,94,0.28)',borderRadius:4},
+      {label:'Potensi teknis (GW)',data:[207.8,60.6,75,29.5,32.6],backgroundColor:'rgba(34,197,94,0.28)',borderRadius:4}, // RUEN 2017 (total ≈ 442 GW termasuk laut & minihidro)
       {label:'Terpasang 2023 (GW)',data:[0.8,0.1,6.3,2.3,1.9],backgroundColor:'rgba(34,197,94,0.8)',borderRadius:4},
     ]},
     options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{labels:{color:'#7a8ba0',font:{size:11}}}},
@@ -998,7 +1064,7 @@ function buildSolarAngleChart(){
   const labels=[],data=[];
   for(let a=0;a<=90;a+=5){labels.push(a+'°');data.push((2*800*Math.cos(a*Math.PI/180)*.20).toFixed(1));}
   if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
-  new Chart(document.getElementById('solar-angle-chart'),{type:'line',data:{labels,datasets:[{label:'Daya (W)',data,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.08)',fill:true,borderWidth:2,pointRadius:3,tension:.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Sudut panel (°)',color:'#7a8ba0',font:{size:10}}},y:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Daya (W)',color:'#7a8ba0',font:{size:10}}}}}});
+  new Chart(document.getElementById('solar-angle-chart'),{type:'line',data:{labels,datasets:[{label:'Daya (W)',data,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.08)',fill:true,borderWidth:2,pointRadius:3,tension:.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Sudut datang θ (°)',color:'#7a8ba0',font:{size:10}}},y:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Daya (W)',color:'#7a8ba0',font:{size:10}}}}}});
 }
 
 // ===== INIT =====
@@ -1020,14 +1086,16 @@ window.addEventListener('load',()=>{
   buildSolarAngleChart();
   setTimeout(buildMixChart,100);
 });
+// Resize, theme or language switch (RF.redraw fires resize): redraw the visible canvases
+window.addEventListener('resize',()=>redrawVisible());
 </script>
 <div class="page" id="page-quiz">
   <div class="card">
     <div id="quiz-container" class="quiz-wrap"></div>
   </div>
 </div>
-<script src="quiz-bank.js?v=4"></script>
-<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz-bank.js?v=5"></script>
+<script src="quiz-bank-en.js?v=5"></script>
 <script src="quiz.js?v=5"></script>
 <script>
 var _quizInited=false;
