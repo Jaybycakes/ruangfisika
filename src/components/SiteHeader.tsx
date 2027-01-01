@@ -27,6 +27,7 @@ export function SiteHeader() {
           <a href="/#kurikulum" className="rounded-md px-3 py-1.5 text-sm text-foreground/80 hover:bg-secondary hover:text-foreground">{t("Simulasi", "Simulations")}</a>
           <a href="/kuis-kustom.html" className="rounded-md px-3 py-1.5 text-sm text-foreground/80 hover:bg-secondary hover:text-foreground">{t("Kuis Kustom", "Custom Quiz")}</a>
           <Link to="/panduan" className="rounded-md px-3 py-1.5 text-sm text-foreground/80 hover:bg-secondary hover:text-foreground">{t("Panduan Guru", "Teacher Guides")}</Link>
+          <a href="/kelas.html" className="rounded-md px-3 py-1.5 text-sm text-foreground/80 hover:bg-secondary hover:text-foreground">{t("Kelas", "Classes")}</a>
           <a href="/tentang.html" className="rounded-md px-3 py-1.5 text-sm text-foreground/80 hover:bg-secondary hover:text-foreground">{t("Tentang", "About")}</a>
         </nav>
 

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<script src="rf-i18n.js?v=3"></script>
+<script>
+Object.assign(window.RF_DICT = window.RF_DICT || {}, {
+"Kelas — Ruang Fisika":"Class — Ruang Fisika",
+"Buat Kelas":"Create a Class",
+"Guru membuat kode kelas, siswa mengerjakan kuis dengan kode itu, dan hasilnya terkumpul di satu halaman untuk guru. Gratis, tanpa akun.":"Teachers create a class code, students take the quiz with it, and the results gather on one page for the teacher. Free, no accounts.",
+"Nama kelas":"Class name",
+"Pilih unit":"Choose units",
+"Jumlah soal":"Number of questions",
+"Buat kode kelas":"Create class code",
+"Kelas saya di perangkat ini":"My classes on this device",
+"Belum ada kelas.":"No classes yet.",
+"Kode kelas":"Class code",
+"Tautan untuk siswa":"Link for students",
+"Tautan guru (rahasia)":"Teacher link (secret)",
+"Simpan tautan guru ini. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.":"Save this teacher link. Anyone with it can see student scores, and it cannot be sent again.",
+"Salin":"Copy",
+"Tersalin":"Copied",
+"Buka hasil kelas":"Open class results",
+"Masuk Kelas":"Join Class",
+"Tulis nama depan atau nomor absen saja. Nilaimu akan dikirim ke gurumu.":"Write only your first name or roll number. Your score will be sent to your teacher.",
+"Nama atau nomor absen":"Name or roll number",
+"Mulai":"Start",
+"Kelas tidak ditemukan. Periksa kembali kode dari gurumu.":"Class not found. Check the code from your teacher.",
+"Nilai terkirim ke guru.":"Score sent to your teacher.",
+"Nilai gagal terkirim. Periksa internet lalu coba lagi.":"The score could not be sent. Check your internet and try again.",
+"Kirim ulang":"Send again",
+"Hasil Kelas":"Class Results",
+"Siswa":"Students",
+"Rata-rata percobaan pertama":"First-attempt average",
+"Rata-rata nilai terbaik":"Best-score average",
+"Nama":"Name",
+"Percobaan pertama":"First attempt",
+"Terbaik":"Best",
+"Percobaan":"Attempts",
+"Terakhir":"Latest",
+"Muat ulang":"Refresh",
+"Unduh CSV":"Download CSV",
+"Cetak":"Print",
+"Belum ada siswa yang mengerjakan.":"No students have finished yet.",
+"Tautan guru tidak cocok dengan kelas ini.":"This teacher link does not match the class.",
+"Memuat…":"Loading…",
+"Kelas fisika":"Physics class",
+});
+</script>
+<script src="rf-shared.js?v=3"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+/* Keep class codes and teacher keys out of analytics. */
+window.va('beforeSend', function (ev) { ev.url = ev.url.split('#')[0].split('?')[0]; return ev; });</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Kelas — Ruang Fisika</title>
+<style>
+:root{
+  --bg:#f4f5f9;--bg2:#ffffff;--bg3:#edf0f8;
+  --text:#1c1e2e;--text2:#6b6e88;--text3:#9ea1b8;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --primary:#1e2d56;--accent:#3a68d0;--accent2:#1e48a8;
+  --green:#1a7a4a;--amber:#a05c00;--red:#b02020;--orange:#d06020;--purple:#6535c0;
+  --r:10px;--rs:6px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1c1e2a;--bg2:#242535;--bg3:#2a2c3e;
+  --text:#e8eaf2;--text2:#9ea3b5;--text3:#666a80;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+  --primary:#7a90cc;--accent:#7898d2;--accent2:#9ab8e8;
+  --green:#4ab870;--amber:#d49020;--red:#e05050;--orange:#e08040;--purple:#9a70e8;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;height:52px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+.logo{width:32px;height:32px;background:var(--primary);border-radius:7px;display:grid;place-items:center;color:#fff;font-size:15px;flex-shrink:0;line-height:1}
+.brand-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.brand-sub{font-size:10px;color:var(--text2);line-height:1.3}
+.hd-sep{color:var(--text3);font-size:14px}
+.hd-unit{font-size:13px;font-weight:500;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-back{margin-left:auto;font-size:12px;font-weight:500;color:var(--accent);text-decoration:none;padding:5px 12px;border:1px solid var(--border2);border-radius:var(--rs);white-space:nowrap;flex-shrink:0}
+.hd-back:hover{background:var(--bg3)}
+nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nt{padding:10px 14px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-radius:6px 6px 0 0;border:1px solid transparent;border-bottom:none;white-space:nowrap;background:none;transition:.15s}
+.nt:hover{color:var(--text);background:var(--bg3)}
+.nt.active{color:var(--accent);background:var(--bg2);border-color:var(--border);margin-bottom:-1px}
+main{padding:18px 20px;max-width:960px;margin:0 auto}
+.sec{display:none}.sec.active{display:block}
+.sec-title{font-size:17px;font-weight:600;margin-bottom:3px}
+.sec-desc{font-size:13px;color:var(--text2);margin-bottom:16px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.cr{display:flex;align-items:center;gap:8px;margin:7px 0}
+.cr label{font-size:12px;color:var(--text2);min-width:160px;flex-shrink:0}
+.cr input[type=range]{flex:1;accent-color:var(--accent)}
+.cv{font-size:13px;font-weight:600;min-width:80px;text-align:right;font-variant-numeric:tabular-nums}
+canvas{display:block;border-radius:var(--rs);max-width:100%}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pill{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-align:center;min-width:100px}
+.pill .pl{font-size:10px;color:var(--text3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em}
+.pill .pv{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.fm{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:7px 12px;font-family:'Courier New',monospace;font-size:12px;color:var(--accent);margin:5px 0;line-height:1.7}
+.co{border-radius:var(--rs);padding:9px 13px;font-size:13px;margin:8px 0;line-height:1.6}
+.co-blue{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+.co-green{background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green)}
+.co-amber{background:color-mix(in srgb,var(--amber) 12%,transparent);color:var(--amber)}
+.co-red{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:.15s;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}
+.btn-outline{background:var(--bg);border:1px solid var(--border2);color:var(--text)}.btn-outline:hover{background:var(--bg3)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;font-weight:600}
+td{padding:7px 8px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+td.num{font-family:'Courier New',monospace;color:var(--accent)}
+.sel{height:36px;width:100%;border-radius:var(--rs);border:1px solid var(--border2);background:var(--bg2);padding:0 10px;font-size:13px;color:var(--text);font-family:inherit;cursor:pointer;margin-top:4px}
+.sel:focus{outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+
+.wrap{max-width:860px;margin:0 auto}
+.hide{display:none!important}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-top:6px}
+.units label{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.units small{color:var(--text3);margin-left:auto}
+.inp{padding:8px 10px;border:1px solid var(--border2);border-radius:var(--rs);background:var(--bg);color:var(--text);font-size:14px;font-family:inherit;width:100%;max-width:360px}
+.link-row{display:flex;gap:8px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}
+.link-row code{flex:1;min-width:220px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:13px;word-break:break-all}
+.big-code{font-size:34px;font-weight:800;letter-spacing:.18em;color:var(--accent);font-family:'Courier New',monospace}
+@media print{header,.no-print,nav{display:none!important}}
+</style>
+<link rel="stylesheet" href="rf-shared.css?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header id="rf-header" class="rf-header" data-title-id="Kelas" data-title-en="Class"></header>
+<script>RF.renderHeader()</script>
+<main><div class="wrap">
+
+<!-- ═════ CREATE (teacher) ═════ -->
+<section id="v-create" class="hide">
+  <div class="sec-title">Buat Kelas</div>
+  <div class="sec-desc">Guru membuat kode kelas, siswa mengerjakan kuis dengan kode itu, dan hasilnya terkumpul di satu halaman untuk guru. Gratis, tanpa akun.</div>
+  <div class="card">
+    <div class="cr"><label>Nama kelas</label><input class="inp" id="c-title" maxlength="80" placeholder="X IPA 2 · Pemanasan Global"></div>
+    <div class="card-title" style="margin-top:12px">Pilih unit</div>
+    <div class="units" id="c-units"></div>
+    <div class="cr" style="margin-top:12px"><label>Jumlah soal</label><input type="range" id="c-n" min="5" max="30" value="10"><span class="cv" id="c-nv">10</span></div>
+    <div class="btns"><button class="btn btn-primary" id="c-go">Buat kode kelas</button></div>
+    <div id="c-err" class="co co-red hide"></div>
+  </div>
+  <div class="card hide" id="c-done">
+    <div class="card-title">Kode kelas</div>
+    <div class="big-code" id="c-code"></div>
+    <div class="card-title" style="margin-top:14px">Tautan untuk siswa</div>
+    <div class="link-row"><code id="c-student"></code><button class="btn btn-outline" data-copy="c-student">Salin</button></div>
+    <div class="card-title">Tautan guru (rahasia)</div>
+    <div class="link-row"><code id="c-teacher"></code><button class="btn btn-outline" data-copy="c-teacher">Salin</button></div>
+    <div class="co co-amber">Simpan tautan guru ini. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.</div>
+    <div class="btns"><a class="btn btn-primary" id="c-open">Buka hasil kelas</a></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Kelas saya di perangkat ini</div>
+    <div id="c-mine"></div>
+  </div>
+</section>
+
+<!-- ═════ JOIN (student) ═════ -->
+<section id="v-join" class="hide">
+  <div class="sec-title">Masuk Kelas</div>
+  <div class="sec-desc" id="j-title"></div>
+  <div class="card" id="j-name-card">
+    <p style="font-size:13px;color:var(--text2);margin-bottom:8px">Tulis nama depan atau nomor absen saja. Nilaimu akan dikirim ke gurumu.</p>
+    <div class="cr"><label>Nama atau nomor absen</label><input class="inp" id="j-name" maxlength="40" autocomplete="off"></div>
+    <div class="btns"><button class="btn btn-primary" id="j-go">Mulai</button></div>
+  </div>
+  <div class="card hide" id="j-quiz-card"><div id="j-quiz"></div></div>
+  <div id="j-status"></div>
+</section>
+
+<!-- ═════ RESULTS (teacher) ═════ -->
+<section id="v-results" class="hide">
+  <div class="sec-title">Hasil Kelas</div>
+  <div class="sec-desc" id="r-title"></div>
+  <div class="card">
+    <div class="pills" id="r-pills"></div>
+    <div class="btns no-print">
+      <button class="btn btn-outline" id="r-refresh">Muat ulang</button>
+      <button class="btn btn-outline" id="r-csv">Unduh CSV</button>
+      <button class="btn btn-outline" onclick="window.print()">Cetak</button>
+    </div>
+  </div>
+  <div class="card"><div id="r-table"></div></div>
+  <div class="card no-print">
+    <div class="card-title">Tautan untuk siswa</div>
+    <div class="link-row"><code id="r-student"></code><button class="btn btn-outline" data-copy="r-student">Salin</button></div>
+  </div>
+</section>
+
+<div id="v-msg" class="co co-red hide"></div>
+</div></main>
+
+<script src="quiz-bank.js?v=3"></script>
+<script src="quiz-bank-en.js?v=3"></script>
+<script src="quiz.js?v=4"></script>
+<script>
+(function () {
+  const T = (a, b) => RF.T(a, b);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const params = new URLSearchParams(location.search);
+  const code = (params.get('kode') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  const key = (new URLSearchParams(location.hash.slice(1))).get('guru') || '';
+  const base = location.origin + '/kelas.html';
+  const studentLink = c => base + '?kode=' + c;
+  const teacherLink = (c, k) => base + '?kode=' + c + '#guru=' + k;
+  const MINE = 'rf-kelas-saya';
+  const mine = () => { try { return JSON.parse(localStorage.getItem(MINE)) || []; } catch (e) { return []; } };
+  const unitName = id => { const u = RF.UNITS.find(x => x.bank === id); return u ? (RF.lang === 'en' ? u.en_t : u.id_t) : id; };
+  const show = id => { ['v-create', 'v-join', 'v-results'].forEach(v => $(v).classList.toggle('hide', v !== id)); };
+  const fail = msg => { $('v-msg').textContent = msg; $('v-msg').classList.remove('hide'); };
+
+  async function api(method, body, query) {
+    const r = await fetch('/api/kelas' + (query || ''), {
+      method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(data.error || 'http_' + r.status); e.status = r.status; throw e; }
+    return data;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const txt = $(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => {
+      b.textContent = T('Tersalin', 'Copied'); setTimeout(() => { b.textContent = T('Salin', 'Copy'); }, 1500);
+    }).catch(() => {});
+  });
+
+  /* ── Create ── */
+  function renderMine() {
+    const list = mine();
+    $('c-mine').innerHTML = list.length ? '<table><tr><th>' + T('Nama kelas', 'Class name') + '</th><th>' + T('Kode kelas', 'Class code') + '</th><th></th></tr>' +
+      list.map(c => `<tr><td>${esc(c.title)}</td><td class="num">${esc(c.code)}</td><td><a href="${esc(teacherLink(c.code, c.key))}">${T('Buka hasil kelas', 'Open class results')}</a></td></tr>`).join('') + '</table>'
+      : '<p style="color:var(--text3);font-size:13px">' + T('Belum ada kelas.', 'No classes yet.') + '</p>';
+  }
+  function initCreate() {
+    show('v-create');
+    $('c-units').innerHTML = RF.UNITS.map(u => `<label><input type="checkbox" value="${u.bank}"> <span>${esc(unitName(u.bank))}</span><small>${u.phase === 'E' ? 'E' : 'F'}</small></label>`).join('');
+    const pre = params.get('unit'); if (pre) pre.split(',').forEach(id => { const c = $('c-units').querySelector(`input[value="${CSS.escape(id)}"]`); if (c) c.checked = true; });
+    $('c-n').oninput = () => { $('c-nv').textContent = $('c-n').value; };
+    $('c-go').onclick = async () => {
+      const units = [...$('c-units').querySelectorAll('input:checked')].map(c => c.value);
+      $('c-err').classList.add('hide');
+      if (!units.length) { $('c-err').textContent = T('Pilih minimal satu unit.', 'Choose at least one unit.'); $('c-err').classList.remove('hide'); return; }
+      $('c-go').disabled = true;
+      try {
+        const title = $('c-title').value.trim() || T('Kelas fisika', 'Physics class');
+        const r = await api('POST', { aksi: 'buat', judul: title, unit: units, jumlah: +$('c-n').value });
+        const list = mine(); list.unshift({ code: r.kode, key: r.kunci, title: r.kelas.title, at: Date.now() });
+        localStorage.setItem(MINE, JSON.stringify(list.slice(0, 30)));
+        $('c-code').textContent = r.kode;
+        $('c-student').textContent = studentLink(r.kode);
+        $('c-teacher').textContent = teacherLink(r.kode, r.kunci);
+        $('c-open').href = teacherLink(r.kode, r.kunci);
+        $('c-done').classList.remove('hide'); renderMine();
+        $('c-done').scrollIntoView({ behavior: 'smooth' });
+      } catch (e) {
+        $('c-err').textContent = T('Kelas gagal dibuat. Periksa internet lalu coba lagi.', 'The class could not be created. Check your internet and try again.');
+        $('c-err').classList.remove('hide');
+      } finally { $('c-go').disabled = false; }
+    };
+    renderMine();
+  }
+
+  /* ── Join ── */
+  async function initJoin() {
+    show('v-join');
+    $('j-title').textContent = T('Memuat…', 'Loading…');
+    let kelas;
+    try { kelas = (await api('GET', null, '?kode=' + code)).kelas; }
+    catch (e) { $('j-title').textContent = ''; $('j-name-card').classList.add('hide'); return fail(e.status === 404 ? T('Kelas tidak ditemukan. Periksa kembali kode dari gurumu.', 'Class not found. Check the code from your teacher.') : T('Tidak bisa terhubung. Periksa internet lalu muat ulang halaman.', 'Could not connect. Check your internet and reload the page.')); }
+    $('j-title').textContent = kelas.title + ' · ' + kelas.units.map(unitName).join(', ') + ' · ' + kelas.n + ' ' + T('soal', 'questions');
+    const NAME = 'rf-kelas-nama:' + code;
+    $('j-name').value = localStorage.getItem(NAME) || '';
+    $('j-go').onclick = () => {
+      const name = $('j-name').value.trim();
+      if (!name) { $('j-name').focus(); return; }
+      localStorage.setItem(NAME, name);
+      $('j-name-card').classList.add('hide');
+      $('j-quiz-card').classList.remove('hide');
+      const send = async res => {
+        if (res.total !== kelas.n) return; // "retry missed" rounds are practice only
+        $('j-status').innerHTML = '';
+        try {
+          await api('POST', { aksi: 'kirim', kode: code, nama: name, skor: res.score, total: res.total, percobaan: res.attempt });
+          $('j-status').innerHTML = '<div class="co co-green">✓ ' + T('Nilai terkirim ke guru.', 'Score sent to your teacher.') + '</div>';
+        } catch (e) {
+          $('j-status').innerHTML = '<div class="co co-red">' + T('Nilai gagal terkirim. Periksa internet lalu coba lagi.', 'The score could not be sent. Check your internet and try again.') + ' <button class="btn btn-outline" id="j-retry">' + T('Kirim ulang', 'Send again') + '</button></div>';
+          $('j-retry').onclick = () => send(res);
+        }
+      };
+      const q = RFQuiz.create({
+        container: 'j-quiz', units: kelas.units, min: kelas.n, max: kelas.n, defaultN: kelas.n,
+        storeKey: 'rf-quiz-best:kelas-' + code,
+        title: () => kelas.title, desc: () => T('Halo ', 'Hi ') + name + '!',
+        onFinish: send,
+      });
+      if (q) q.start(kelas.n);
+    };
+  }
+
+  /* ── Results ── */
+  let lastRows = [];
+  async function loadResults() {
+    $('r-table').innerHTML = '<p style="color:var(--text3)">' + T('Memuat…', 'Loading…') + '</p>';
+    let data;
+    try { data = await api('GET', null, '?kode=' + code + '&kunci=' + encodeURIComponent(key)); }
+    catch (e) { $('r-table').innerHTML = ''; return fail(e.status === 403 ? T('Tautan guru tidak cocok dengan kelas ini.', 'This teacher link does not match the class.') : e.status === 404 ? T('Kelas tidak ditemukan. Periksa kembali kode dari gurumu.', 'Class not found.') : T('Tidak bisa terhubung. Periksa internet lalu muat ulang halaman.', 'Could not connect. Check your internet and reload the page.')); }
+    const k = data.kelas;
+    $('r-title').textContent = k.title + ' · ' + T('Kode', 'Code') + ' ' + k.code + ' · ' + k.units.map(unitName).join(', ');
+    $('r-student').textContent = studentLink(k.code);
+    const by = new Map();
+    data.hasil.sort((a, b) => a.at - b.at).forEach(r => {
+      const id = r.name.toLowerCase();
+      const s = by.get(id) || { name: r.name, first: r, best: r, n: 0, last: r };
+      s.n++; if (r.pct > s.best.pct) s.best = r; s.last = r; by.set(id, s);
+    });
+    const rows = [...by.values()].sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
+    lastRows = rows;
+    const avg = f => rows.length ? Math.round(rows.reduce((t, r) => t + f(r), 0) / rows.length) : 0;
+    $('r-pills').innerHTML = [[T('Siswa', 'Students'), rows.length], [T('Rata-rata percobaan pertama', 'First-attempt average'), avg(r => r.first.pct) + '%'], [T('Rata-rata nilai terbaik', 'Best-score average'), avg(r => r.best.pct) + '%']]
+      .map(([l, v]) => `<div class="pill"><div class="pl">${l}</div><div class="pv">${v}</div></div>`).join('');
+    const fmt = r => `${r.score}/${r.total} (${r.pct}%)`;
+    const when = t => new Date(t).toLocaleString(RF.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    $('r-table').innerHTML = rows.length ? '<table><tr><th>' + [T('Nama', 'Name'), T('Percobaan pertama', 'First attempt'), T('Terbaik', 'Best'), T('Percobaan', 'Attempts'), T('Terakhir', 'Latest')].join('</th><th>') + '</th></tr>' +
+      rows.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.first)}</td><td class="num">${fmt(r.best)}</td><td class="num">${r.n}</td><td>${when(r.last.at)}</td></tr>`).join('') + '</table>'
+      : '<p style="color:var(--text3);font-size:13px">' + T('Belum ada siswa yang mengerjakan.', 'No students have finished yet.') + '</p>';
+  }
+  function initResults() {
+    show('v-results');
+    $('r-refresh').onclick = loadResults;
+    $('r-csv').onclick = () => {
+      const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+      const lines = [['name', 'first_score', 'first_total', 'first_pct', 'best_pct', 'attempts'].join(',')]
+        .concat(lastRows.map(r => [q(r.name), r.first.score, r.first.total, r.first.pct, r.best.pct, r.n].join(',')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = 'ruangfisika-kelas-' + code + '.csv'; a.click();
+    };
+    loadResults();
+  }
+
+  function init() {
+    if (code && key) initResults(); else if (code) initJoin(); else initCreate();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>

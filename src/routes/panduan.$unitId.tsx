@@ -189,6 +189,9 @@ function PanduanPage() {
               <a href={`/kuis-kustom.html#u=${unit.id}&n=10`} className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium text-foreground hover:bg-secondary">
                 <Printer className="h-3.5 w-3.5" /> {t("Buat Lembar Soal", "Make a Worksheet")}
               </a>
+              <a href={`/kelas.html?unit=${unit.id}`} className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-medium text-foreground hover:bg-secondary">
+                <ClipboardList className="h-3.5 w-3.5" /> {t("Buat Kode Kelas", "Create a Class Code")}
+              </a>
             </div>
           </Section>
         </div>

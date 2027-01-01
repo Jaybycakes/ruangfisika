@@ -3,9 +3,9 @@
    - Built app files (/assets/*, hashed names): cache first.
    - Shared scripts, quiz banks, fonts, Chart.js: serve the saved copy, refresh it in the background.
    Bump VERSION whenever the list below changes. */
-const VERSION = 'rf-v1';
+const VERSION = 'rf-v2';
 const PAGES = [
-  '/', '/panduan', '/kuis-kustom.html', '/tentang.html',
+  '/', '/panduan', '/kuis-kustom.html', '/tentang.html', '/kelas.html',
   '/panduan/pengukuran', '/panduan/vektor', '/panduan/gerak-lurus', '/panduan/gerak-parabola', '/panduan/hukum-newton',
   '/panduan/dinamika-rotasi', '/panduan/usaha-energi', '/panduan/momentum-impuls', '/panduan/getaran-harmonis',
   '/panduan/gelombang', '/panduan/optik', '/panduan/listrik-statis', '/panduan/energi-terbarukan', '/panduan/pemanasan-global',
@@ -15,7 +15,7 @@ const PAGES = [
   '/unit13-energi-terbarukan.html', '/unit14-pemanasan-global.html',
 ];
 const FILES = [
-  '/rf-i18n.js?v=3', '/rf-shared.js?v=3', '/rf-shared.css?v=3', '/quiz.js?v=3', '/quiz-bank.js?v=3', '/quiz-bank-en.js?v=3',
+  '/rf-i18n.js?v=3', '/rf-shared.js?v=3', '/rf-shared.css?v=3', '/quiz.js?v=3', '/quiz.js?v=4', '/quiz-bank.js?v=3', '/quiz-bank-en.js?v=3',
   '/icon.svg', '/manifest.webmanifest',
 ];
 const CROSS = ['https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js'];

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
   ArrowRight, BookOpen, CheckCircle2, ClipboardList, Languages, MonitorPlay, Play,
-  Printer, RotateCcw, Sparkles, Trophy, WifiOff,
+  Printer, RotateCcw, Sparkles, Trophy, Users, WifiOff,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { UNITS, phaseLabel, unitText, type Unit } from "@/lib/curriculum";
@@ -148,6 +148,8 @@ function Dashboard() {
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <Feature icon={<WifiOff className="h-5 w-5" />} title={t("Bisa Tanpa Internet", "Works Offline")}
               text={t("Buka situs sekali saat online; setelah itu semua simulasi dan kuis tetap jalan walau sinyal hilang. Bisa juga dipasang di HP atau laptop.", "Open the site once while online; after that every simulation and quiz keeps working without a signal. It can also be installed on a phone or laptop.")} />
+            <Feature icon={<Users className="h-5 w-5" />} title={t("Kode Kelas untuk Guru", "Class Codes for Teachers")}
+              text={t("Buat kode kelas, bagikan ke siswa, dan lihat nilai kuis seluruh kelas di satu halaman. Tanpa akun.", "Create a class code, share it with students, and see the whole class's quiz scores on one page. No accounts.")} href="/kelas.html" />
             <Feature icon={<MonitorPlay className="h-5 w-5" />} title={t("Mode Proyektor", "Projector Mode")}
               text={t("Satu klik untuk teks besar dan layar penuh — terbaca jelas dari belakang kelas.", "One click for large text and fullscreen — readable from the back of the room.")} />
             <Feature icon={<Printer className="h-5 w-5" />} title={t("Lembar Soal Siap Cetak", "Printable Worksheets")}

@@ -54,6 +54,7 @@
     const pool = () => units.flatMap(u => window.QUIZ_BANKS[u].map((_, i) => ({ u, i })));
     let n = opts.defaultN || 10;
     let phase = 'setup', questions = [], answers = [], current = 0, answered = false, lastResult = null;
+    let attempts = 0;
 
     function poolMax() { return Math.max(min, Math.min(max, pool().length)); }
 
@@ -157,6 +158,10 @@
           window.va('event', { name: 'quiz_complete', data: { unit: storeKey ? storeKey.replace('rf-quiz-best:', '') : 'custom', questions: total, pct: Math.round(pct / 10) * 10 } });
         }
       } catch (e) { /* analytics is optional */ }
+      attempts++;
+      if (typeof opts.onFinish === 'function') {
+        try { opts.onFinish({ score: s, total, pct, attempt: attempts }); } catch (e) { /* caller's problem */ }
+      }
       render();
     }
 
