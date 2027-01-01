@@ -94,6 +94,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
       { rel: "stylesheet", href: appCss },
     ],
+    scripts: [
+      // Vercel Web Analytics (free page-view counts). The queue stub lets pages record events before the script loads.
+      { children: "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };" },
+      { src: "/_vercel/insights/script.js", defer: true },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,

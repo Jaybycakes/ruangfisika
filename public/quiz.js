@@ -151,6 +151,12 @@
         }
       }
       lastResult = { newBest };
+      // Count finished quizzes in Vercel Web Analytics (no personal data: unit, question count and score band only).
+      try {
+        if (typeof window.va === 'function') {
+          window.va('event', { name: 'quiz_complete', data: { unit: storeKey ? storeKey.replace('rf-quiz-best:', '') : 'custom', questions: total, pct: Math.round(pct / 10) * 10 } });
+        }
+      } catch (e) { /* analytics is optional */ }
       render();
     }
 
