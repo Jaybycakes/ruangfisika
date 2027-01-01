@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script src="rf-shared.js?v=3"></script>
-<title>Listrik Statis — Ruang Fisika</title>
+<title>Unit 12: Listrik Statis — Ruang Fisika</title>
 <style>
 :root{
   --bg:#f4f5f9;--bg2:#ffffff;--bg3:#edf0f8;
@@ -172,7 +172,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
       <div class="fm">F = k · |q₁·q₂| / r²</div>
       <div class="fm">k = 8.99 × 10⁹ N·m²/C²</div>
       <div class="fm">k = 1/(4πε₀)</div>
-      <div class="co co-blue">F positif = tolak-menolak, F negatif = tarik-menarik (muatan berlawanan)</div>
+      <div class="co co-blue">q₁q₂ &gt; 0 → tolak-menolak; q₁q₂ &lt; 0 → tarik-menarik</div>
     </div>
     <div class="card">
       <div class="card-title">Medan Listrik</div>
@@ -277,6 +277,7 @@ function cUpdate(){
   const q1C=q1*1e-9,q2C=q2*1e-9;
   const F=k_e*Math.abs(q1C*q2C)/(r*r);
   const attract=q1*q2<0;
+  const noForce=q1===0||q2===0;
   const E1=k_e*Math.abs(q1C)/(r*r);
   const E2=k_e*Math.abs(q2C)/(r*r);
   const V1=k_e*q1C/r,V2=k_e*q2C/r;
@@ -284,13 +285,15 @@ function cUpdate(){
 
   document.getElementById('c-pills').innerHTML=[
     ['Gaya F',fmtN(F)],
-    ['Jenis',attract?'Tarik-menarik':'Tolak-menolak'],
+    ['Jenis',noForce?'Tidak ada gaya':attract?'Tarik-menarik':'Tolak-menolak'],
     ['E di q₂ oleh q₁',fmtSci(E1)+' N/C'],
     ['Ep sistem',fmtSci(Ep)+' J'],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:11px">${v}</div></div>`).join('');
 
-  document.getElementById('c-status').innerHTML=attract
-    ?`<div class="co co-blue">⚡ Gaya <b>tarik-menarik</b>: muatan berlawanan tanda. Energi potensial negatif (sistem stabil).</div>`
+  document.getElementById('c-status').innerHTML=noForce
+    ?`<div class="co co-green">Tidak ada gaya: salah satu muatan bernilai nol.</div>`
+    :attract
+    ?`<div class="co co-blue">⚡ Gaya <b>tarik-menarik</b>: muatan berlawanan tanda. Energi potensial negatif (sistem terikat).</div>`
     :`<div class="co co-amber">⚡ Gaya <b>tolak-menolak</b>: muatan sesama tanda. Energi potensial positif.</div>`;
 
   cDraw(q1,q2,r_cm,F,attract);
@@ -363,7 +366,7 @@ function mDraw(){
 
   const q1C=q1*1e-9,q2C=q2*1e-9;
   const px1=W*0.3,px2=W*0.7,py=H/2;
-  const scale=W*0.003; // world units per pixel
+  const scale=0.5/W; // metres per pixel (canvas width = 0.5 m)
 
   const cols=12,rows=9;
   for(let ci=0;ci<cols;ci++){
@@ -373,13 +376,13 @@ function mDraw(){
       const dx1=(px-px1)*scale,dy1=(py_-py)*scale;
       const dx2=(px-px2)*scale,dy2=(py_-py)*scale;
       const r1=Math.hypot(dx1,dy1),r2=Math.hypot(dx2,dy2);
-      if(r1<0.04||r2<0.04) continue;
+      if(r1<0.02||r2<0.02) continue;
       const E1x=k_e*q1C*dx1/(r1**3),E1y=k_e*q1C*dy1/(r1**3);
       const E2x=k_e*q2C*dx2/(r2**3),E2y=k_e*q2C*dy2/(r2**3);
       const Ex=E1x+E2x,Ey=E1y+E2y;
       const Emag=Math.hypot(Ex,Ey);
       if(Emag<1) continue;
-      const len=Math.min(Math.log1p(Emag/1e4)*5,18);
+      const len=Math.max(4,Math.min(18,4+3*Math.log10(Emag/1e3)));
       const ux=Ex/Emag,uy=Ey/Emag;
       // Color by dominant charge
       const nearQ1=r1<r2;
@@ -433,7 +436,7 @@ function potDraw(q,r_test_cm){
     return[r*100,k_e*qC/r];
   });
   const maxV=k_e*Math.abs(qC)/minR;
-  const yRange=maxV*1.1;
+  const yRange=(maxV||1)*1.1;
   const toX=r=>ml+((r-1)/(60-1))*pw;
   const toY=v=>mt+ph/2-(v/yRange)*ph/2;
   // Grid
@@ -499,9 +502,9 @@ window.addEventListener('resize',()=>{
   if(id==='s-potensial') potUpdate();
 });
 </script>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('listrik-statis','quiz-container');}</script>
 </body>
 </html>

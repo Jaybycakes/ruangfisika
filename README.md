@@ -17,7 +17,9 @@
 
 ## Impact tracking
 
-The site uses Vercel Web Analytics (free, cookieless) to count page views and an anonymous `quiz_complete` event (unit, number of questions, score rounded to 10%). No names or accounts are collected. Quiz scores stay in the student's browser.
+The site uses Vercel Web Analytics (free, cookieless) to count page views and an anonymous `quiz_complete` event (unit, number of questions, score rounded to 10%). No accounts are needed. Outside a class, quiz scores stay in the student's browser.
+
+**Teacher class codes** (`/kelas.html`): a teacher creates a six-letter code, and each student types a name or roll number before the quiz. That name and the score are stored in a private Vercel Blob store and shown only to whoever holds the teacher's secret link.
 
 ## Tech Stack
 

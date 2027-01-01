@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script src="rf-shared.js?v=3"></script>
-<title>Unit 9: Hukum Kekekalan Energi Mekanik — Ruang Fisika</title>
+<title>Unit 7: Usaha &amp; Energi — Ruang Fisika</title>
 <style>
 :root {
   --bg:#f4f5f9; --bg2:#ffffff; --bg3:#edf0f8; --bg4:#e3e5f0;
@@ -177,7 +177,7 @@ tr:last-child td{border-bottom:none}
 ══════════════════════════════════════ -->
 <div class="sec" id="s-rollercoaster">
   <div class="sec-title">Simulator Roller Coaster</div>
-  <div class="sec-desc">Energi mekanik terkekekalan: ketika turun Eₚ → Eₖ, ketika naik Eₖ → Eₚ.</div>
+  <div class="sec-desc">Energi mekanik kekal: ketika turun Eₚ → Eₖ, ketika naik Eₖ → Eₚ.</div>
 
   <div class="card">
     <div class="card-title">Parameter</div>
@@ -189,7 +189,7 @@ tr:last-child td{border-bottom:none}
         <div class="cr">
           <label>Gesekan aktif</label>
           <input type="checkbox" id="rc-fric" onchange="updateRC()">
-          <span style="font-size:12px;color:var(--text2)">μ = 0.05</span>
+          <span style="font-size:12px;color:var(--text2)">Model sederhana: 18% Eₘ hilang sepanjang lintasan</span>
         </div>
       </div>
       <div class="pills" id="rc-pills"></div>
@@ -353,7 +353,7 @@ tr:last-child td{border-bottom:none}
       <tr><td>Turbin air (PLTA)</td><td>Potensial air</td><td>Listrik</td><td>90–95%</td></tr>
       <tr><td>Panel surya (PV)</td><td>Cahaya matahari</td><td>Listrik</td><td>18–25%</td></tr>
       <tr><td>Mesin bensin</td><td>Kimia (BBM)</td><td>Mekanik</td><td>25–35%</td></tr>
-      <tr><td>Lampu LED</td><td>Listrik</td><td>Cahaya</td><td>80–90%</td></tr>
+      <tr><td>Lampu LED</td><td>Listrik</td><td>Cahaya</td><td>sekitar 30–50%</td></tr>
       <tr><td>Otot manusia</td><td>Kimia (ATP)</td><td>Mekanik</td><td>25–30%</td></tr>
     </table>
   </div>
@@ -702,8 +702,8 @@ function resetBandul() {
     const h     = L * (1 - Math.cos(theta));
     const Ep    = m * g * h;
     const v     = L * Math.abs(omega);
-    const Ek    = 0.5 * m * v * v;
-    const Em    = Ep + Ek;
+    const Em    = m * g * L * (1 - Math.cos(th0r * decay)); // total from current amplitude
+    const Ek    = Math.max(0, Em - Ep);
 
     bHistory.push({ Ek, Ep, Em });
     if (bHistory.length > 260) bHistory.shift();
@@ -865,7 +865,7 @@ function resetPegas() {
     ac.beginPath(); ac.moveTo(massCX-40,restY-massH); ac.lineTo(massCX+40,restY-massH); ac.stroke();
     ac.setLineDash([]);
     ac.fillStyle=dark_?'#555':'#aaa'; ac.font='10px system-ui'; ac.textAlign='left';
-    ac.fillText('keseimbangan', massCX+24, restY-massH+4);
+    ac.fillText('titik setimbang', massCX+24, restY-massH+4);
 
     // x displacement arrow
     if (Math.abs(x) > 0.001) {
@@ -954,12 +954,13 @@ function updateFric() {
   const thR  = th * Math.PI / 180;
   const N    = m * g * Math.cos(thR);
   const fk   = mu * N;
-  const Wf   = -fk * d;                        // work by friction (negative)
+  const slides = mu < Math.tan(thR);           // μₖ ≥ tan θ → block stays put
+  const Wf   = slides ? -fk * d : 0;           // work by friction (negative)
   const h    = d * Math.sin(thR);
   const Ep0  = m * g * h;                      // starts at top
   const Em0  = Ep0;                            // starts from rest at top
   const Em1  = Em0 + Wf;                       // energy at bottom
-  const Ek1  = Math.max(0, Em1);              // all remaining = kinetic at bottom
+  const Ek1  = slides ? Math.max(0, Em1) : 0; // all remaining = kinetic at bottom
   const v1   = Math.sqrt(2 * Ek1 / m);
 
   pills('f-pills', [
@@ -969,7 +970,10 @@ function updateFric() {
     ['v akhir', v1.toFixed(2)+' m/s', Ek_col()],
   ]);
 
-  document.getElementById('f-info').innerHTML =
+  document.getElementById('f-info').innerHTML = !slides ?
+    `<div class="fm">N = mg cosθ = ${m}×9.8×cos${th}° = ${N.toFixed(1)} N</div>
+     <div class="fm">tan θ = tan${th}° = ${Math.tan(thR).toFixed(2)} ≤ μₖ = ${mu}</div>
+     <div class="co co-amber" style="margin-top:6px">Benda tidak meluncur (μₖ ≥ tan θ)</div>` :
     `<div class="fm">N = mg cosθ = ${m}×9.8×cos${th}° = ${N.toFixed(1)} N</div>
      <div class="fm">fₖ = μₖN = ${mu}×${N.toFixed(1)} = ${fk.toFixed(1)} N</div>
      <div class="fm">W_gesek = −fₖ×d = −${fk.toFixed(1)}×${d} = ${Wf.toFixed(1)} J</div>
@@ -1028,7 +1032,7 @@ function updateFric() {
   const rAngle=Math.atan2(ty-ry,tx-rx);
   ctx.beginPath(); ctx.moveTo(midX,midY); ctx.lineTo(midX+20*Math.cos(rAngle+Math.PI), midY+20*Math.sin(rAngle+Math.PI)); ctx.stroke();
   ctx.fillStyle=Ef_col(); ctx.font='10px system-ui'; ctx.textAlign='center';
-  ctx.fillText('fₖ='+fk.toFixed(1)+'N', midX, midY-8);
+  ctx.fillText(slides ? 'fₖ='+fk.toFixed(1)+'N' : 'fₛ='+(m*g*Math.sin(thR)).toFixed(1)+'N', midX, midY-8);
 
   // Height arrow (right side)
   ctx.strokeStyle=Ep_col(); ctx.lineWidth=1; ctx.setLineDash([3,3]);
@@ -1127,7 +1131,7 @@ const scenarios = [
   },
   {
     name:'Ayunan',
-    desc:'Ayunan panjang 2 m, massa 5 kg, dilepas dari sudut 45°. Eₚ ↔ Eₖ bergantian setiap setengah periode.',
+    desc:'Ayunan panjang 2 m, massa 5 kg, dilepas dari sudut 45°. Eₚ berubah penuh menjadi Eₖ setiap ¼ periode.',
     draw(ctx, W, H, t) {
       const dark_=dark(), L=2, m=5, th0=45*Math.PI/180;
       const w0=Math.sqrt(g/L), theta=th0*Math.cos(w0*t);
@@ -1158,7 +1162,7 @@ const scenarios = [
   },
   {
     name:'Pengereman Mobil',
-    desc:'Mobil 1200 kg kecepatan 80 km/h (22.2 m/s) mengerem. Seluruh Eₖ → panas akibat gesekan rem.',
+    desc:'Mobil 1200 kg kecepatan 80 km/jam (22.2 m/s) mengerem. Seluruh Eₖ → panas akibat gesekan rem.',
     draw(ctx, W, H, t) {
       const dark_=dark(), m=1200, v0=22.2;
       const Em0=0.5*m*v0*v0, decel=8;
@@ -1310,9 +1314,9 @@ window.addEventListener('load', () => {
 });
 window.addEventListener('resize', () => initActive());
 </script>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('usaha-energi','quiz-container');}</script>
 </body>
 </html>

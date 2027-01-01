@@ -19,7 +19,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
     activities: [
       { tab: b("Alat Ukur", "Instruments"), task: b("Ukur benda yang sama dengan ketiga alat. Bandingkan jumlah angka penting tiap hasil.", "Measure the same object with all three instruments. Compare the significant figures in each result.") },
-      { tab: b("Angka Penting", "Significant Figures"), task: b("Kerjakan latihan bersama; minta siswa menjelaskan aturan yang dipakai sebelum menekan Cek.", "Work through the practice together; ask students to name the rule before pressing Check.") },
+      { tab: b("Angka Penting", "Significant Figures"), task: b("Kerjakan latihan bersama; minta siswa menjelaskan aturan yang dipakai sebelum menekan Periksa.", "Work through the practice together; ask students to name the rule before pressing Check.") },
       { tab: b("Analisis Kesalahan", "Error Analysis"), task: b("Naikkan simpangan acak σ dan amati bagaimana sebaran pengukuran berulang melebar.", "Increase the random deviation σ and watch the spread of repeated measurements grow.") },
     ],
     questions: [
@@ -43,7 +43,7 @@ export const GUIDES: Record<string, Guide> = {
     activities: [
       { tab: b("Penjumlahan", "Addition"), task: b("Atur sudut antara A dan B ke 0°, 90°, dan 180°. Catat resultan terbesar dan terkecil.", "Set the angle between A and B to 0°, 90° and 180°. Record the largest and smallest resultant.") },
       { tab: b("Penguraian", "Components"), task: b("Putar vektor melalui keempat kuadran dan amati tanda komponen x dan y.", "Rotate the vector through all four quadrants and watch the signs of the x and y components.") },
-      { tab: b("Perkalian", "Products"), task: b("Cari sudut yang membuat A · B = 0 dan sudut yang membuat |A × B| = 0.", "Find the angle that makes A · B = 0 and the angle that makes |A × B| = 0.") },
+      { tab: b("Perkalian", "Products"), task: b("Atur komponen agar A · B = 0 (mis. A = 3î+4ĵ, B = 4î−3ĵ) dan agar |A × B| = 0 (B kelipatan A).", "Set the components so that A · B = 0 (e.g. A = 3î+4ĵ, B = 4î−3ĵ) and so that |A × B| = 0 (B a multiple of A).") },
     ],
     questions: [
       b("Mengapa 3 N + 4 N tidak selalu menghasilkan 7 N?", "Why doesn't 3 N + 4 N always equal 7 N?"),
@@ -318,7 +318,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
     activities: [
       { tab: b("Efek Rumah Kaca", "Greenhouse Effect"), task: b("Bandingkan tombol Pra-industri, Saat ini, dan 2× pra-industri. Minta siswa mencatat suhu dan ΔF untuk tiap keadaan.", "Compare the Pre-industrial, Today and 2× buttons. Have students record the temperature and ΔF for each.") },
-      { tab: b("Neraca Energi", "Energy Balance"), task: b("Mulai dari ε = 0, lalu naikkan. Tanyakan mengapa Tₛ tidak bergantung pada ketebalan atmosfer di model ini.", "Start at ε = 0 and raise it. Ask why Tₛ does not depend on how thick the atmosphere is in this model.") },
+      { tab: b("Neraca Energi", "Energy Balance"), task: b("Mulai dari ε = 0, lalu naikkan. Diskusikan: di model ini ε menyatakan seberapa banyak inframerah dari permukaan yang diserap atmosfer, jadi makin besar ε, makin hangat Tₛ.", "Start at ε = 0 and raise it. Discuss: in this model ε represents how much of the surface's infrared the atmosphere absorbs, so the larger ε, the warmer Tₛ.") },
       { tab: b("CO₂ & Suhu", "CO₂ & Temperature"), task: b("Tunjukkan bahwa setiap penggandaan CO₂ menambah pemanasan yang hampir sama (hubungan logaritmik).", "Show that each doubling of CO₂ adds almost the same warming (a logarithmic relationship).") },
       { tab: b("Dampak & Solusi", "Impacts & Solutions"), task: b("Diskusi kelompok: pilih satu dampak di daerah kalian dan usulkan satu mitigasi serta satu adaptasi.", "Group discussion: pick one local impact and propose one mitigation and one adaptation step.") },
     ],

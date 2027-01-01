@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script>
 /* English text for this page (the shared dictionary translates Indonesian text nodes and canvas labels). */
 Object.assign(window.RF_DICT = window.RF_DICT || {}, {
@@ -34,6 +34,7 @@ Object.assign(window.RF_DICT = window.RF_DICT || {}, {
 "Konstanta surya S (W/m²)":"Solar constant S (W/m²)",
 "Emisivitas atmosfer ε":"Atmospheric emissivity ε",
 "Energi diserap (W/m²)":"Absorbed energy (W/m²)",
+"Energi diserap = S (1 − α) / 4":"Absorbed energy = S (1 − α) / 4",
 "Suhu efektif Tₑ":"Effective temperature Tₑ",
 "Suhu permukaan Tₛ":"Surface temperature Tₛ",
 "Penghangatan oleh atmosfer":"Warming from the atmosphere",
@@ -73,6 +74,7 @@ Object.assign(window.RF_DICT = window.RF_DICT || {}, {
 "dipantulkan":"reflected",
 "CO₂ (ppm)":"CO₂ (ppm)",
 "Suhu (°C)":"Temperature (°C)",
+"ΔT (°C)":"ΔT (°C)",
 "posisi kamu":"your setting",
 });
 </script>
@@ -180,7 +182,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="card">
     <div class="card-title">Parameter</div>
     <div class="cr"><label>Konsentrasi CO₂ (ppm)</label><input type="range" id="g-co2" min="180" max="1120" step="5" value="425" oninput="gUpdate()"><span class="cv" id="g-co2v">425</span></div>
-    <div class="cr"><label>Albedo (pantulan)</label><input type="range" id="g-alb" min="0.2" max="0.4" step="0.01" value="0.30" oninput="gUpdate()"><span class="cv" id="g-albv">0.30</span></div>
+    <div class="cr"><label>Albedo (pantulan)</label><input type="range" id="g-alb" min="0.27" max="0.33" step="0.01" value="0.30" oninput="gUpdate()"><span class="cv" id="g-albv">0.30</span></div>
     <div class="btns">
       <button class="btn btn-outline" onclick="gSet(280)">Pra-industri</button>
       <button class="btn btn-outline" onclick="gSet(425)">Saat ini</button>
@@ -368,7 +370,7 @@ function nUpdate(){
   const Ein=S*(1-a)/4, Te=Math.pow(Ein/SIGMA,0.25), Ts=Te*Math.pow(2/(2-e),0.25);
   document.getElementById('n-pills').innerHTML =
     pill('Energi diserap (W/m²)', fmt(Ein,0)) +
-    pill('Suhu efektif Tₑ', fmt(Te,0)+' K · '+fmt(Te-273.15,0)+' °C') +
+    pill('Suhu efektif Tₑ', fmt(Te,1)+' K · '+fmt(Te-273.15,1)+' °C') +
     pill('Suhu permukaan Tₛ', fmt(Ts,0)+' K · '+fmt(Ts-273.15,1)+' °C', 'var(--accent)') +
     pill('Penghangatan oleh atmosfer', '+'+fmt(Ts-Te,1)+' °C');
 }
@@ -385,7 +387,7 @@ function cDraw(){
   for(let t=y0;t<=y1;t++){ ctx.beginPath(); ctx.moveTo(ml,Y(t)); ctx.lineTo(ml+pw,Y(t)); ctx.stroke(); ctx.textAlign='right'; ctx.fillText((t>0?'+':'')+t, ml-6, Y(t)+3); }
   for(let c=200;c<=1100;c+=100){ ctx.beginPath(); ctx.moveTo(X(c),mt); ctx.lineTo(X(c),mt+ph); ctx.stroke(); ctx.textAlign='center'; ctx.fillText(c, X(c), mt+ph+14); }
   ctx.fillStyle=tc(); ctx.textAlign='center'; ctx.fillText('CO₂ (ppm)', ml+pw/2, H-4);
-  ctx.save(); ctx.translate(12, mt+ph/2); ctx.rotate(-Math.PI/2); ctx.fillText('Suhu (°C)', 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(12, mt+ph/2); ctx.rotate(-Math.PI/2); ctx.fillText('ΔT (°C)', 0, 0); ctx.restore();
   ctx.strokeStyle=ac(); ctx.lineWidth=2.5; ctx.beginPath();
   for(let c=x0;c<=x1;c+=5){ const y=Y(dT(c,0.30)); c===x0?ctx.moveTo(X(c),y):ctx.lineTo(X(c),y); } ctx.stroke();
   MILES.forEach(([c])=>{ ctx.fillStyle='#e07020'; ctx.beginPath(); ctx.arc(X(c),Y(dT(c,0.30)),5,0,Math.PI*2); ctx.fill(); });
@@ -401,9 +403,9 @@ window.addEventListener('load', () => { gUpdate(); nUpdate(); requestAnimationFr
 // RF.redraw() (theme/language switch) fires a resize event, so refresh numbers too.
 window.addEventListener('resize', () => { gUpdate(); nUpdate(); const id=document.querySelector('.sec.active')?.id; if(id==='s-grafik') cDraw(); });
 </script>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('pemanasan-global','quiz-container');}</script>
 </body>
 </html>

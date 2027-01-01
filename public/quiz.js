@@ -53,12 +53,14 @@
 
     const pool = () => units.flatMap(u => window.QUIZ_BANKS[u].map((_, i) => ({ u, i })));
     let n = opts.defaultN || 10;
-    let phase = 'setup', questions = [], answers = [], current = 0, answered = false, lastResult = null;
+    let phase = 'setup', questions = [], answers = [], current = 0, answered = false, lastResult = null, retryRound = false;
     let attempts = 0;
 
     function poolMax() { return Math.max(min, Math.min(max, pool().length)); }
 
-    function build(list) {
+    function build(list, retry) {
+      if (!list.length) { phase = 'setup'; render(); return; } // nothing to ask: stay on the setup screen
+      retryRound = !!retry;
       questions = list.map(x => ({ u: x.u, i: x.i, order: shuffle(window.QUIZ_BANKS[x.u][x.i].opts.map((_, k) => k)) }));
       answers = new Array(questions.length).fill(null);
       current = 0; answered = false; phase = 'question';
@@ -144,7 +146,8 @@
       phase = 'result';
       const s = score(), total = questions.length, pct = Math.round(s / total * 100);
       let newBest = false;
-      if (storeKey) {
+      // A "retry missed" round is practice only: it doesn't count as a best score, an attempt or a finished quiz.
+      if (storeKey && !retryRound) {
         const best = LS.get(storeKey);
         if (!best || pct > best.pct || (pct === best.pct && total > best.total)) {
           LS.set(storeKey, { pct, score: s, total, at: Date.now() });
@@ -154,13 +157,13 @@
       lastResult = { newBest };
       // Count finished quizzes in Vercel Web Analytics (no personal data: unit, question count and score band only).
       try {
-        if (typeof window.va === 'function') {
-          window.va('event', { name: 'quiz_complete', data: { unit: storeKey ? storeKey.replace('rf-quiz-best:', '') : 'custom', questions: total, pct: Math.round(pct / 10) * 10 } });
+        if (typeof window.va === 'function' && !retryRound) {
+          window.va('event', { name: 'quiz_complete', data: { unit: storeKey ? storeKey.replace('rf-quiz-best:', '').replace(/^kelas-.*/, 'kelas') : 'custom', questions: total, pct: Math.round(pct / 10) * 10 } });
         }
       } catch (e) { /* analytics is optional */ }
-      attempts++;
+      if (!retryRound) attempts++;
       if (typeof opts.onFinish === 'function') {
-        try { opts.onFinish({ score: s, total, pct, attempt: attempts }); } catch (e) { /* caller's problem */ }
+        try { opts.onFinish({ score: s, total, pct, attempt: attempts, retry: retryRound }); } catch (e) { /* caller's problem */ }
       }
       render();
     }
@@ -211,7 +214,7 @@
         ${breakdown}${review}`;
       container.querySelector('[data-act=again]').addEventListener('click', () => start(questions.length));
       const w = container.querySelector('[data-act=wrong]');
-      if (w) w.addEventListener('click', () => { lastResult = null; build(shuffle(wrong.map(q => ({ u: q.u, i: q.i })))); });
+      if (w) w.addEventListener('click', () => { lastResult = null; build(shuffle(wrong.map(q => ({ u: q.u, i: q.i }))), true); });
       container.querySelector('[data-act=setup]').addEventListener('click', () => { phase = 'setup'; if (opts.onSetup) opts.onSetup(); render(); });
     }
 
@@ -223,6 +226,7 @@
 
     function onKey(e) {
       if (phase !== 'question' || !container.offsetParent) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return; // leave Ctrl+C and other shortcuts alone
       const tag = (e.target && e.target.tagName) || '';
       if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
       const k = e.key.toLowerCase();

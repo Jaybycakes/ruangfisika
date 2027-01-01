@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script src="rf-shared.js?v=3"></script>
-<title>Unit 13 — Energi Terbarukan | Ruang Fisika</title>
+<title>Unit 13: Energi Terbarukan — Ruang Fisika</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -177,9 +177,9 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
 <!-- ===== SOLAR PV ===== -->
 <div class="page" id="page-solar">
   <div class="page-title" style="color:var(--solar)">Panel Surya Fotovoltaik (PV)</div>
-  <div class="page-desc">Panel surya PV mengubah energi foton cahaya matahari langsung menjadi energi listrik melalui efek fotolistrik pada sel semikonduktor (silikon). Efisiensinya dipengaruhi sudut panel, intensitas cahaya, dan suhu.</div>
+  <div class="page-desc">Panel surya PV mengubah energi foton cahaya matahari langsung menjadi energi listrik melalui efek fotovoltaik pada sel semikonduktor (silikon). Efisiensinya dipengaruhi sudut panel, intensitas cahaya, dan suhu.</div>
   <div class="pill-row">
-    <span class="pill">Efek Fotolistrik</span><span class="pill">Sel Semikonduktor</span><span class="pill">Irradiance</span><span class="pill">Koefisien Suhu</span>
+    <span class="pill">Efek Fotovoltaik</span><span class="pill">Sel Semikonduktor</span><span class="pill">Irradiance</span><span class="pill">Koefisien Suhu</span>
   </div>
   <div class="sim-card">
     <div class="sim-card-title">Simulator Panel Surya PV</div>
@@ -193,7 +193,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
     <div class="stats-row">
       <div class="stat"><div class="stat-val solar-c" id="solar-power">—</div><div class="stat-label">Daya keluar (W)</div></div>
       <div class="stat"><div class="stat-val solar-c" id="solar-eff-actual">—</div><div class="stat-label">Efisiensi aktual (%)</div></div>
-      <div class="stat"><div class="stat-val solar-c" id="solar-daily">—</div><div class="stat-label">Energi harian (kWh)</div></div>
+      <div class="stat"><div class="stat-val solar-c" id="solar-daily">—</div><div class="stat-label">Energi harian (kWh, ~4,5 jam puncak matahari)</div></div>
       <div class="stat"><div class="stat-val solar-c" id="solar-co2">—</div><div class="stat-label">CO₂ dicegah (kg/hari)</div></div>
     </div>
     <div class="energy-bar-wrap">
@@ -410,7 +410,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
       <thead><tr><th>Teknologi</th><th>Kapasitas</th><th>Efisiensi</th><th>Durasi</th><th>Biaya</th><th>Contoh</th></tr></thead>
       <tbody>
         <tr><td style="color:#60a5fa;font-weight:600">Baterai Lithium-ion</td><td>kWh–MWh</td><td>90–95%</td><td>Jam</td><td>Mahal</td><td>Tesla Powerwall</td></tr>
-        <tr><td style="color:#34d399;font-weight:600">PLTA Pompa (Pumped Hydro)</td><td>GWh</td><td>70–85%</td><td>Jam–Hari</td><td>Sedang</td><td>PLTA Cirata</td></tr>
+        <tr><td style="color:#34d399;font-weight:600">PLTA Pompa (Pumped Hydro)</td><td>GWh</td><td>70–85%</td><td>Jam–Hari</td><td>Sedang</td><td>PLTA Upper Cisokan (dalam pembangunan)</td></tr>
         <tr><td style="color:#f59e0b;font-weight:600">Tangki Air Panas (Termal)</td><td>kWh–MWh</td><td>80–90%</td><td>Jam</td><td>Murah</td><td>Pemanas air surya</td></tr>
         <tr><td style="color:#a78bfa;font-weight:600">Hidrogen (Fuel Cell)</td><td>MWh–TWh</td><td>40–60%</td><td>Hari–Musiman</td><td>Sangat mahal</td><td>Masih berkembang</td></tr>
         <tr><td style="color:#fb923c;font-weight:600">Compressed Air (CAES)</td><td>GWh</td><td>60–70%</td><td>Jam–Hari</td><td>Sedang</td><td>McIntosh, Alabama</td></tr>
@@ -524,15 +524,15 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
 <!-- ===== INDONESIA ===== -->
 <div class="page" id="page-indonesia">
   <div class="page-title">Potensi Energi Terbarukan Indonesia</div>
-  <div class="page-desc">Indonesia memiliki potensi energi terbarukan terbesar di Asia Tenggara — ~442 GW total potensi teknis. Namun baru ~13% bauran energi nasional berasal dari sumber terbarukan (2023).</div>
+  <div class="page-desc">Indonesia memiliki potensi energi terbarukan terbesar di Asia Tenggara — ~442 GW total potensi teknis. Target bauran EBT untuk 2025 adalah 23%, tetapi pada 2024 porsinya baru sekitar 14–15%.</div>
   <div class="sim-card">
     <div class="sim-card-title">Potensi Per Wilayah</div>
     <div class="region-grid">
       <div class="region-card"><div class="region-name">Sumatera</div><div class="region-tags"><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(167,139,250,0.15);color:var(--bio)">Biomassa</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Sarulla & Bukit Daun (geothermal). Biomassa kelapa sawit & karet terbesar.</p></div>
       <div class="region-card"><div class="region-name">Jawa</div><div class="region-tags"><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(167,139,250,0.15);color:var(--bio)">Biomassa</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Kamojang & Darajat (geothermal). Biogas dari limbah gula & singkong.</p></div>
       <div class="region-card"><div class="region-name">Kalimantan</div><div class="region-tags"><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span><span class="rtag" style="background:rgba(167,139,250,0.15);color:var(--bio)">Biomassa</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Sungai Mahakam & Kapuas → PLTA besar. Hutan tropis = potensi biomassa.</p></div>
-      <div class="region-card"><div class="region-name">Sulawesi</div><div class="region-tags"><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Lahendong (geothermal). PLTA Poso & Bakaru dari Sungai Larona.</p></div>
-      <div class="region-card"><div class="region-name">NTT & NTB</div><div class="region-tags"><span class="rtag" style="background:rgba(56,189,248,0.15);color:var(--wind)">Angin</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Kecepatan angin tertinggi di Indonesia. PLTB Sidrap 75 MW & Jeneponto.</p></div>
+      <div class="region-card"><div class="region-name">Sulawesi</div><div class="region-tags"><span class="rtag" style="background:rgba(248,113,113,0.15);color:var(--geo)">Geothermal</span><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Lahendong (geothermal). PLTA Poso & Bakaru dari Sungai Larona. PLTB Sidrap 75 MW & Jeneponto di Sulawesi Selatan.</p></div>
+      <div class="region-card"><div class="region-name">NTT & NTB</div><div class="region-tags"><span class="rtag" style="background:rgba(56,189,248,0.15);color:var(--wind)">Angin</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Potensi angin dan surya tinggi.</p></div>
       <div class="region-card"><div class="region-name">Papua</div><div class="region-tags"><span class="rtag" style="background:rgba(52,211,153,0.15);color:var(--hydro)">PLTA</span><span class="rtag" style="background:rgba(245,158,11,0.15);color:var(--solar)">Surya</span></div><p style="font-size:12px;color:var(--muted);margin-top:8px">Potensi PLTA terbesar — Sungai Mamberamo ≈ 24 GW teoritis.</p></div>
     </div>
   </div>
@@ -544,8 +544,8 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
     <div class="sim-card-title">Fakta Kunci Indonesia</div>
     <div class="stats-row">
       <div class="stat"><div class="stat-val accent-c">~442 GW</div><div class="stat-label">Total potensi teknis EBT</div></div>
-      <div class="stat"><div class="stat-val accent-c">~13%</div><div class="stat-label">Bauran EBT nasional (2023)</div></div>
-      <div class="stat"><div class="stat-val accent-c">23%</div><div class="stat-label">Target bauran EBT 2025</div></div>
+      <div class="stat"><div class="stat-val accent-c">~14–15%</div><div class="stat-label">Bauran EBT nasional (2024, perkiraan)</div></div>
+      <div class="stat"><div class="stat-val accent-c">23%</div><div class="stat-label">Target bauran EBT untuk 2025</div></div>
       <div class="stat"><div class="stat-val accent-c">#1</div><div class="stat-label">Potensi geothermal terbesar di dunia</div></div>
     </div>
   </div>
@@ -566,7 +566,7 @@ function showTab(name){
 
 // ===== CHAIN =====
 const CHAINS={
-  solar:{color:'#f59e0b',steps:[{icon:'☀️',label:'Energi Foton\n(Cahaya Matahari)',sub:'Sumber'},{icon:'⚡',label:'Efek Fotolistrik\n(Sel Silikon)',sub:'Konversi 1'},{icon:'🔋',label:'Arus DC\n(Listrik Searah)',sub:'Output sel'},{icon:'🔄',label:'Inverter\n(DC → AC)',sub:'Konversi 2'},{icon:'🏠',label:'Listrik AC\n(Siap pakai)',sub:'Output akhir'}],desc:'Panel surya menggunakan efek fotolistrik: foton cahaya menabrak elektron di semikonduktor silikon, membebaskannya dan menciptakan arus listrik DC. Inverter kemudian mengubah DC menjadi AC untuk digunakan rumah tangga.'},
+  solar:{color:'#f59e0b',steps:[{icon:'☀️',label:'Energi Foton\n(Cahaya Matahari)',sub:'Sumber'},{icon:'⚡',label:'Efek Fotovoltaik\n(Sel Silikon)',sub:'Konversi 1'},{icon:'🔋',label:'Arus DC\n(Listrik Searah)',sub:'Output sel'},{icon:'🔄',label:'Inverter\n(DC → AC)',sub:'Konversi 2'},{icon:'🏠',label:'Listrik AC\n(Siap pakai)',sub:'Output akhir'}],desc:'Panel surya menggunakan efek fotovoltaik: foton cahaya menabrak elektron di semikonduktor silikon, membebaskannya dan menciptakan arus listrik DC. Inverter kemudian mengubah DC menjadi AC untuk digunakan rumah tangga.'},
   thermal:{color:'#fb923c',steps:[{icon:'☀️',label:'Energi Radiasi\n(Cahaya Matahari)',sub:'Sumber'},{icon:'🔆',label:'Kolektor\n(Absorpsi Panas)',sub:'Konversi 1'},{icon:'💧',label:'Fluida Panas\n(Air/Oli)',sub:'Medium'},{icon:'🌡️',label:'Kalor Tersimpan\n(Tangki air panas)',sub:'Penyimpanan'},{icon:'🚿',label:'Panas Terpakai\n(Air panas/uap)',sub:'Output akhir'}],desc:'Kolektor surya termal menyerap radiasi matahari dan mengubahnya menjadi panas pada fluida. Berbeda dengan PV, energi disimpan sebagai panas pada tangki air — lebih murah dan efisiensi termal lebih tinggi (50–70%).'},
   wind:{color:'#38bdf8',steps:[{icon:'💨',label:'Energi Kinetik\n(Angin)',sub:'Sumber'},{icon:'🌀',label:'Bilah Berputar\n(Rotor)',sub:'Konversi 1'},{icon:'⚙️',label:'Gearbox\n(Percepat rotasi)',sub:'Transmisi'},{icon:'🔌',label:'Generator\n(Rotasi → Listrik)',sub:'Konversi 2'},{icon:'🏭',label:'Listrik AC\n(Ke jaringan)',sub:'Output akhir'}],desc:'Angin mendorong bilah turbin, mengubah energi kinetik menjadi energi mekanik rotasi. Gearbox meningkatkan kecepatan putar untuk generator. Daya berbanding lurus dengan pangkat tiga kecepatan angin (P ∝ v³).'},
   hydro:{color:'#34d399',steps:[{icon:'🏔️',label:'Energi Potensial\n(Air di ketinggian)',sub:'Sumber'},{icon:'⬇️',label:'Jatuh Bebas\n(Penstock)',sub:'Konversi 1'},{icon:'💧',label:'Energi Kinetik\n(Air berkecepatan)',sub:'Medium'},{icon:'⚙️',label:'Turbin Air\n(Francis/Kaplan)',sub:'Konversi 2'},{icon:'⚡',label:'Generator\n(→ Listrik)',sub:'Output akhir'}],desc:'Air di ketinggian memiliki energi potensial (Ep = mgh). Saat mengalir ke bawah melalui penstock, Ep berubah menjadi energi kinetik, lalu memutar turbin dan generator. Efisiensi tertinggi di antara semua EBT (85–95%).'},
@@ -690,13 +690,14 @@ function solarCalc(){
   const effA=eff0*(1-0.005*(T-25));
   const P=A*irr*Math.cos(ang*Math.PI/180)*effA;
   s('solar-power',P.toFixed(1));s('solar-eff-actual',(effA*100).toFixed(2));
-  s('solar-daily',(P*8/1000).toFixed(2));s('solar-co2',(P*8/1000*0.82).toFixed(2));
+  // ~4.5 jam puncak matahari (peak sun hours) per hari, khas Indonesia
+  s('solar-daily',(P*4.5/1000).toFixed(2));s('solar-co2',(P*4.5/1000*0.82).toFixed(2));
   const pct=Math.min(100,(effA/0.3)*100);
   document.getElementById('solar-bar').style.width=pct.toFixed(1)+'%';
   s('solar-bar-pct',(effA*100).toFixed(2)+'%');
-  solarDraw(P,A,irr,ang);
+  solarDraw(P,A,irr,ang,effA*100);
 }
-function solarDraw(P,A,irr,ang){
+function solarDraw(P,A,irr,ang,effPct){
   const cv=document.getElementById('solar-canvas');
   const ctx=cv.getContext('2d');
   const W=cv.offsetWidth||600;cv.width=W;cv.height=190;
@@ -713,7 +714,7 @@ function solarDraw(P,A,irr,ang){
   ctx.strokeStyle='rgba(245,158,11,0.4)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
   ctx.beginPath();ctx.moveTo(sunX+18,sunY);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='#7a8ba0';ctx.font='11px monospace';
-  ctx.fillText('P = '+P.toFixed(1)+' W',W*.68,55);ctx.fillText('I = '+irr+' W/m²',W*.68,72);ctx.fillText('θ = '+ang+'°',W*.68,89);ctx.fillText('η = '+(g('solar-eff-actual')||'—')+'%',W*.68,106);
+  ctx.fillText('P = '+P.toFixed(1)+' W',W*.68,55);ctx.fillText('I = '+irr+' W/m²',W*.68,72);ctx.fillText('θ = '+ang+'°',W*.68,89);ctx.fillText('η = '+(isFinite(effPct)?effPct.toFixed(2):'—')+'%',W*.68,106);
   ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,165);ctx.lineTo(W,165);ctx.stroke();
   ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fillRect(0,165,W,25);
 }
@@ -772,11 +773,11 @@ function windCalc(){
   const v=g('wind-speed'),r=g('wind-blade'),Cp=g('wind-cp'),rho=g('wind-rho');
   s('wind-speed-val',v.toFixed(1));s('wind-blade-val',r);s('wind-cp-val',Cp.toFixed(2));s('wind-rho-val',rho.toFixed(3));
   const A=Math.PI*r*r,Pmax=.5*rho*A*Math.pow(v,3),P=Cp*Pmax;
-  s('wind-power',(P/1000).toFixed(1));s('wind-pmax',(Pmax/1000).toFixed(1));s('wind-eff',(Cp*100).toFixed(1));s('wind-daily',(P*24/1e9).toFixed(3));
+  s('wind-power',(P/1000).toFixed(1));s('wind-pmax',(Pmax/1000).toFixed(1));s('wind-eff',(Cp*100).toFixed(1));s('wind-daily',(P*24/1e6).toFixed(3));
 }
 function windAnimLoop(){
   const v=g('wind-speed'),r=g('wind-blade'),Cp=g('wind-cp');
-  const A=Math.PI*r*r,Pmax=.5*1.225*A*Math.pow(v,3),P=Cp*Pmax;
+  const rho=g('wind-rho'),A=Math.PI*r*r,Pmax=.5*rho*A*Math.pow(v,3),P=Cp*Pmax;
   const cv=document.getElementById('wind-canvas');
   const ctx=cv.getContext('2d');
   const W=cv.offsetWidth||600;if(cv.width!==W){cv.width=W;cv.height=200;}
@@ -801,7 +802,7 @@ function hydroCalc(){
   const H=g('hydro-h'),Q=g('hydro-q'),eff=g('hydro-eff')/100;
   s('hydro-h-val',H);s('hydro-q-val',Q);s('hydro-eff-val',g('hydro-eff'));
   const Pmax=1000*9.8*Q*H,P=eff*Pmax;
-  s('hydro-power',(P/1e6).toFixed(2));s('hydro-pmax',(Pmax/1e6).toFixed(2));s('hydro-daily',(P*24/1e12).toFixed(4));s('hydro-homes',Math.round(P/900).toLocaleString('id-ID'));
+  s('hydro-power',(P/1e6).toFixed(2));s('hydro-pmax',(Pmax/1e6).toFixed(2));s('hydro-daily',(P*24/1e9).toFixed(4));s('hydro-homes',Math.round(P/900).toLocaleString('id-ID'));
   hydroDraw(H,Q,P/1e6);
 }
 function hydroDraw(H,Q,PMW){
@@ -832,7 +833,7 @@ function geoCalc(){
   const carnot=(1-ToutK/TresK)*100;
   const Qavail=flow*4.18*(Tres-Tout);
   const P=eff*Qavail;
-  s('geo-power',(P/1000).toFixed(2));s('geo-carnot',carnot.toFixed(1));s('geo-annual',(P*8760/1000).toFixed(1));s('geo-co2',(P*8760/1000*0.7).toFixed(0));
+  s('geo-power',(P/1000).toFixed(2));s('geo-carnot',carnot.toFixed(1));s('geo-annual',(P*8760/1e6).toFixed(1));s('geo-co2',(P*8760/1000*0.7).toFixed(0));
 }
 ['geo-temp','geo-flow','geo-tout','geo-eff'].forEach(id=>document.getElementById(id).addEventListener('input',geoCalc));
 
@@ -841,9 +842,9 @@ function bioCalc(){
   const mass=g('bio-mass'),hv=g('bio-hv'),eff=g('bio-eff')/100;
   s('bio-mass-val',mass);s('bio-hv-val',hv.toFixed(1));s('bio-eff-val',g('bio-eff'));
   const Einput=mass*1000*hv/1000;
-  const P=eff*mass*1000*hv/86400;
-  const annual=P*8760/1e6;
-  s('bio-energy',Einput.toFixed(1));s('bio-power',(P/1000).toFixed(2));s('bio-annual',annual.toFixed(2));
+  const P=eff*mass*1000*hv/86400; // MJ/s = MW
+  const annual=P*8760/1000; // MWh → GWh
+  s('bio-energy',Einput.toFixed(1));s('bio-power',P.toFixed(2));s('bio-annual',annual.toFixed(2));
   s('bio-co2net','~0 neto jika replanting');
 }
 ['bio-mass','bio-hv','bio-eff'].forEach(id=>document.getElementById(id).addEventListener('input',bioCalc));
@@ -875,6 +876,7 @@ function storageCalc(){
   s('st-reliability',Math.min(24,metH).toString());
   s('st-batfinal',bat.toFixed(1));
 
+  if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   if(storageChartInstance)storageChartInstance.destroy();
   storageChartInstance=new Chart(document.getElementById('storage-chart'),{
     type:'line',
@@ -917,6 +919,7 @@ function cbCalc(){
   s('cb-investasi',invest.toFixed(0));s('cb-penghematan',totalSaving.toFixed(1));s('cb-roi',roi.toFixed(1));
   s('cb-payback',payback?payback.toFixed(0)+'thn':'> '+life+' thn');
   s('cb-lcoe',lcoe.toFixed(0));s('cb-co2total',(annualKwh*life*0.82/1000).toFixed(0));
+  if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   if(cbChartInstance)cbChartInstance.destroy();
   cbChartInstance=new Chart(document.getElementById('cb-chart'),{
     type:'line',
@@ -931,6 +934,7 @@ function cbCalc(){
 
 // ===== COMPARE =====
 function buildCompareChart(){
+  if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   new Chart(document.getElementById('compare-chart'),{
     type:'bar',
     data:{labels:['Surya PV','Surya Termal','Angin','PLTA','Geothermal','Biomassa'],
@@ -954,6 +958,7 @@ function buildMixChart(){
     s('mix-cf',(cf*100).toFixed(1)+'%');s('mix-co2',co2.toFixed(1));
   }
   s('mix-status',total===100?'✓ Valid':total<100?'Kurang '+(100-total)+'%':'Lebih '+(total-100)+'%');
+  if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   if(mixChartInstance)mixChartInstance.destroy();
   mixChartInstance=new Chart(document.getElementById('mix-chart'),{
     type:'doughnut',
@@ -966,6 +971,7 @@ function buildMixChart(){
 
 // ===== INDONESIA =====
 function buildIndonesiaChart(){
+  if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   new Chart(document.getElementById('indonesia-chart'),{
     type:'bar',
     data:{labels:['Surya','Angin','PLTA','Geothermal','Biomassa'],
@@ -983,6 +989,7 @@ function buildWindChart(){
   const r=40,Cp=.40,rho=1.225,A=Math.PI*r*r;
   const labels=[],data=[];
   for(let v=0;v<=25;v++){labels.push(v);data.push(((Cp*.5*rho*A*Math.pow(v,3))/1000).toFixed(1));}
+  if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   new Chart(document.getElementById('wind-chart'),{type:'line',data:{labels,datasets:[{label:'Daya (kW)',data,borderColor:'#38bdf8',backgroundColor:'rgba(56,189,248,0.08)',fill:true,borderWidth:2,pointRadius:1,tension:.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Kecepatan angin (m/s)',color:'#7a8ba0',font:{size:10}}},y:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Daya (kW)',color:'#7a8ba0',font:{size:10}}}}}});
 }
 
@@ -990,6 +997,7 @@ function buildWindChart(){
 function buildSolarAngleChart(){
   const labels=[],data=[];
   for(let a=0;a<=90;a+=5){labels.push(a+'°');data.push((2*800*Math.cos(a*Math.PI/180)*.20).toFixed(1));}
+  if(!window.Chart)return; // Chart.js CDN gagal dimuat: lewati grafik saja
   new Chart(document.getElementById('solar-angle-chart'),{type:'line',data:{labels,datasets:[{label:'Daya (W)',data,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.08)',fill:true,borderWidth:2,pointRadius:3,tension:.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Sudut panel (°)',color:'#7a8ba0',font:{size:10}}},y:{ticks:{color:'#7a8ba0',font:{size:10}},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Daya (W)',color:'#7a8ba0',font:{size:10}}}}}});
 }
 
@@ -1018,9 +1026,9 @@ window.addEventListener('load',()=>{
     <div id="quiz-container" class="quiz-wrap"></div>
   </div>
 </div>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>
 var _quizInited=false;
 function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('energi-terbarukan','quiz-container');}

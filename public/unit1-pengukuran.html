@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script src="rf-shared.js?v=3"></script>
 <title>Unit 1: Pengukuran & Besaran — Ruang Fisika</title>
 <style>
@@ -437,7 +437,8 @@ function drawVernier(ctx,W,H,len,meas){
   rr(ctx,jawX,oy-4,jawW,jawH,3);ctx.stroke();
 
   // Nonius ticks on jaw
-  const coincide=Math.round((len%1)*10);
+  // Base the coincident nonius line on the measured value (when shown) so the drawing matches the reading
+  const coincide=Math.round((meas?meas.val:len)*10)%10;
   ctx.save();
   ctx.beginPath();ctx.rect(jawX,oy-4,jawW,jawH);ctx.clip(); // clip to jaw
   for(let i=0;i<=10;i++){
@@ -470,8 +471,9 @@ function drawVernier(ctx,W,H,len,meas){
     ctx.strokeStyle=dark()?'rgba(60,80,160,0.5)':'rgba(80,100,180,0.3)';ctx.lineWidth=1;
     rr(ctx,boxX,boxY,boxW,boxH,6);ctx.stroke();
     ctx.fillStyle=tc2();ctx.font='10px system-ui';ctx.textAlign='left';
-    ctx.fillText('Skala utama: '+(Math.floor(meas.val/0.1)*0.1).toFixed(1)+' mm',boxX+8,boxY+18);
-    ctx.fillText('Nonius  ('+coincide+' × 0.1 mm)',boxX+8,boxY+33);
+    const mm0=Math.floor(meas.val+1e-9), nv=Math.round((meas.val-mm0)*10);
+    ctx.fillText('Skala utama: '+mm0+' mm',boxX+8,boxY+18);
+    ctx.fillText('Nonius: '+nv+' × 0.1 mm',boxX+8,boxY+33);
     ctx.fillStyle=tc();ctx.font='bold 12px system-ui';
     ctx.fillText('Total: '+meas.val.toFixed(2)+' mm',boxX+8,boxY+50);
   }
@@ -576,10 +578,10 @@ function drawMikro(ctx,W,H,len,meas){
     rr(ctx,boxX,boxY,boxW,boxH,6);ctx.fill();
     ctx.strokeStyle=dark()?'rgba(60,80,160,0.4)':'rgba(80,100,180,0.2)';ctx.lineWidth=1;
     rr(ctx,boxX,boxY,boxW,boxH,6);ctx.stroke();
-    const mm=Math.floor(meas.val),sub=(meas.val%1).toFixed(3);
+    const main=Math.floor(meas.val*2+1e-9)/2, n=Math.round((meas.val-main)*100);
     ctx.fillStyle=tc2();ctx.font='10px system-ui';ctx.textAlign='left';
-    ctx.fillText('Skala Utama: '+mm+'.0 mm',boxX+8,boxY+18);
-    ctx.fillText('Thimble:    +'+sub+' mm',boxX+8,boxY+33);
+    ctx.fillText('Skala utama: '+main.toFixed(1)+' mm',boxX+8,boxY+18);
+    ctx.fillText('Skala putar: '+n+' × 0.01 mm',boxX+8,boxY+33);
     ctx.fillStyle=tc();ctx.font='bold 12px system-ui';
     ctx.fillText('Hasil: '+meas.val.toFixed(3)+' mm',boxX+8,boxY+50);
   }
@@ -682,8 +684,13 @@ function fmtNum(v){
 
 /* ══════ 3. ANGKA PENTING ══════ */
 function countSF(str){
-  str=str.trim();
-  if(!str||isNaN(parseFloat(str)))return null;
+  // Accept decimal comma (Indonesian style) and ignore spaces
+  str=String(str).trim().replace(/\s+/g,'').replace(',','.');
+  // Strip a scientific-notation part: ×10⁴, x10^4, *10^-3, e-3, E+5
+  const sci=/^([+-]?(?:\d+\.?\d*|\.\d+))(?:[×xX*·]10(?:\^?[+-]?\d+|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)|[eE][+-]?\d+)$/.exec(str);
+  if(sci)str=sci[1];
+  // Reject anything that is not a plain number
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(str))return null;
   // Remove sign
   if(str[0]==='-'||str[0]==='+')str=str.slice(1);
   const hasDot=str.includes('.');
@@ -718,7 +725,7 @@ const AP_RULES=[
   {rule:'Nol di depan angka (kiri) BUKAN angka penting.',ex:'0.0045 → 2 AP &nbsp;|&nbsp; 0.120 → 3 AP'},
   {rule:'Nol di belakang angka tanpa koma bersifat ambigu (gunakan notasi ilmiah).',ex:'1200 → 2-4 AP? Tulis 1.20×10³ untuk 3 AP'},
   {rule:'Dalam penjumlahan/pengurangan: hasilnya disesuaikan dengan nilai desimal terkecil.',ex:'12.1 + 3.456 = 15.6 (bukan 15.556)'},
-  {rule:'Dalam perkalian/pembagian: hasilnya disesuaikan dengan jumlah AP terkecil.',ex:'2.5 × 3.14 = 7.9 (2 AP)'},
+  {rule:'Dalam perkalian/pembagian: hasilnya disesuaikan dengan jumlah AP terkecil.',ex:'2.5 × 3.16 = 7.9 (2 AP)'},
 ];
 
 function buildAPRules(){
@@ -731,11 +738,11 @@ function buildAPRules(){
 
 const AP_QUESTIONS=[
   {q:'Berapa angka penting pada 0.00520?',a:3,hint:'Nol terdepan bukan AP. Nol di belakang 52 di kanan koma adalah AP.'},
-  {q:'Berapa angka penting pada 1050?',a:3,hint:'Tanpa koma desimal, nol di belakang bersifat ambigu. Biasanya dihitung sampai angka non-nol terakhir sebelum nol ambiguu.'},
+  {q:'Berapa angka penting pada 1050?',a:3,hint:'Tanpa koma desimal, nol di belakang bersifat ambigu. Biasanya dihitung sampai angka non-nol terakhir sebelum nol ambigu.'},
   {q:'Berapa angka penting pada 3.0000?',a:5,hint:'Semua nol di kanan koma setelah angka non-nol adalah AP.'},
   {q:'Berapa angka penting pada 100.030?',a:6,hint:'Nol di antara angka non-nol adalah AP. Nol di kanan koma adalah AP.'},
   {q:'Berapa angka penting pada 0.00800?',a:3,hint:'Dua nol terdepan bukan AP. Tiga angka terakhir (800) dengan koma → 3 AP.'},
-  {q:'3.14 × 2.5 = ? (perhatikan AP)',a:'7.9',hint:'AP terkecil adalah 2 (dari 2.5), maka hasilnya 2 AP.',type:'text'},
+  {q:'3.16 × 2.5 = ? (perhatikan AP)',a:'7.9',hint:'AP terkecil adalah 2 (dari 2.5), maka hasilnya 2 AP.',type:'text'},
   {q:'Berapa angka penting pada 2.050×10⁴?',a:4,hint:'Notasi ilmiah: hitung AP pada 2.050 → 4.'},
   {q:'12.11 + 18.0 = ? (perhatikan AP)',a:'30.1',hint:'Penjumlahan: ambil 1 desimal (dari 18.0).',type:'text'},
 ];
@@ -757,7 +764,7 @@ function apNext(){
 
 function apCheck2(){
   const q=AP_QUESTIONS[apIdx];
-  const ans=document.getElementById('ap-ans').value.trim();
+  const ans=document.getElementById('ap-ans').value.trim().replace(',','.');
   const correct=String(q.a)===ans||parseFloat(ans)===q.a;
   document.getElementById('ap-fb').innerHTML=correct
     ?`<div class="co co-green">✓ Benar! Jawabannya adalah ${q.a}.</div>`
@@ -848,7 +855,7 @@ function drawDist(){
   // Stats
   document.getElementById('e-stats').innerHTML=[
     ['Rata-rata x̄',mean.toFixed(3)],
-    ['Std. Dev. s',std.toFixed(3)],
+    ['Simpangan baku s',std.toFixed(3)],
     ['x̄ ± s',(mean-std).toFixed(3)+' – '+(mean+std).toFixed(3)],
     ['Nilai benar x₀',x0],
   ].map(([l,v])=>`<div class="pill"><div class="pl">${l}</div><div class="pv" style="font-size:12px">${v}</div></div>`).join('');
@@ -867,9 +874,9 @@ window.addEventListener('resize',()=>{
   if(id==='s-analisis') drawDist();
 });
 </script>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('pengukuran','quiz-container');}</script>
 </body>
 </html>

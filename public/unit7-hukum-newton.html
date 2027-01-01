@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script src="rf-shared.js?v=3"></script>
-<title>Unit 7: Hukum Newton — Ruang Fisika</title>
+<title>Unit 5: Hukum Newton — Ruang Fisika</title>
 <style>
 :root{
   --bg:#f4f5f9;--bg2:#ffffff;--bg3:#edf0f8;
@@ -172,7 +172,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
       <tr><td>Buku di meja</td><td>Gravitasi bumi → buku (ke bawah)</td><td>Buku menarik bumi (ke atas)</td></tr>
       <tr><td>Roket</td><td>Roket mendorong gas (ke belakang)</td><td>Gas mendorong roket (ke depan)</td></tr>
       <tr><td>Berenang</td><td>Tangan mendorong air (ke belakang)</td><td>Air mendorong tangan (ke depan)</td></tr>
-      <tr><td>Tembakan senjata</td><td>Bubuk mesiu → peluru (ke depan)</td><td>Peluru → senjata mundur (ke belakang)</td></tr>
+      <tr><td>Tembakan senjata</td><td>Senapan mendorong peluru (ke depan)</td><td>Peluru mendorong senapan (ke belakang)</td></tr>
     </table>
   </div>
 </div>
@@ -206,7 +206,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="card-title">Gaya-Gaya Umum</div>
     <table>
       <tr><th>Gaya</th><th>Rumus</th><th>Keterangan</th></tr>
-      <tr><td>Berat</td><td class="num">W = m · g</td><td>g ≈ 9.8 m/s²</td></tr>
+      <tr><td>Berat</td><td class="num">w = m · g</td><td>g ≈ 9.8 m/s²</td></tr>
       <tr><td>Normal</td><td class="num">N = m · g · cos θ</td><td>Tegak lurus permukaan</td></tr>
       <tr><td>Gesekan statis</td><td class="num">f_s ≤ μ_s · N</td><td>Saat benda diam</td></tr>
       <tr><td>Gesekan kinetis</td><td class="num">f_k = μ_k · N</td><td>Saat benda bergerak</td></tr>
@@ -316,7 +316,7 @@ function n2Update(){
   document.getElementById('n2-mv').textContent=m.toFixed(1)+' kg';
   document.getElementById('n2-muv').textContent=mu.toFixed(2);
   document.getElementById('n2-gv').textContent=g.toFixed(1);
-  const fric=mu*m*g;
+  const fric=Math.min(F,mu*m*g); // static friction matches F until it reaches μmg
   const Fnet=Math.max(0,F-fric);
   const a=Fnet/m;
   document.getElementById('n2-pills').innerHTML=[
@@ -397,13 +397,13 @@ function n2Play(){
   const fric=mu*m*g;
   const a=Math.max(0,(F-fric)/m);
   n2X=0;n2V=0;n2T=0;n2Data=[[0,0]];
-  const maxTime=Math.sqrt(2*(+document.getElementById('n2-canvas').style.width.replace('px','')-80)/(a||0.01)/2);
+  const maxTime=10; // s — stops the animation even when a = 0
   function step(){
     n2T+=1/60;n2V+=a/60;n2X+=n2V/60;
     n2Data.push([n2T,n2V]);
     n2DrawScene(n2X,n2V);
     n2DrawVT(n2Data);
-    if(n2X<300) n2Anim=requestAnimationFrame(step);
+    if(n2X<300&&n2T<maxTime) n2Anim=requestAnimationFrame(step);
   }
   n2Anim=requestAnimationFrame(step);
 }
@@ -498,9 +498,9 @@ window.addEventListener('resize',()=>{
   if(id==='s-n3') n3Draw();
 });
 </script>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('hukum-newton','quiz-container');}</script>
 </body>
 </html>

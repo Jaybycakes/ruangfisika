@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script>
 Object.assign(window.RF_DICT = window.RF_DICT || {}, {
 "Kelas — Ruang Fisika":"Class — Ruang Fisika",
@@ -19,7 +19,11 @@ Object.assign(window.RF_DICT = window.RF_DICT || {}, {
 "Kode kelas":"Class code",
 "Tautan untuk siswa":"Link for students",
 "Tautan guru (rahasia)":"Teacher link (secret)",
-"Simpan tautan guru ini, misalnya dengan mengirimnya ke WhatsApp atau email Anda sendiri. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.":"Save this teacher link, for example by sending it to your own WhatsApp or email. Anyone with it can see student scores, and it cannot be sent again.",
+"Simpan tautan guru ini, misalnya dengan mengirimnya ke WhatsApp atau email Anda sendiri. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dipulihkan jika hilang.":"Save this teacher link, for example by sending it to your own WhatsApp or email. Anyone with it can see student scores, and it cannot be recovered if lost.",
+"Tulis nomor absen dan nama depanmu, misalnya 12 Budi. Nilaimu akan dikirim ke gurumu.":"Write your roll number and first name, for example 12 Budi. Your score will be sent to your teacher.",
+"Nomor absen dan nama depan":"Roll number and first name",
+"Fase E":"Phase E",
+"Fase F":"Phase F",
 "Kirim ke WhatsApp saya":"Send to my WhatsApp",
 "Kirim ke email saya":"Send to my email",
 "Simpan tautan guru":"Save the teacher link",
@@ -165,7 +169,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="link-row"><code id="c-student"></code><button class="btn btn-outline" data-copy="c-student">Salin</button></div>
     <div class="card-title">Tautan guru (rahasia)</div>
     <div class="link-row"><code id="c-teacher"></code><button class="btn btn-outline" data-copy="c-teacher">Salin</button></div>
-    <div class="co co-amber">Simpan tautan guru ini, misalnya dengan mengirimnya ke WhatsApp atau email Anda sendiri. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dikirim ulang.</div>
+    <div class="co co-amber">Simpan tautan guru ini, misalnya dengan mengirimnya ke WhatsApp atau email Anda sendiri. Siapa pun yang punya tautan ini bisa melihat nilai siswa, dan tautan ini tidak bisa dipulihkan jika hilang.</div>
     <div class="btns">
       <a class="btn btn-primary" id="c-open">Buka hasil kelas</a>
       <a class="btn btn-outline" id="c-wa" target="_blank" rel="noopener">Kirim ke WhatsApp saya</a>
@@ -183,8 +187,8 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="sec-title">Masuk Kelas</div>
   <div class="sec-desc" id="j-title"></div>
   <div class="card" id="j-name-card">
-    <p style="font-size:13px;color:var(--text2);margin-bottom:8px">Tulis nama depan atau nomor absen saja. Nilaimu akan dikirim ke gurumu.</p>
-    <div class="cr"><label>Nama atau nomor absen</label><input class="inp" id="j-name" maxlength="40" autocomplete="off"></div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:8px">Tulis nomor absen dan nama depanmu, misalnya 12 Budi. Nilaimu akan dikirim ke gurumu.</p>
+    <div class="cr"><label for="j-name">Nomor absen dan nama depan</label><input class="inp" id="j-name" maxlength="40" autocomplete="off"></div>
     <div class="btns"><button class="btn btn-primary" id="j-go">Mulai</button></div>
   </div>
   <div class="card hide" id="j-quiz-card"><div id="j-quiz"></div></div>
@@ -221,9 +225,9 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 <div id="v-msg" class="co co-red hide"></div>
 </div></main>
 
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=4"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>
 (function () {
   const T = (a, b) => RF.T(a, b);
@@ -238,8 +242,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   /* Let the teacher send the secret link to themselves, so it is not lost with this device. */
   function setSendLinks(waId, mailId, c, k, title) {
     const msg = T('Tautan guru Ruang Fisika untuk kelas "', 'Ruang Fisika teacher link for the class "') + title + '" (' + T('kode', 'code') + ' ' + c + ').\n' +
-      T('Simpan tautan ini dan jangan dibagikan ke siswa:', 'Keep this link and do not share it with students:') + '\n' + teacherLink(c, k) + '\n\n' +
-      T('Tautan untuk siswa:', 'Link for students:') + '\n' + studentLink(c);
+      T('Simpan tautan ini dan jangan dibagikan ke siswa:', 'Keep this link and do not share it with students:') + '\n' + teacherLink(c, k);
     $(waId).href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     $(mailId).href = 'mailto:?subject=' + encodeURIComponent(T('Tautan guru Ruang Fisika', 'Ruang Fisika teacher link') + ' · ' + c) + '&body=' + encodeURIComponent(msg);
   }
@@ -276,9 +279,19 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   }
   function initCreate() {
     show('v-create');
-    $('c-units').innerHTML = RF.UNITS.map(u => `<label><input type="checkbox" value="${u.bank}"> <span>${esc(unitName(u.bank))}</span><small>${u.phase === 'E' ? 'E' : 'F'}</small></label>`).join('');
+    $('c-units').innerHTML = RF.UNITS.map(u => `<label><input type="checkbox" value="${u.bank}"> <span>${esc(unitName(u.bank))}</span><small>${u.phase === 'E' ? 'Fase E' : 'Fase F'}</small></label>`).join('');
     const pre = params.get('unit'); if (pre) pre.split(',').forEach(id => { const c = $('c-units').querySelector(`input[value="${CSS.escape(id)}"]`); if (c) c.checked = true; });
     $('c-n').oninput = () => { $('c-nv').textContent = $('c-n').value; };
+    // The slider can't ask for more questions than the chosen units have.
+    const capN = () => {
+      const chosen = [...$('c-units').querySelectorAll('input:checked')].map(c => c.value);
+      const pool = chosen.reduce((s, u) => s + ((window.QUIZ_BANKS && window.QUIZ_BANKS[u]) ? window.QUIZ_BANKS[u].length : 0), 0);
+      const max = Math.max(5, Math.min(30, pool || 30));
+      $('c-n').max = max;
+      if (+$('c-n').value > max) $('c-n').value = max;
+      $('c-nv').textContent = $('c-n').value;
+    };
+    $('c-units').addEventListener('change', capN); capN();
     $('c-go').onclick = async () => {
       const units = [...$('c-units').querySelectorAll('input:checked')].map(c => c.value);
       $('c-err').classList.add('hide');
@@ -314,6 +327,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     $('j-title').textContent = kelas.title + ' · ' + kelas.units.map(unitName).join(', ') + ' · ' + kelas.n + ' ' + T('soal', 'questions');
     const NAME = 'rf-kelas-nama:' + code;
     $('j-name').value = localStorage.getItem(NAME) || '';
+    $('j-name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('j-go').click(); } });
     $('j-go').onclick = () => {
       const name = $('j-name').value.trim();
       if (!name) { $('j-name').focus(); return; }
@@ -321,7 +335,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
       $('j-name-card').classList.add('hide');
       $('j-quiz-card').classList.remove('hide');
       const send = async res => {
-        if (res.total !== kelas.n) return; // "retry missed" rounds are practice only
+        if (res.retry) return; // "retry missed" rounds are practice only
         $('j-status').innerHTML = '';
         try {
           await api('POST', { aksi: 'kirim', kode: code, nama: name, skor: res.score, total: res.total, percobaan: res.attempt });
@@ -347,7 +361,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     $('r-table').innerHTML = '<p style="color:var(--text3)">' + T('Memuat…', 'Loading…') + '</p>';
     let data;
     try { data = await api('GET', null, '?kode=' + code + '&kunci=' + encodeURIComponent(key)); }
-    catch (e) { $('r-table').innerHTML = ''; return fail(e.status === 403 ? T('Tautan guru tidak cocok dengan kelas ini.', 'This teacher link does not match the class.') : e.status === 404 ? T('Kelas tidak ditemukan. Periksa kembali kode dari gurumu.', 'Class not found.') : T('Tidak bisa terhubung. Periksa internet lalu muat ulang halaman.', 'Could not connect. Check your internet and reload the page.')); }
+    catch (e) { $('r-table').innerHTML = ''; return fail(e.status === 403 ? T('Tautan guru tidak cocok dengan kelas ini.', 'This teacher link does not match the class.') : e.status === 404 ? T('Kelas tidak ditemukan. Periksa kembali tautan guru Anda.', 'Class not found. Check your teacher link.') : T('Tidak bisa terhubung. Periksa internet lalu muat ulang halaman.', 'Could not connect. Check your internet and reload the page.')); }
     const k = data.kelas;
     $('r-title').textContent = k.title + ' · ' + T('Kode', 'Code') + ' ' + k.code + ' · ' + k.units.map(unitName).join(', ');
     $('r-student').textContent = studentLink(k.code);
@@ -373,11 +387,11 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     show('v-results');
     $('r-refresh').onclick = loadResults;
     $('r-csv').onclick = () => {
-      const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+      const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }; // stop names running as spreadsheet formulas
       const lines = [['name', 'first_score', 'first_total', 'first_pct', 'best_pct', 'attempts'].join(',')]
         .concat(lastRows.map(r => [q(r.name), r.first.score, r.first.total, r.first.pct, r.best.pct, r.n].join(',')));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
       a.download = 'ruangfisika-kelas-' + code + '.csv'; a.click();
     };
     loadResults();

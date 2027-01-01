@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script src="rf-shared.js?v=3"></script>
-<title>Unit 10: Momentum &amp; Impuls — Ruang Fisika</title>
+<title>Unit 8: Momentum &amp; Impuls — Ruang Fisika</title>
 <style>
 :root{
   --bg:#f4f5f9;--bg2:#ffffff;--bg3:#edf0f8;
@@ -94,7 +94,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 <!-- ══ TUMBUKAN ══ -->
 <div class="sec active" id="s-tumbukan">
   <div class="sec-title">Tumbukan 1 Dimensi</div>
-  <div class="sec-desc">Dua benda bertumbukan. Momentum total selalu kekal; energi kinetik hanya kekal pada tumbukan elastis.</div>
+  <div class="sec-desc">Dua benda bertumbukan. Momentum total selalu kekal; energi kinetik hanya kekal pada tumbukan lenting sempurna.</div>
   <div class="two">
     <div class="card">
       <div class="card-title">Benda 1 (Biru)</div>
@@ -110,9 +110,9 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
   <div class="card">
     <div class="card-title">Jenis Tumbukan</div>
     <select class="sel" id="t-type" onchange="tUpdate()">
-      <option value="1">Elastis sempurna (e = 1) — energi kinetik kekal</option>
-      <option value="0.5">Tidak elastis (e = 0.5)</option>
-      <option value="0">Tidak elastis sempurna (e = 0) — benda menyatu</option>
+      <option value="1">Lenting sempurna (e = 1) — energi kinetik kekal</option>
+      <option value="0.5">Lenting sebagian (e = 0.5)</option>
+      <option value="0">Tidak lenting sama sekali (e = 0) — benda menyatu</option>
     </select>
   </div>
   <div class="card">
@@ -178,9 +178,9 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="card-title">Jenis Tumbukan</div>
     <table>
       <tr><th>Jenis</th><th>Koef. Restitusi (e)</th><th>Energi Kinetik</th></tr>
-      <tr><td>Elastis sempurna</td><td class="num">e = 1</td><td>Kekal</td></tr>
-      <tr><td>Tidak elastis</td><td class="num">0 &lt; e &lt; 1</td><td>Berkurang</td></tr>
-      <tr><td>Tidak elastis sempurna</td><td class="num">e = 0</td><td>Berkurang maksimum</td></tr>
+      <tr><td>Lenting sempurna (elastis)</td><td class="num">e = 1</td><td>Kekal</td></tr>
+      <tr><td>Lenting sebagian</td><td class="num">0 &lt; e &lt; 1</td><td>Berkurang</td></tr>
+      <tr><td>Tidak lenting sama sekali</td><td class="num">e = 0</td><td>Berkurang maksimum</td></tr>
     </table>
     <div class="fm" style="margin-top:10px">e = |v₂'− v₁'| / |v₁ − v₂|</div>
     <div class="fm">v₁' = (m₁v₁ + m₂v₂ − m₂e(v₁−v₂)) / (m₁+m₂)</div>
@@ -190,8 +190,8 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     <div class="card-title">Contoh Soal</div>
     <table>
       <tr><th>Situasi</th><th>m₁</th><th>v₁</th><th>m₂</th><th>v₂</th><th>Jenis</th></tr>
-      <tr><td>Bola biliar</td><td class="num">0.17 kg</td><td class="num">3 m/s</td><td class="num">0.17 kg</td><td class="num">0 m/s</td><td>Elastis</td></tr>
-      <tr><td>Mobil tabrakan</td><td class="num">1500 kg</td><td class="num">10 m/s</td><td class="num">1200 kg</td><td class="num">−5 m/s</td><td>Tidak elastis sempurna</td></tr>
+      <tr><td>Bola biliar</td><td class="num">0.17 kg</td><td class="num">3 m/s</td><td class="num">0.17 kg</td><td class="num">0 m/s</td><td>Lenting sempurna</td></tr>
+      <tr><td>Mobil tabrakan</td><td class="num">1500 kg</td><td class="num">10 m/s</td><td class="num">1200 kg</td><td class="num">−5 m/s</td><td>Tidak lenting sama sekali</td></tr>
     </table>
   </div>
 </div>
@@ -297,7 +297,9 @@ function drawBlock(ctx,x,y,w,h,color,label){
 
 function tShowResults(m1,v1,m2,v2){
   const e=+document.getElementById('t-type').value;
-  const{v1p,v2p}=tCalc(m1,v1,m2,v2,e);
+  // Benda 1 di kiri, benda 2 di kanan: keduanya hanya bertemu jika v₁ > v₂
+  const willCollide=v1>v2;
+  const{v1p,v2p}=willCollide?tCalc(m1,v1,m2,v2,e):{v1p:v1,v2p:v2};
   const pBefore=m1*v1+m2*v2;
   const pAfter=m1*v1p+m2*v2p;
   const keBefore=0.5*m1*v1**2+0.5*m2*v2**2;
@@ -314,7 +316,8 @@ function tShowResults(m1,v1,m2,v2){
       <tr><td>Momentum total (kg·m/s)</td><td class="num">${pBefore.toFixed(3)}</td><td class="num">${pAfter.toFixed(3)}</td><td class="num">${Math.abs(pBefore-pAfter)<0.001?'≈ 0':(pAfter-pBefore).toFixed(3)}</td></tr>
       <tr><td>Energi kinetik total (J)</td><td class="num">${keBefore.toFixed(3)}</td><td class="num">${keAfter.toFixed(3)}</td><td class="num">${(keAfter-keBefore).toFixed(3)}</td></tr>
     </table>
-    <div class="co co-green" style="margin-top:10px">✓ Momentum kekal: ${Math.abs(pBefore-pAfter)<0.01?'Ya (konservasi terpenuhi)':'Periksa parameter'}</div>
+    ${willCollide?'':'<div class="co co-amber" style="margin-top:10px">Benda tidak bertumbukan (v₁ ≤ v₂), jadi kecepatan tidak berubah.</div>'}
+    <div class="co co-green" style="margin-top:10px">✓ Momentum kekal: ${Math.abs(pBefore-pAfter)<0.01?'Ya (kekekalan terpenuhi)':'Periksa parameter'}</div>
   `;
 }
 
@@ -437,9 +440,9 @@ window.addEventListener('resize',()=>{
   if(id==='s-impuls') iUpdate();
 });
 </script>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('momentum-impuls','quiz-container');}</script>
 </body>
 </html>

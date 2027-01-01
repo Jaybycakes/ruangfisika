@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=3"></script>
+<script src="rf-i18n.js?v=4"></script>
 <script src="rf-shared.js?v=3"></script>
-<title>Unit 11: Gelombang Mekanik — Ruang Fisika</title>
+<title>Unit 10: Gelombang Mekanik — Ruang Fisika</title>
 <style>
 :root {
   --bg:#f4f5f9; --bg2:#ffffff; --bg3:#edf0f8;
@@ -225,7 +225,7 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
       </div>
       <div class="co co-red">
         <strong>Destruktif (pelemah):</strong><br>
-        Beda fase Δφ = 180°, 540°… (kelipatan π ganjil)<br>
+        Beda fase Δφ = 180°, 540°… (kelipatan ganjil π)<br>
         Beda lintasan Δx = ½λ, 3/2λ…<br>
         <strong>A_hasil = |A₁ − A₂|</strong>
       </div>
@@ -371,7 +371,7 @@ td:nth-child(2){font-family:monospace;color:var(--accent)}
 ═══════════════════════════════════ -->
 <div class="sec" id="s-intensitas">
   <div class="sec-title">Intensitas &amp; Taraf Intensitas Bunyi</div>
-  <div class="sec-desc">Intensitas bunyi berkurang kuadratik dengan jarak. Taraf intensitas diukur dalam desibel (dB).</div>
+  <div class="sec-desc">Intensitas bunyi berbanding terbalik dengan kuadrat jarak. Taraf intensitas diukur dalam desibel (dB).</div>
 
   <div class="card">
     <div class="card-title">Kalkulator Intensitas</div>
@@ -741,7 +741,7 @@ function drawStanding() {
 
   document.getElementById('stand-info').innerHTML =
     `<div class="fm">λ${n} = 2L/n = 2×${L}/${n} = ${lam.toFixed(3)} m &nbsp;|&nbsp; f${n} = v/λ = ${v}/${lam.toFixed(3)} = ${f.toFixed(1)} Hz</div>
-     <div class="co co-blue">Harmonik ke-${n}: ${n} perut, ${n+1} simpul. ${n===1?'Nada dasar (frekuensi paling rendah).':n===2?'Oktaf pertama (2× nada dasar).':'Harmonik ke-'+n+' ('+n+'× nada dasar).'}</div>`;
+     <div class="co co-blue">Harmonik ke-${n}: ${n} perut, ${n+1} simpul. ${n===1?'Nada dasar (frekuensi paling rendah).':n===2?'Nada atas pertama (2× nada dasar).':'Harmonik ke-'+n+' ('+n+'× nada dasar).'}</div>`;
 
   if (standRAF) cancelAnimationFrame(standRAF);
 
@@ -958,12 +958,12 @@ function drawPipe() {
       const xNorm = px / pipeW;
       let spatialAmp;
       if (type === 'terbuka') {
-        // Open pipe: displacement antinodes at both ends → sin(nπx/L)
-        spatialAmp = Math.sin(n * Math.PI * xNorm);
+        // Open pipe: displacement antinodes at both ends → cos(nπx/L)
+        spatialAmp = Math.cos(n * Math.PI * xNorm);
       } else {
-        // Closed at left (x=0): displacement node at 0, antinode at open end
-        // Pattern: cos((2n-1)πx/(2L)) = cos(nπx/(2L)) for n-th harmonic we picked
-        spatialAmp = Math.cos(n * Math.PI * xNorm / 2);
+        // Closed at left (x=0): displacement node at closed end, antinode at open end
+        // Odd n: sin(nπx/(2L)) → 0 at x=0, ±1 at x=L
+        spatialAmp = Math.sin(n * Math.PI * xNorm / 2);
       }
       const y = pipeCy - curveAmp * spatialAmp * ampCos;
       px === 0 ? ctx.moveTo(pipeLeft + px, y) : ctx.lineTo(pipeLeft + px, y);
@@ -977,7 +977,7 @@ function drawPipe() {
       ctx.beginPath();
       for (let px = 0; px <= pipeW; px++) {
         const xNorm = px / pipeW;
-        const sp = type === 'terbuka' ? Math.sin(n * Math.PI * xNorm) : Math.cos(n * Math.PI * xNorm / 2);
+        const sp = type === 'terbuka' ? Math.cos(n * Math.PI * xNorm) : Math.sin(n * Math.PI * xNorm / 2);
         const y = pipeCy - curveAmp * sp * sign;
         px === 0 ? ctx.moveTo(pipeLeft + px, y) : ctx.lineTo(pipeLeft + px, y);
       }
@@ -989,18 +989,11 @@ function drawPipe() {
     ctx.fillStyle = '#e05030';
     const nodePositions = [];
     if (type === 'terbuka') {
-      // Nodes at x = i/n for i = 0..n  (but open pipe nodes are interior, not ends)
-      // Actually for open pipe: displacement nodes at x = (2i+1)/(2n) for i=0..n-1
-      // and displacement antinodes (perut) at 0, 1/n, 2/n... (the ends)
-      // Correct: standing wave sin(nπx/L) has zeros at x = 0, L/n, 2L/n... L
-      for (let i = 0; i <= n; i++) nodePositions.push(i / n);
+      // Open pipe cos(nπx/L): displacement nodes at x = (i+½)/n, i = 0..n-1 (interior only)
+      for (let i = 0; i < n; i++) nodePositions.push((i + 0.5) / n);
     } else {
-      // Closed pipe: cos(nπx/2L) → zeros where nπx/2L = π/2 + kπ → x = L(2k+1)/n
-      // For n-th odd harmonic: zeros at xNorm = (2k+1)/n, k=0,1,...
-      for (let k = 0; k < n; k++) {
-        const pos = (2 * k + 1) / n;
-        if (pos <= 1) nodePositions.push(pos);
-      }
+      // Closed pipe sin(nπx/2L): nodes at x = 2k/n (k = 0,1,…), incl. the closed end x=0
+      for (let k = 0; 2 * k <= n; k++) nodePositions.push(2 * k / n);
     }
     nodePositions.forEach(pos => {
       ctx.beginPath(); ctx.arc(pipeLeft + pos * pipeW, pipeCy, 5, 0, Math.PI * 2); ctx.fill();
@@ -1010,15 +1003,11 @@ function drawPipe() {
     ctx.fillStyle = '#1d9e75';
     const antinodePositions = [];
     if (type === 'terbuka') {
-      // Antinodes at x = (i+0.5)/n
-      for (let i = 0; i < n; i++) antinodePositions.push((i + 0.5) / n);
+      // Antinodes at x = i/n, i = 0..n (both open ends included)
+      for (let i = 0; i <= n; i++) antinodePositions.push(i / n);
     } else {
-      // Antinodes at x = 2k/n (including x=0 is a node, so start from 0 and even multiples)
-      antinodePositions.push(0); // actually closed end is displacement node — skip
-      for (let k = 1; k <= n; k++) {
-        const pos = 2 * k / n;
-        if (pos <= 1.001) antinodePositions.push(pos);
-      }
+      // Closed pipe: antinodes at x = (2k+1)/n, the last one at the open end x=1
+      for (let k = 0; 2 * k + 1 <= n; k++) antinodePositions.push((2 * k + 1) / n);
     }
     antinodePositions.forEach(pos => {
       if (pos >= 0 && pos <= 1) {
@@ -1078,8 +1067,8 @@ function updateDoppler() {
   document.getElementById('dopp-eq').innerHTML =
     `<div class="fm">f' = ${f}×(${v}${dir==='mendekati'?(vo>0?'+'+vo:''):(vo>0?'−'+vo:'')}) / (${v}${dir==='mendekati'?(vs>0?'−'+vs:''):(vs>0?'+'+vs:'')}) = ${fp.toFixed(1)} Hz</div>
      <div class="co ${delta > 0.5 ? 'co-green' : delta < -0.5 ? 'co-red' : 'co-blue'}">
-       ${delta > 0.5 ? '📈 f\' > f: sumber mendekati pengamat → nada lebih tinggi'
-         : delta < -0.5 ? '📉 f\' < f: sumber menjauh dari pengamat → nada lebih rendah'
+       ${delta > 0.5 ? '📈 f\' > f: sumber dan pengamat saling mendekati → nada lebih tinggi'
+         : delta < -0.5 ? '📉 f\' < f: sumber dan pengamat saling menjauh → nada lebih rendah'
          : '🔵 Tidak ada gerak relatif → f\' = f'}
      </div>`;
 
@@ -1252,9 +1241,9 @@ window.addEventListener('resize', () => {
   redrawActive();
 });
 </script>
-<script src="quiz-bank.js?v=3"></script>
-<script src="quiz-bank-en.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="quiz-bank.js?v=4"></script>
+<script src="quiz-bank-en.js?v=4"></script>
+<script src="quiz.js?v=5"></script>
 <script>var _quizInited=false;function _initQuiz(){if(_quizInited)return;_quizInited=true;initQuiz('gelombang','quiz-container');}</script>
 </body>
 </html>
