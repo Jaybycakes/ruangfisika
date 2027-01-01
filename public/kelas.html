@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<script src="rf-i18n.js?v=5"></script>
+<script src="rf-i18n.js?v=6"></script>
 <script>
 Object.assign(window.RF_DICT = window.RF_DICT || {}, {
 "Kelas — Ruang Fisika":"Class — Ruang Fisika",
@@ -141,7 +141,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
 .hide{display:none!important}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-top:6px}
 .units label{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;cursor:pointer}
-.units small{color:var(--text3);margin-left:auto}
+.units small{color:var(--text3);margin-left:auto;white-space:nowrap}
 .inp{padding:8px 10px;border:1px solid var(--border2);border-radius:var(--rs);background:var(--bg);color:var(--text);font-size:14px;font-family:inherit;width:100%;max-width:360px}
 .link-row{display:flex;gap:8px;align-items:center;margin:6px 0 12px;flex-wrap:wrap}
 .link-row code{flex:1;min-width:220px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:13px;word-break:break-all}
@@ -436,8 +436,8 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
     });
     const rows = [...by.values()].sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
     lastRows = rows;
-    const avg = f => rows.length ? Math.round(rows.reduce((t, r) => t + f(r), 0) / rows.length) : 0;
-    $('r-pills').innerHTML = [[T('Siswa', 'Students'), rows.length], [T('Rata-rata percobaan pertama', 'First-attempt average'), avg(r => r.first.pct) + '%'], [T('Rata-rata nilai terbaik', 'Best-score average'), avg(r => r.best.pct) + '%']]
+    const avg = f => rows.length ? Math.round(rows.reduce((t, r) => t + f(r), 0) / rows.length) + '%' : '—';
+    $('r-pills').innerHTML = [[T('Siswa', 'Students'), rows.length], [T('Rata-rata percobaan pertama', 'First-attempt average'), avg(r => r.first.pct)], [T('Rata-rata nilai terbaik', 'Best-score average'), avg(r => r.best.pct)]]
       .map(([l, v]) => `<div class="pill"><div class="pl">${l}</div><div class="pv">${v}</div></div>`).join('');
     const fmt = r => `${r.score}/${r.total} (${r.pct}%)`;
     const when = t => new Date(t).toLocaleString(RF.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -453,7 +453,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
       if (btn.dataset.armed) { doIt(); return; }
       btn.dataset.armed = '1'; const label = btn.textContent;
       btn.textContent = T('Yakin? Klik lagi', 'Sure? Click again');
-      setTimeout(() => { delete btn.dataset.armed; btn.textContent = label; }, 4000);
+      setTimeout(() => { delete btn.dataset.armed; btn.textContent = label; }, 6000);
     };
     $('r-table').addEventListener('click', e => {
       const b = e.target.closest('[data-del]'); if (!b) return;
@@ -470,6 +470,7 @@ td.num{font-family:'Courier New',monospace;color:var(--accent)}
         localStorage.setItem(MINE, JSON.stringify(mine().filter(c => c.code !== code)));
         $('r-table').innerHTML = '<p>' + T('Kelas dan semua nilainya sudah dihapus.', 'The class and all its scores have been deleted.') + '</p>';
         $('r-pills').innerHTML = '';
+        document.querySelectorAll('#v-results .card.no-print, #v-results .btns').forEach(el => el.classList.add('hide'));
       } catch (x) { $('r-del-all').disabled = false; fail(T('Gagal menghapus. Periksa internet lalu coba lagi.', 'Could not delete. Check your internet and try again.')); }
     });
     $('r-csv').onclick = () => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="rf-i18n.js?v=5"></script>
+<script src="rf-i18n.js?v=6"></script>
 <script src="rf-shared.js?v=4"></script>
 <title>Unit 13: Energi Terbarukan — Ruang Fisika</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -500,7 +500,7 @@ canvas.sim-canvas{max-height:220px;width:100%;border-radius:var(--rad);backgroun
         <tr><td style="color:var(--wind);font-weight:600">Angin</td><td>35–45%</td><td>25–40%</td><td>Tergantung cuaca</td><td>~11 gCO₂/kWh</td><td>~60 GW</td></tr>
         <tr><td style="color:var(--hydro);font-weight:600">Air (PLTA)</td><td>85–95%</td><td>40–60%</td><td>Sangat andal</td><td>~24 gCO₂/kWh</td><td>75 GW</td></tr>
         <tr><td style="color:var(--geo);font-weight:600">Panas Bumi</td><td>10–23%</td><td>80–95%</td><td>Baseload andal</td><td>~38 gCO₂/kWh</td><td>~29 GW (#1 dunia)</td></tr>
-        <tr><td style="color:var(--bio);font-weight:600">Biomassa</td><td>20–35%</td><td>70–90%</td><td>Andal (tersimpan)</td><td>~0 neto</td><td>32 GW</td></tr>
+        <tr><td style="color:var(--bio);font-weight:600">Biomassa</td><td>20–35%</td><td>70–90%</td><td>Andal (tersimpan)</td><td>~10 gCO₂/kWh neto</td><td>32 GW</td></tr>
       </tbody>
     </table></div>
     <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">Emisi: median siklus hidup (pembuatan, pemasangan, operasi) menurut IPCC (2014). Biomassa mendekati nol neto hanya jika tanaman ditanam ulang. Potensi: RUEN 2017; kajian yang lebih baru menaksir potensi surya Indonesia jauh lebih besar.</div>
@@ -1020,7 +1020,7 @@ function buildMixChart(){
   s('mix-total',total+'%');
   if(total>0){
     const cf=(solar*.22+wind*.32+hydro*.5+geo*.87+bio*.8)/total;
-    const co2=(solar*45+wind*11+hydro*24+geo*38+bio*10)/total; // gCO₂/kWh, median siklus hidup (IPCC 2014)
+    const co2=(solar*45+wind*11+hydro*24+geo*38+bio*10)/total; // gCO₂/kWh, median siklus hidup (IPCC 2014); biomassa: neto jika ditanam ulang, sama dengan tabel
     s('mix-cf',(cf*100).toFixed(1)+'%');s('mix-co2',co2.toFixed(1));
   }
   s('mix-status',total===100?'✓ Valid':total<100?'Kurang '+(100-total)+'%':'Lebih '+(total-100)+'%');
