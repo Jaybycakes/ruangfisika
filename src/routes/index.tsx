@@ -162,7 +162,9 @@ function Dashboard() {
 
       <footer className="border-t border-border py-8">
         <div className="mx-auto max-w-7xl px-4 text-center text-xs text-muted-foreground sm:px-6">
-          © {new Date().getFullYear()} {t("Ruang Fisika · Dibuat untuk guru dan siswa Indonesia.", "Ruang Fisika · Made for Indonesian teachers and students.")}
+          © {new Date().getFullYear()} {t("Ruang Fisika · Dibuat oleh Sean Gozali untuk guru dan siswa Indonesia.", "Ruang Fisika · Made by Sean Gozali for Indonesian teachers and students.")}{" "}
+          <a href="/tentang.html" className="underline underline-offset-2 hover:text-foreground">{t("Tentang", "About")}</a>{" · "}
+          <a href="https://github.com/Jaybycakes/ruangfisika" className="underline underline-offset-2 hover:text-foreground">GitHub</a>
         </div>
       </footer>
     </div>

@@ -5,7 +5,7 @@
    Bump VERSION whenever the list below changes. */
 const VERSION = 'rf-v1';
 const PAGES = [
-  '/', '/panduan', '/kuis-kustom.html',
+  '/', '/panduan', '/kuis-kustom.html', '/tentang.html',
   '/panduan/pengukuran', '/panduan/vektor', '/panduan/gerak-lurus', '/panduan/gerak-parabola', '/panduan/hukum-newton',
   '/panduan/dinamika-rotasi', '/panduan/usaha-energi', '/panduan/momentum-impuls', '/panduan/getaran-harmonis',
   '/panduan/gelombang', '/panduan/optik', '/panduan/listrik-statis', '/panduan/energi-terbarukan', '/panduan/pemanasan-global',

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="rf-i18n.js?v=3"></script>
+<script>
+Object.assign(window.RF_DICT = window.RF_DICT || {}, {
+"Tentang Ruang Fisika":"About Ruang Fisika",
+"Tentang — Ruang Fisika":"About — Ruang Fisika",
+"Ruang Fisika adalah kumpulan simulasi fisika interaktif yang gratis, dwibahasa, dan bisa dipakai tanpa internet, disusun mengikuti Kurikulum Merdeka untuk SMA.":"Ruang Fisika is a free, bilingual set of interactive physics simulations that also works offline, built around the Kurikulum Merdeka for Indonesian high schools.",
+"Mengapa dibuat":"Why it exists",
+"Banyak sekolah di Indonesia belum punya laboratorium fisika yang lengkap, dan simulasi yang ada sering berbahasa Inggris atau tidak mengikuti urutan Kurikulum Merdeka. Ruang Fisika ingin memberi guru dan siswa alat eksperimen virtual yang langsung cocok dengan materi di kelas, bisa dipakai di proyektor, dan tetap jalan walau sinyal lemah.":"Many Indonesian schools do not have a fully equipped physics lab, and most existing simulations are in English or do not follow the Kurikulum Merdeka. Ruang Fisika gives teachers and students virtual experiments that match what is taught in class, work on a projector and keep running on a weak signal.",
+"Isi situs":"What's inside",
+"unit simulasi untuk Fase E (kelas 10) dan Fase F (kelas 11–12)":"simulation units for Phase E (Grade 10) and Phase F (Grades 11–12)",
+"Kuis latihan dengan umpan balik langsung, dan Kuis Kustom untuk lembar soal cetak":"Practice quizzes with instant feedback, plus a Custom Quiz builder for printable worksheets",
+"Panduan guru untuk setiap unit: tujuan, aktivitas, pertanyaan diskusi, dan miskonsepsi":"A teacher guide for every unit: objectives, activities, discussion questions and misconceptions",
+"Bahasa Indonesia dan English, mode proyektor, dan mode offline":"Bahasa Indonesia and English, projector mode and offline mode",
+"Pembuat":"Who made it",
+"Ruang Fisika dibuat dan dikembangkan oleh Sean Gozali, siswa SMA di Jakarta, sebagai proyek sosial untuk pendidikan fisika di Indonesia.":"Ruang Fisika is built and maintained by Sean Gozali, a high school student in Jakarta, as a service project for physics education in Indonesia.",
+"Privasi":"Privacy",
+"Situs ini tidak meminta akun atau nama. Skor kuis hanya disimpan di perangkatmu. Kami menghitung jumlah kunjungan dan kuis yang selesai secara anonim (tanpa data pribadi) untuk mengetahui seberapa banyak situs ini dipakai.":"The site asks for no account or name. Quiz scores are stored only on your device. We count visits and finished quizzes anonymously (no personal data) to learn how much the site is used.",
+"Sumber terbuka & masukan":"Open source & feedback",
+"Kode Ruang Fisika terbuka di GitHub. Guru yang ingin memakai Ruang Fisika di kelas, menemukan kesalahan, atau punya ide unit baru bisa menulis di halaman Issues.":"Ruang Fisika's code is open on GitHub. Teachers who want to use it in class, spot a mistake or have an idea for a new unit can write on the Issues page.",
+"Lihat kode di GitHub":"View the code on GitHub",
+"Kirim masukan":"Send feedback",
+"Kembali ke beranda":"Back to home",
+});
+</script>
+<script src="rf-shared.js?v=3"></script>
+<title>Tentang — Ruang Fisika</title>
+<style>
+:root{
+  --bg:#f4f5f9;--bg2:#ffffff;--bg3:#edf0f8;
+  --text:#1c1e2e;--text2:#6b6e88;--text3:#9ea1b8;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --primary:#1e2d56;--accent:#3a68d0;--accent2:#1e48a8;
+  --green:#1a7a4a;--amber:#a05c00;--red:#b02020;--orange:#d06020;--purple:#6535c0;
+  --r:10px;--rs:6px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1c1e2a;--bg2:#242535;--bg3:#2a2c3e;
+  --text:#e8eaf2;--text2:#9ea3b5;--text3:#666a80;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+  --primary:#7a90cc;--accent:#7898d2;--accent2:#9ab8e8;
+  --green:#4ab870;--amber:#d49020;--red:#e05050;--orange:#e08040;--purple:#9a70e8;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;height:52px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+.logo{width:32px;height:32px;background:var(--primary);border-radius:7px;display:grid;place-items:center;color:#fff;font-size:15px;flex-shrink:0;line-height:1}
+.brand-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.brand-sub{font-size:10px;color:var(--text2);line-height:1.3}
+.hd-sep{color:var(--text3);font-size:14px}
+.hd-unit{font-size:13px;font-weight:500;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-back{margin-left:auto;font-size:12px;font-weight:500;color:var(--accent);text-decoration:none;padding:5px 12px;border:1px solid var(--border2);border-radius:var(--rs);white-space:nowrap;flex-shrink:0}
+.hd-back:hover{background:var(--bg3)}
+nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nt{padding:10px 14px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-radius:6px 6px 0 0;border:1px solid transparent;border-bottom:none;white-space:nowrap;background:none;transition:.15s}
+.nt:hover{color:var(--text);background:var(--bg3)}
+.nt.active{color:var(--accent);background:var(--bg2);border-color:var(--border);margin-bottom:-1px}
+main{padding:18px 20px;max-width:960px;margin:0 auto}
+.sec{display:none}.sec.active{display:block}
+.sec-title{font-size:17px;font-weight:600;margin-bottom:3px}
+.sec-desc{font-size:13px;color:var(--text2);margin-bottom:16px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.cr{display:flex;align-items:center;gap:8px;margin:7px 0}
+.cr label{font-size:12px;color:var(--text2);min-width:160px;flex-shrink:0}
+.cr input[type=range]{flex:1;accent-color:var(--accent)}
+.cv{font-size:13px;font-weight:600;min-width:80px;text-align:right;font-variant-numeric:tabular-nums}
+canvas{display:block;border-radius:var(--rs);max-width:100%}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pill{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-align:center;min-width:100px}
+.pill .pl{font-size:10px;color:var(--text3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em}
+.pill .pv{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.fm{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:7px 12px;font-family:'Courier New',monospace;font-size:12px;color:var(--accent);margin:5px 0;line-height:1.7}
+.co{border-radius:var(--rs);padding:9px 13px;font-size:13px;margin:8px 0;line-height:1.6}
+.co-blue{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+.co-green{background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green)}
+.co-amber{background:color-mix(in srgb,var(--amber) 12%,transparent);color:var(--amber)}
+.co-red{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:.15s;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}
+.btn-outline{background:var(--bg);border:1px solid var(--border2);color:var(--text)}.btn-outline:hover{background:var(--bg3)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;font-weight:600}
+td{padding:7px 8px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+td.num{font-family:'Courier New',monospace;color:var(--accent)}
+.sel{height:36px;width:100%;border-radius:var(--rs);border:1px solid var(--border2);background:var(--bg2);padding:0 10px;font-size:13px;color:var(--text);font-family:inherit;cursor:pointer;margin-top:4px}
+.sel:focus{outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+
+.about{max-width:760px;margin:0 auto}
+.about h2{font-size:15px;font-weight:700;margin:4px 0 8px}
+.about p,.about li{font-size:14px;color:var(--text2);line-height:1.7}
+.about ul{padding-left:20px}
+</style>
+<link rel="stylesheet" href="rf-shared.css?v=3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <!-- Vercel Web Analytics (free page-view counts) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header id="rf-header" class="rf-header" data-title-id="Tentang" data-title-en="About"></header>
+<script>RF.renderHeader()</script>
+<main>
+<div class="about">
+  <div class="sec-title">Tentang Ruang Fisika</div>
+  <div class="sec-desc">Ruang Fisika adalah kumpulan simulasi fisika interaktif yang gratis, dwibahasa, dan bisa dipakai tanpa internet, disusun mengikuti Kurikulum Merdeka untuk SMA.</div>
+
+  <div class="card"><h2>Mengapa dibuat</h2>
+    <p>Banyak sekolah di Indonesia belum punya laboratorium fisika yang lengkap, dan simulasi yang ada sering berbahasa Inggris atau tidak mengikuti urutan Kurikulum Merdeka. Ruang Fisika ingin memberi guru dan siswa alat eksperimen virtual yang langsung cocok dengan materi di kelas, bisa dipakai di proyektor, dan tetap jalan walau sinyal lemah.</p></div>
+
+  <div class="card"><h2>Isi situs</h2>
+    <ul>
+      <li><b id="n-units">14</b> <span>unit simulasi untuk Fase E (kelas 10) dan Fase F (kelas 11–12)</span></li>
+      <li>Kuis latihan dengan umpan balik langsung, dan Kuis Kustom untuk lembar soal cetak</li>
+      <li>Panduan guru untuk setiap unit: tujuan, aktivitas, pertanyaan diskusi, dan miskonsepsi</li>
+      <li>Bahasa Indonesia dan English, mode proyektor, dan mode offline</li>
+    </ul></div>
+
+  <div class="card"><h2>Pembuat</h2>
+    <p>Ruang Fisika dibuat dan dikembangkan oleh Sean Gozali, siswa SMA di Jakarta, sebagai proyek sosial untuk pendidikan fisika di Indonesia.</p></div>
+
+  <div class="card"><h2>Privasi</h2>
+    <p>Situs ini tidak meminta akun atau nama. Skor kuis hanya disimpan di perangkatmu. Kami menghitung jumlah kunjungan dan kuis yang selesai secara anonim (tanpa data pribadi) untuk mengetahui seberapa banyak situs ini dipakai.</p></div>
+
+  <div class="card"><h2>Sumber terbuka &amp; masukan</h2>
+    <p>Kode Ruang Fisika terbuka di GitHub. Guru yang ingin memakai Ruang Fisika di kelas, menemukan kesalahan, atau punya ide unit baru bisa menulis di halaman Issues.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://github.com/Jaybycakes/ruangfisika" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+      <a class="btn btn-outline" href="https://github.com/Jaybycakes/ruangfisika/issues" target="_blank" rel="noopener">Kirim masukan</a>
+      <a class="btn btn-outline" href="/">Kembali ke beranda</a>
+    </div></div>
+</div>
+</main>
+<script>document.getElementById('n-units').textContent = RF.UNITS.length;</script>
+</body>
+</html>

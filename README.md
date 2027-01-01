@@ -1,15 +1,23 @@
 # Ruang Fisika 🔬
 
-**Ruang Fisika** is an interactive physics learning platform for Grade 10 Indonesian high school students, built around the **Kurikulum Merdeka** curriculum. It uses in-browser simulations to make abstract physics concepts visual and hands-on — no installation required.
+**Ruang Fisika** is a free, bilingual (Bahasa Indonesia / English) set of interactive physics simulations for Indonesian high schools, organised around the **Kurikulum Merdeka**. It runs in any browser, works on a classroom projector, and keeps working offline after the first visit.
 
 🌐 **Live site:** [ruangfisika.vercel.app](https://ruangfisika.vercel.app)
 
-## Features
+## What's inside
 
-- **Gerak Parabola** — an interactive projectile motion simulator
-- **Besaran & Pengukuran** — a measurement and units module
-- Fully Indonesian-language UI, tailored to Grade 10 physics topics
-- More simulation modules in active development
+- **14 simulation units** tagged by curriculum phase:
+  - **Fase E (kelas 10):** Pengukuran & Besaran, Energi Terbarukan, Pemanasan Global
+  - **Fase F (kelas 11–12):** Vektor, Gerak Lurus, Gerak Parabola, Hukum Newton, Dinamika Rotasi, Usaha & Energi, Momentum & Impuls, Getaran Harmonis, Gelombang Mekanik, Cahaya & Optik, Listrik Statis
+- **Practice quizzes** for every unit (337 questions in each language) with instant feedback and answer review
+- **Kuis Kustom:** mix questions from several units and print a worksheet with an answer key
+- **Teacher guides** (`/panduan`) with learning objectives, step-by-step activities, discussion questions and common misconceptions
+- **Projector mode**, dark mode, and a one-click ID/EN switch
+- **Offline mode:** a service worker saves every unit after the first visit, and the site can be installed on a phone or laptop
+
+## Impact tracking
+
+The site uses Vercel Web Analytics (free, cookieless) to count page views and an anonymous `quiz_complete` event (unit, number of questions, score rounded to 10%). No names or accounts are collected. Quiz scores stay in the student's browser.
 
 ## Tech Stack
 
@@ -51,12 +59,24 @@ bun run format   # Format the codebase with Prettier
 
 ```
 ruangfisika/
-├── src/              # Application source code (routes, components, simulations)
+├── src/              # Dashboard, teacher guides and routing (React + TanStack Start)
+├── public/           # Standalone simulation pages (unitN-*.html), quiz banks, shared runtime, service worker
 ├── .lovable/          # Lovable project configuration
 ├── vite.config.ts     # Vite configuration
 ├── tsconfig.json       # TypeScript configuration
 └── components.json     # shadcn/Radix UI component configuration
 ```
+
+## Adding a unit
+
+1. Add the page as `public/unitN-name.html` (copy an existing unit for the header, tabs and quiz wiring).
+2. Register it in `src/lib/curriculum.ts` and `public/rf-shared.js` with its `phase` (E or F).
+3. Add its questions to `public/quiz-bank.js` and `public/quiz-bank-en.js` (same order in both).
+4. Add a teacher guide in `src/lib/guides.ts` and the page to `PAGES` in `public/sw.js`.
+
+## Author
+
+Built by Sean Gozali ([@Jaybycakes](https://github.com/Jaybycakes)), a high school student in Jakarta.
 
 ## Contributing
 
