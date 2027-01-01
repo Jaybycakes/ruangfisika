@@ -380,6 +380,9 @@
     if (state.lang === 'en') walk(document.body);
     startObserver();
   }
+  // Offline support: saves every simulation after the first visit (see /sw.js).
+  if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady);
   else onReady();
 

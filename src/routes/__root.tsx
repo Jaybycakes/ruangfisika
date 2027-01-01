@@ -77,6 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#1e2d56" },
       { title: "Ruang Fisika • Simulasi Fisika Interaktif" },
       { name: "description", content: "Simulasi fisika interaktif dwibahasa untuk guru dan siswa SMA — Kurikulum Merdeka." },
       { property: "og:title", content: "Ruang Fisika • Simulasi Fisika Interaktif" },
@@ -93,11 +94,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
       { rel: "stylesheet", href: appCss },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
     ],
     scripts: [
       // Vercel Web Analytics (free page-view counts). The queue stub lets pages record events before the script loads.
       { children: "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };" },
       { src: "/_vercel/insights/script.js", defer: true },
+      // Offline support: saves every simulation after the first visit (see public/sw.js).
+      { children: "if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }" },
     ],
   }),
   shellComponent: RootShell,
